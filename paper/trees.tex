@@ -1,0 +1,87 @@
+\section{Region C: trees}\label{sec:C}
+
+It remains to prove Lemma~S for $b\ge0.33$, $h\le0.80$ and for $0.55\le h\le0.80$. The vectors here have a few large coefficients. Instead of the integral in~\eqref{eq:compare} we use finite sums of cosines, as in~\cite{P3}. The method is that of Nichols~\cite[Appendix~A]{Ni} and Eriksson~\cite[Section~6 and Appendix~A]{Er}.
+
+\begin{proposition}\label{prop:minorant}
+There are five lists of numbers $c_j\ge0$, $1\le j\le100$, given in the Lean proof and extended by zeros, such that
+\[
+ \sum_jc_j\Bigl(1-\cos\frac{\pi jy}5\Bigr)\le\abs y+2\cdot10^{-6}\qquad(y\in\R) .
+\]
+\end{proposition}
+
+The five lists end at $j=24,30,40,50,60$. The file \texttt{TreeWeights} gives the integers $10^9c_j$. For $\abs y\ge5$ use $2\sum c_j\le5$. The series is even. On $[0,5]$ we check the inequality at multiples of $1/M$, with $M=800,900,1050,1150,1250$, respectively, reserving the following error. Between two grid points the sum is at most the value of its chord plus $\frac18$ of the square of the mesh, multiplied by $\sum c_j(\pi j/5)^2$.
+
+With $\Pi$ as in Section~\ref{sec:select}, Proposition~\ref{prop:minorant} gives
+\begin{equation}\label{eq:finite}
+ F(a)\ge\sum_jc_j\bigl(1-\Pi(\tfrac j5)\bigr)-2\cdot10^{-6} .
+\end{equation}
+So upper bounds for at most $60$ products are needed, and it is allowed to drop terms, since $1-\Pi\ge0$.
+
+\step{Boxes}
+We consider sorted unit vectors $a$ and boxes of the form
+\[
+ x_i\le a_i\le y_i\ (1\le i\le m),\qquad 0\le a_i\le\vartheta\ (i>m)
+\]
+in every dimension at least $m$. A cut $a_i\le\xi$ or $a_i\ge\xi$, $i\le m$, lowers the upper bounds from $i$ onwards, including $\vartheta$, or raises the lower bounds up to $i$, respectively. We may also cut at $m+1$. On the lower side replace $\vartheta$ by $\min(\vartheta,\xi)$, on the upper side append $[\xi,\vartheta]$ and raise the preceding lower bounds. In dimension $m$ use only the lower side.
+
+We discard inconsistent boxes and those with $\sum x_i^2>1$. \emph{Only in the first tree} we also discard boxes with $b<0.33$ throughout. Reserve the lower bounds $x_i^2$, fill the rest of the unit energy from the left up to $y_i^2$, and let $g_i$ be the resulting energies. We check that $g_1\ge\dots\ge g_m$. Then
+\[
+ b^2\le\sum_{i=1}^m g_i^2+\vartheta^2\Bigl(1-\sum_{i=1}^m g_i\Bigr).
+\]
+Indeed, every partial sum of $g_i-a_i^2$ is nonnegative. Summation by parts with the decreasing weights $g_i+a_i^2$ gives a surplus of at least $a_m^2\sum_{i\le m}(g_i-a_i^2)$. This pays for the extra tail energy at rate $a_m^2$, and the rest costs at most $\vartheta^2$ per unit.
+
+\step{Leaves}
+For the remaining boxes we use two kinds of leaves.
+\begin{enumerate}
+\item \emph{A contact.} For a sorted block of $n$ twos and $N$ ones with $n+N\le m$ and $d\le160$, all vectors in the box satisfy $a\cdot k\ge d/\sqrt{d+\rho_0^2}$, where $\rho_0$ is the radius in the list. By~\eqref{eq:rho} $k$ is a contact.
+\item \emph{A cosine row.} One of the five lists gives in~\eqref{eq:finite} a value of at least $0.797885>\kappa$ for all vectors in the box that have no contact in the list. Each product $\Pi(\frac j5)$ is bounded in one of four ways, and the choice is part of the certificate.
+\end{enumerate}
+The four bounds for $\Pi(z)$ with $z=\frac j5$ are as follows.
+
+\emph{The direct bound.} If $zy_1\le\frac12$, the decrease of $G$ gives
+\[
+ \Pi(z)\le\prod_{i\le m}\cos(\pi zx_i)\,
+ \exp\Bigl(-cz^2\Bigl(1-\sum_{i\le m}x_i^2\Bigr)\Bigr).
+\]
+Otherwise we bound the first $m$ absolute cosines on their intervals. For $i>m$ we use $\abs{\cos\pi za_i}\le e^{-c\eta^2a_i^2}$ with $\eta=\min(z,(1-z\vartheta)_+/\vartheta)$ for $\vartheta>0$, and $\sum_{i>m}a_i^2\ge(1-\sum_{i\le m}y_i^2)_+$. Indeed $\dist(za_i,\Z)\ge\eta a_i$, trivially if $z\vartheta\ge1$.
+
+\emph{The shell bound.} This is~\eqref{eq:cell} for the block $k$ next to $za$, if nothing is known about $k$ except that it is not a contact in the list. We take an upper bound on $e^{-cD^2}$ over all blocks that are possible. In detail, if $\Pi(z)>0$, then the vector $k$ next to $za$ is zero or a block, and $\Pi(z)\le e^{-cD^2}$, $D^2=z^2+d-2z\,a\cdot k$. Assuming no contact, for a block in the list we have $a\cdot k<d/\sqrt{d+\rho_0^2}$. For twos and ones with $d\le40$ we use the individual radii and may also bound the score by replacing the coefficients by their upper ends, using $\vartheta$ in the tail. For the other blocks with $R\le8$ the radius $0.70$ suffices. The score caps used in this calculation are rounded up. A table for each $j\le100$ covers the even masses through $484$. For larger masses $D\ge\sqrt{484}-20=2$.
+
+If an entry of $k$ can exceed $2$, we use the shell bound only for $z\vartheta<3/2$. Then the tail rounds to zeros and ones. For $R>8$, rounding $zy_i$ to the nearest integer $q_i$ (up at ties) gives
+\[
+ 7d<\sum_i k_i^2(k_i^2-1)\le\sum_{i\le m}q_i^2(q_i^2-1).
+\]
+With $d_*$ the largest nonnegative even integer strictly below one seventh of the last sum, we use $D\ge(z-\sqrt{d_*})_+$.
+
+\emph{The sign.} If all $za_i$ with $i\le m$ have a constant nearest integer, the sum of these integers is odd and $z\vartheta<\frac12$, then $\Pi(z)\le0$, and we use~$0$.
+
+\emph{Omission.} We use $\Pi(z)\le1$.
+
+\begin{proposition}\label{prop:C}
+Lemma~S holds for $h\le0.80$, $b\ge0.33$, and for $0.55\le h\le0.80$.
+\end{proposition}
+
+\begin{proof}
+The first tree closes $0.33\le h\le0.55$ with $b\ge0.33$. The other two close $0.55\le h\le0.60$ and $0.60\le h\le0.80$ without a condition on $b$. Table~\ref{tab:C} contains their sizes. Always $h\ge b$. So the first tree covers all vectors with $b\ge0.33$, $h\le0.55$.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\caption{Region C. The largest $j$ is the length of the longest list used. Depth counts cuts.}
+\label{tab:C}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$h$ & condition & largest $j$ & nodes & depth & intervals for at most\\
+\midrule
+$0.33$--$0.55$ & $b\ge0.33$ & $60$ & $215\,387$ & $70$ & $16$ coefficients\\
+$0.55$--$0.60$ & -- & $50$ & $10\,527$ & $38$ & $10$ coefficients\\
+$0.60$--$0.80$ & -- & $50$ & $6\,949$ & $39$ & $8$ coefficients\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Lemma~S]
+Section~\ref{sec:A} treats $h\le0.20$. For $0.20\le h\le0.55$ we use Proposition~\ref{prop:B} if $b\le0.33$ and Proposition~\ref{prop:C} otherwise. For $0.55\le h\le0.80$ we use Proposition~\ref{prop:C}, and for $h\ge0.80$ we have $F(a)\ge h>\kappa$.
+\end{proof}
+
+The two cuts at $0.55$ and $0.60$ bring the total to $232\,865$ nodes, all checked by the Lean kernel. For $0.55\le h\le0.80$ the result is \texttt{high\_upperContacts}. For $b\ge0.33$ and $h\le0.80$ the joined tree gives \texttt{concentrated\_upperContacts}.

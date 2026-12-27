@@ -1,0 +1,17 @@
+/Half/Box[0-9]*.lean linguist-generated=true
+/Half/BoxGridL[0-9]*.lean linguist-generated=true
+/Half/BoxShared.lean linguist-generated=true
+/Half/TreeData[0-9]*.lean linguist-generated=true
+/Half/TreeReplay.lean linguist-generated=true
+/Half/TreeHighReplay.lean linguist-generated=true
+/Half/TreeHigh.lean linguist-generated=true
+/Half/TreeEnd.lean linguist-generated=true
+/Half/ListFile[0-9]*.lean linguist-generated=true
+/Half/ListJoin.lean linguist-generated=true
+/Half/FullRow[0-9]*.lean linguist-generated=true
+/Half/FullRun[0-9]*.lean linguist-generated=true
+/Half/FullReplay.lean linguist-generated=true
+/Half/SelGridReplay.lean linguist-generated=true
+/Half/Conclusion.lean linguist-generated=true
+/Half/AuditClosed.lean linguist-generated=true
+/Half/BoxGridR[0-9]*.lean linguist-generated=true

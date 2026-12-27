@@ -1,0 +1,226 @@
+\section{Vectors with a small first moment: the first estimates}\label{sec:select}
+
+In Sections~\ref{sec:select} to~\ref{sec:C} we prove Lemma~S. Let $a_1\ge a_2\ge\dots\ge0$, $\abs a=1$, and
+\[
+ h=a_1,\qquad b=\Bigl(\sum a_i^4\Bigr)^{1/2},\qquad c=\frac{\pi^2}2,\qquad\Pi(z)=\prod_i\cos(\pi za_i),\qquad D(z)=\dist(za,\Z^n) .
+\]
+Then $h^2\le b\le h$. If $h\ge0.8$, then $F(a)\ge h>\kappa$, by conditioning on~$x_1$. So let $h<0.8$. We suppose that $a$ has no contact in the list and show that $F(a)\ge\kappa$. In this section we compare $F(a)$ with~$\kappa$, and we collect what we need about the points where $\Pi$ is positive and large. Figure~\ref{fig:map} shows the three regions that are treated afterwards.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=9.2cm,y=5.6cm,every node/.style={font=\footnotesize}]
+ \fill[black!8] plot[domain=0:.2,samples=20] (\x,{\x*\x}) -- (.2,.2) -- cycle;
+ \fill[black!22] (.2,.04) -- plot[domain=.2:.55,samples=30] (\x,{min(\x*\x,.33)}) -- (.55,.33) -- (.33,.33) -- (.2,.2) -- cycle;
+ \draw[->] (0,0)--(.92,0) node[right] {$h$};
+ \draw[->] (0,0)--(0,.85) node[above] {$b$};
+ \draw[thick,domain=0:.8,samples=50] plot (\x,{\x*\x});
+ \draw[thick] (0,0)--(.8,.8);
+ \draw (.2,.04)--(.2,.2);
+ \draw (.33,.33)--(.55,.33);
+ \draw (.55,.3025)--(.55,.33);
+ \draw[densely dotted] (.55,.33)--(.55,.55);
+ \draw (.8,.64)--(.8,.8);
+ \node at (.75,.79) [left] {$b=h$};
+ \node at (.72,.46) [right] {$b=h^2$};
+ \node at (.135,.065) {A};
+ \node at (.33,.21) {B};
+ \node at (.52,.43) {C};
+ \node at (.67,.56) {C};
+ \node[right,align=left] at (.8,.72) {$F(a)\ge h>\kappa$};
+ \foreach \t/\l in {.2/.20,.33/.33,.55/.55,.8/.80} \draw (\t,.012)--(\t,-.012) node[below] {\l};
+ \draw (.008,.33)--(-.008,.33) node[left] {.33};
+\end{tikzpicture}
+\caption{The regions in the proof of Lemma~S, for a unit vector with largest coefficient $h$ and $b=(\sum a_i^4)^{1/2}$. Always $h^2\le b\le h$. A: clusters of integer vectors (Section~\ref{sec:A}). B: chains and potentials (Section~\ref{sec:B}). C: trees (Section~\ref{sec:C}).}
+\label{fig:map}
+\end{figure}
+
+\subsection{A comparison with the normal variable}
+For $0<s<1$ let
+\[
+ \omega(s)=2\,\frac{1-s+\sin(2\pi s)/2\pi}{\sin^2\pi s},
+\]
+$\omega(s)=0$ for $s\ge1$, and $\omega_\Omega(u)=\Omega^{-2}\omega(u/\Omega)$ for $\Omega>0$.
+
+\begin{lemma}\label{lem:kernel}
+For all real $y$
+\begin{equation}\label{eq:kernel}
+ 2\abs y\ge\int_0^1\omega(s)\,(1-\cos2\pi ys)\,ds .
+\end{equation}
+The function $\omega$ is nonincreasing and convex on $(0,1]$, and $s^2\omega(s)\le\frac14$ for $s>0$. The correction $\omega_0(s)=\omega(s)-\frac2{(\pi s)^2}$ is integrable with integral zero on $(0,\infty)$. It is nonincreasing for $0<\pi s\le0.95$, nonnegative for $0<s\le\frac14$ and at most $\frac23$ for all $s>0$.
+\end{lemma}
+
+\begin{proof}
+We have $\omega(s)=-\frac2\pi\frac d{ds}\bigl((1-s)\cot\pi s\bigr)$. Let $y>0$. Integration by parts turns the right side of~\eqref{eq:kernel} into
+\[
+ 4\Bigl(\frac{\sin\pi y}\pi\Bigr)^2+2y\,S(y),\qquad S(y)=2\int_0^1(1-s)\cot(\pi s)\sin(2\pi ys)\,ds .
+\]
+The difference $S(y+1)-S(y)$ is an integral without the cotangent, and it can be computed. The result is that $S(y)+\frac2y\bigl(\frac{\sin\pi y}\pi\bigr)^2$ increases by $\bigl(\frac{\sin\pi y}\pi\bigr)^2\frac1{y^2(y+1)^2}\ge0$ if $y$ is replaced by $y+1$, and that $S=1$ at the positive integers. Applying the Riemann--Lebesgue lemma to the difference of the two sine integrals gives $S(y+j)-S(j)\to0$ as $j\to\infty$. So $S(y)+\frac2y\bigl(\frac{\sin\pi y}\pi\bigr)^2\le1$, which is~\eqref{eq:kernel}. For monotonicity and convexity differentiate on the open interval, using the continuous limit at $1$ for $\omega$. The upper bound on $s^2\omega(s)$ is obtained by maximizing on this interval, and the bounds on the correction use the sine and cosine estimates in \texttt{SelPrice}. To justify integration at the endpoints let $P(s)=-\frac2\pi(1-s)\cot\pi s+\frac2{\pi^2s}$. The derivative of $P(s)+4s/3$ is nonnegative since $\omega_0(s)\ge-4s/3$. The primitive has finite limits at both ends, so this derivative is integrable. Subtracting $4/3$ gives integrability of the correction. The integral of $\omega_0$ over $(0,1)$ is the difference of the limits of $-\frac2\pi(1-s)\cot\pi s+\frac2{\pi^2s}$, that is $\frac2{\pi^2}\cdot2-\frac2{\pi^2}=\frac2{\pi^2}$, and over $(1,\infty)$ it is $-\frac2{\pi^2}$.
+\end{proof}
+
+We measure the gain in units of $b^2$ and put
+\[
+ \mathcal M=\frac{F(a)-\kappa}{\kappa\,b^2} .
+\]
+
+\begin{proposition}\label{prop:compare}
+For all $\Omega>0$
+\begin{equation}\label{eq:compare}
+ \mathcal M\ge\frac1\kappa\int_0^\infty\Bigl(\frac{2\,e^{-cz^2}}{(\pi bz)^2}-\omega_\Omega(bz)\,\Pi(z)\Bigr)dz ,
+\end{equation}
+where the integral converges at $0$ if its two parts are taken together.
+\end{proposition}
+
+\begin{proof}
+We use~\eqref{eq:kernel} for $y=\frac \Omega{2b}a\cdot x$ and take the mean over~$x$. With $s=bz/\Omega$ this gives
+\[
+ \frac{F(a)}{b^2}\ge\int_0^\infty \omega_\Omega(bz)(1-\Pi(z))\,dz .
+\]
+For a standard normal variable we have $\frac\kappa{b^2}=\int_0^\infty\frac2{(\pi bz)^2}(1-e^{-cz^2})\,dz$. In the difference we use $\int_0^\infty\bigl(\omega_\Omega(bz)-\frac2{(\pi bz)^2}\bigr)dz=0$.
+\end{proof}
+
+So only the points with $\Pi(z)>0$ and $bz<\Omega$ are harmful. For $z\le\frac1{2h}$ no cosine is negative, and by the sixth-order bound for $-\log\cos$ and $\sum a_i^6\ge b^4$
+\begin{equation}\label{eq:origin}
+ \Pi(z)\le\exp\Bigl(-\frac{y^2}2-\frac{b^2y^4}{12}-\frac{b^4y^6}{45}\Bigr),\qquad y=\pi z .
+\end{equation}
+Section~\ref{sec:A} uses this estimate to bound the integrated gain.
+
+\subsection{Points with a positive product}
+Let $z\ge\frac1{2h}$ and $\Pi(z)>0$, and let $k$ be the integer vector next to $za$. It is unique, since a tie would mean a zero of~$\Pi$. As $\abs{\cos\pi t}=(-1)^j\cos\pi t$ for the integer $j$ next to $t$, the sum $\sum k_i$ is even. As $za_1\ge\frac12$, $k\ne0$. So $k$ is a block with entries $k_1\ge k_2\ge\dots\ge0$. The cosine satisfies $\abs{\cos\pi t}\le e^{-c\dist(t,\Z)^2}$. So with
+\begin{equation}\label{eq:cell}
+ \lambda=a\cdot k,\quad r=\abs{k-\lambda a},\quad u=b\lambda,\quad d=\abs k^2=\lambda^2+r^2,\qquad
+ \Pi(z)\le e^{-cD^2},\quad D^2=(z-\lambda)^2+r^2 .
+\end{equation}
+We call $\lambda$ the center and $r$ the radius of~$k$. The set of all $z$ with nearest vector $k$ is the \emph{cell} of~$k$.
+
+\begin{lemma}\label{lem:gap}
+Let $l\in\Z^n$ with even $m=\abs l^2>0$, let $t=\abs{a\cdot l}$, and let the distance of $l$ to the line of $a$ be at most $p$, where $2hp\le1$. Let $g=\frac12\bigl(1+\sqrt{1-4h^2p^2}\bigr)$. Then
+\[
+ m\le2p^2\ \text{ and }\ t\le2hp^2,\qquad\text{or}\qquad bt\ge g^{3/2} .
+\]
+\end{lemma}
+
+\begin{proof}
+By integrality and by H\"older's inequality
+\begin{equation}\label{eq:Am}
+ t\le h\sum\abs{l_i}\le hm,\qquad t\le b^{1/2}\Bigl(\sum\abs{l_i}^{4/3}\Bigr)^{3/4}\le b^{1/2}m^{3/4} ,
+\end{equation}
+and $m\le t^2+p^2$. The first bound gives $h^2m\le(h^2m)^2+h^2p^2$, so if $h^2m\le1/2$ then $m\le2p^2$ and $t\le2hp^2$. Otherwise $h^2m\ge g$ and $\frac{t^2}m\ge1-\frac{p^2}m\ge1-\frac{h^2p^2}g=g$, and the second bound gives $bt\ge t^3m^{-3/2}\ge g^{3/2}$.
+\end{proof}
+
+We use this lemma for $l=k$ with $p=r$, and for differences $l=k'-k$ of two blocks with $p=r+r'$. It says that two centers are either close to each other or separated, on the scale $1/b$, by a definite gap.
+
+\begin{lemma}\label{lem:ratio}
+With~\eqref{eq:cell},
+\begin{align}
+ \sqrt R&\le u+2hr+\frac{r^2}\lambda ,\label{eq:ratio1}\\
+ R\Bigl(1+\frac{r^2}{\lambda^2}\Bigr)&\le u^2+4u\sqrt{h^2-b^2}\,r+6h^2r^2+\frac{4hr^3}\lambda+\frac{r^4}{\lambda^2} .\label{eq:ratio2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $k=\lambda a-v$ with $v\perp a$, $\abs v=r$. The triangle inequality for the vectors $(k_i^2)$ gives $\sqrt{dR}\le\lambda^2b+2\lambda hr+r^2$, and $\sqrt d\ge\lambda$. For the second inequality we expand $dR=\sum(\lambda a_i-v_i)^4$ and divide by $\lambda^2$. In the term $\sum a_i^3v_i$ we may replace $(a_i^3)$ by its projection off $a$, whose squared norm is $\sum a_i^6-b^4\le b^2(h^2-b^2)$.
+\end{proof}
+
+We will use these bounds on $R$ together with the exclusion of contacts, in particular to bound $u$ from below in~\eqref{eq:Au}.
+
+\subsection{Correction near other blocks}
+If $D(z)$ is small for the block $k$ and another block $k'$ is not much farther, then $za-k$ has large entries in the direction of $k'-k$, and the cosine is much smaller than the Gaussian bound. Let
+\[
+ G(t)=e^{ct^2}\cos\pi t\quad(0\le t<\tfrac12),\qquad G(t)=0\quad(t\ge\tfrac12) .
+\]
+Write $L(t)=\log G(\abs t)$ for $\abs t<\frac12$. This even function is concave and nonincreasing for $t\ge0$ in its domain. For each nonzero integer $j$ we have $L(t)\le j^2L(t/j)$, by the scaling inequality for $\log\cos$ in \texttt{SelLogCos}.
+
+\begin{lemma}\label{lem:switch}
+Let $z$ be in the cell of $k$ with $\Pi(z)>0$, $l\in\Z^n$, $m=\abs l^2>0$ and $\theta=(za-k)\cdot l/m$. Then
+\[
+ \Pi(z)\le e^{-cD^2}G(\theta_+)^m .
+\]
+If $l'\in\Z^n$ has $m'=\abs{l'}^2>0$ and $l$ and $-l'$ have nonnegative entries, then this holds for $l$ and $l'$ together:
+\[
+ \Pi(z)\le e^{-cD^2}G(\theta_+)^mG(\theta'_+)^{m'} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e_i=za_i-k_i$, so $\abs{e_i}<\frac12$ and $\Pi(z)=e^{-cD^2}\prod G(\abs{e_i})$. Apply the scaling inequality for $l_i\ne0$ and then concavity with weights $l_i^2/m$. This gives
+\[
+ \sum_i L(e_i)\le\sum_{l_i\ne0}l_i^2L(e_i/l_i)\le mL(\theta)\le mL(\theta_+).
+\]
+In the second case we use the places with $za_i>k_i$ for $l$ and those with $za_i<k_i$ for $l'$. Restricted to these places the inner products can only grow, and the two sets of places are disjoint.
+\end{proof}
+
+\section{Region A: the largest coefficient is at most 0.20}\label{sec:A}
+
+Let $h\le0.20$. We put $\Omega=2.75$, $L=1.245$ and $\tau=0.7$. For $0<z\le1/(2h)$ we have $bz/\Omega\le1/4$, so $0\le \omega_\Omega(bz)-2/(\pi bz)^2\le2/(3\Omega^2)$. In this correction we bound $\Pi(z)$ above by $e^{-cz^2}$, whose integral on the positive axis is $\kappa/2$. Beyond $1/(2h)$ we drop the positive Gaussian term in~\eqref{eq:compare}. Thus
+\begin{equation}\label{eq:Asum}
+ \mathcal M\ge\frac1\kappa\int_0^{1/(2h)}\frac{2(e^{-cz^2}-\Pi)}{(\pi bz)^2}\,dz-\frac1{3\Omega^2}-\frac1\kappa\int_{1/(2h)}^{\Omega/b}\omega_\Omega(bz)\,\Pi(z)_+\,dz ,
+\end{equation}
+where the first term can be bounded explicitly. In~\eqref{eq:origin} put $u=y^4b^2/12$, $v=u+y^6b^4/45$. Use $1-e^{-v}\ge v-v^2/2+u^3/6-u^4/24$. Integrating the resulting polynomial times the Gaussian over the whole positive axis gives
+\[
+ \frac1{12}+\frac7{480}b^2-\frac{119}{1152}b^4-\frac{46529}{92160}b^6\ge\frac1{12}\qquad(b^2\le0.04).
+\]
+Before division by $\kappa$ the discarded tail costs at most $10^{-6}$, by integrating an upper bound beyond $z=2.5$.
+
+\emph{Far points.} On the set where $D(z)\ge L$ we have $\abs\Pi\le e^{-(c-\tau)L^2}e^{-\tau D^2}$, and by the inequality of the weighted means, with the weights $a_i^2$,
+\[
+ e^{-\tau D(z)^2}\le\sum_{i:a_i>0}a_i^2\exp\bigl(-\tau\dist(z,\tfrac1{a_i}\Z)^2\bigr) .
+\]
+We use $\omega_\Omega(bz)\le\frac1{4b^2z^2}$. For the cell around $j/a_i$ with $j\ge1$, let $\nu=a_i/j$ and $z=\frac1\nu+y$. Then $z^{-2}\le\nu^2(1-2\nu y+8\nu^2y^2)$, and the linear term has the mean zero with respect to the Gaussian. For the cell at $0$ use $z^{-2}\le4h^2$, $\int_{1/(2h)}^\infty e^{-\tau z^2}dz\le(h/\tau)e^{-\tau/(4h^2)}$ and $b^2\ge h^4$. Using $H=0.20$ in the bounds for the cell costs, the far part of the last integral before division by $\kappa$ is at most
+\begin{equation}\label{eq:far}
+ \frac14e^{-(c-\tau)L^2}\Bigl[\sqrt{\frac\pi\tau}\Bigl(\frac{\pi^2}6+\frac{4H^2}\tau\cdot\frac{\pi^4}{90}\Bigr)+\frac{4\,e^{-\tau/(4H^2)}}{\tau H}\Bigr]\le0.00169 .
+\end{equation}
+
+\emph{Near points.} So it suffices to show that the points $z\ge\frac1{2h}$ with $D(z)\le L$, $\Pi(z)>0$, $bz<\Omega$ contribute at most $0.037\,\kappa$ to the last integral, since $\kappa\bigl(\frac1{12}-\frac1{3\Omega^2}-0.037\bigr)\ge0.00169+10^{-6}$. Let $k$ be the nearest block of such a point. Use Lemma~\ref{lem:gap} throughout with $H=0.20$ in place of $h$. For $l=k$ the first alternative would give $\lambda\le Hd\le2HL^2<2.5-L\le\lambda$, so $u\ge g^{3/2}$ with $p=r$. Let $r\le0.692$. Then $u\ge0.97$, so $\lambda=u/b\ge4.85$, $d\ge24$, and $\rho<0.70$ by~\eqref{eq:rrho}. If $d<162$ then $k$ is listed at radius $0.70$ by the short-block check in \texttt{SelCoverage}. This would give a contact. Thus $d\ge162$, $\lambda\ge12.7$ and, since there is no contact, $R>8$, and by~\eqref{eq:ratio1}
+\begin{equation}\label{eq:Au}
+ u\ge2.8284-0.4\,r-\frac{r^2}{12.7} .
+\end{equation}
+
+\emph{Clusters.} Among all these blocks we choose one with least radius $r$, and remove with it all blocks $k'$ with $H^2\abs{k'-k}^2\le\frac12$. We repeat this with the remaining ones. The removed blocks form the \emph{cluster} of~$k$. By Lemma~\ref{lem:gap} any two representatives $k,k'$ satisfy
+\begin{equation}\label{eq:Asep}
+ b\abs{\lambda-\lambda'}\ge g(r+r')^{3/2},\qquad g(p)=\tfrac12\bigl(1+\sqrt{1-0.16p^2}\bigr) ,
+\end{equation}
+where $2Hp\le0.4\cdot2.49<1$. In the cluster of $k$ put $y=z-\lambda$. For another block $k+l$ put $m=\abs l^2$, $t=a\cdot l$, $\psi_l=(\lambda a-k)\cdot l/m$. Then $m\le12$ is even, $\abs t\le Hm$ and $m-t^2\le(r+L)^2$. Let $M$ be the largest nonnegative even $m\le12$ with $m-H^2m^2\le(r+L)^2$. Thus $\abs y\le L+HM$. Let $\psi$ be the largest of the numbers $\psi_l$ and~$0$. Since $k$ has least radius, $2m\psi_l\le m-t^2$, so $\psi\le\frac12$. On the cell of $k$ apply Lemma~\ref{lem:switch} to a maximizing $l$ if $\psi>0$, and use the Gaussian alone otherwise. Since $m\ge2$, the sixth-order bound gives
+\[
+ \Pi(z)\le\exp\Bigl(-c\bigl(r^2+y^2+3.289\,q^4+8.65\,q^6\bigr)\Bigr),\qquad q=(\psi-H\abs y)_+ .
+\]
+On the cell of $k+l$ put $s=(za-k)\cdot l/m=\psi_l+ty/m$. Then $D^2=r^2+y^2+m-2ms$ and $\abs{1-s}<\frac12$, since every rounding error is less than $\frac12$ and $\sum\abs{l_i}\le m$. Applying Lemma~\ref{lem:switch} with the sign of $l$ giving a nonnegative argument, we get the factor $G(\abs{1-s})^m$. As $\cos\pi(1-s)\le\min(1,\pi(s-\frac12))$, we have
+\[
+ \Pi(z)\le e^{-c(r^2+y^2-ms^2)}\min(1,\pi(s-\tfrac12))^m,\quad
+ s\le\min\Bigl(\psi,\frac r{\sqrt m}\Bigr)+H\abs y,\quad
+ s\le\frac12+\frac{2w\abs y-w^2}{2m}
+\]
+with $w=\min(Hm,\abs y)$, by Cauchy--Schwarz and the bound on $2m\psi_l$.
+
+\emph{The cost of a cluster.} At a point $z=\lambda+y$ we take the largest bound over the possible cells, and always also the bound from $D^2\ge r^2+(\abs y-HM)_+^2$. The weights at $u\pm b\abs y$ are used together. By convexity their sum increases with $b\abs y$, so we use $H$ in place of~$b$. The following calculation gives an upper bound for the cost, divided by~$\kappa$, if $r_0\le r\le r_1$ and $\psi_0\le\psi\le\psi_1$. Here $\bar u$ is a lower bound for~$u$, and $\delta$ is the step in~$\abs y$.
+{\small
+\begin{enumerate}
+\renewcommand{\labelenumi}{\arabic{enumi}.}
+\item Let $M$ be the largest even $m\le12$ with $m-H^2m^2\le(r_1+L)^2$. Put $\mathrm{cost}=0$.
+\item For $y_0=0,\delta,2\delta,\dots$ while $y_0<L+HM$, with $y_1=y_0+\delta$, do steps 3 to 8.
+\item \quad (Cell of $k$.) $q=(\psi_0-Hy_1)_+$ and $\mathcal P=\exp\bigl(-c(r_0^2+y_0^2+3.289\,q^4+8.65\,q^6)\bigr)$.
+\item \quad (Cells of $k+l$.) For $m=2,4,\dots,M$ let $w=\min(Hm,y_1)$ and $s=\min\bigl(\psi_1+Hy_1,\frac{r_1}{\sqrt m}+Hy_1,\frac12+\frac{2wy_1-w^2}{2m}\bigr)$.
+\item \quad If $s>\frac12$, replace $\mathcal P$ by the maximum of $\mathcal P$ and $e^{-c(r_0^2+y_0^2-ms^2)}\min(1,\pi(s-\frac12))^m$.
+\item \quad (Any cell.) Replace $\mathcal P$ by the minimum of $\mathcal P$ and $\exp\bigl(-c(r_0^2+(y_0-HM)_+^2)\bigr)$.
+\item \quad $\mathcal W=\omega_\Omega(\bar u-Hy_1)+\omega_\Omega(\bar u+Hy_1)$.
+\item \quad Add $\delta\,\mathcal P\,\mathcal W$ to the cost.
+\item Divide the cost by $\kappa$, and take the largest result over the rectangles in $r$ and $\psi$.
+\end{enumerate}}
+\noindent In the first column of Table~\ref{tab:A} we have $\bar u$ from~\eqref{eq:Au} at $r=r_1$. In the other five we use $\omega_\Omega(v)\le1/(4v^2)$ in step~7: after multiplication by $u^2$ the sum decreases in~$u$, so we take for $\bar u$ the lower bound in the table, and the result is multiplied by $\bar u^2/u^2$.
+
+The steps in $\abs y$ are $0.010$, reduced to $0.004$ for the second column and $0.006$ for $0.710\le r\le0.770$. We divide the first column at multiples of $0.04$ in $r$, the second at $\psi=0.375,0.440$, and the third at $r=0.770$ and, below this cut, at $\psi=0.360,0.415,0.450$.
+
+\begin{table}[t]
+\centering\small
+\caption{Region A. The cost of a cluster whose representative has radius $r$ and scaled center~$u$.}
+\label{tab:A}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$r$ up to & $0.692$ & $0.710$ & $0.815$ & $0.900$ & $1.050$ & $1.245$\\
+\midrule
+$u$ at least & $2.513$ & $0.969$ & $0.959$ & $0.950$ & $0.931$ & $0.902$\\
+cost$/\kappa$ at most & $0.00345$ & $0.02445\,u^{-2}$ & $0.0226\,u^{-2}$ & $0.019\,u^{-2}$ & $0.012\,u^{-2}$ & $0.007\,u^{-2}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The sum.} The scaled centers of the representatives lie below $\Omega+HL<3$ and are separated by~\eqref{eq:Asep}. A recursion over the six classes of radii, starting each center at the larger of its lower bound and the preceding center plus the gap (using the two upper radii), rounding gaps down to multiples of $0.001$ and costs in units of $\kappa$ up to millionths, shows that the sum of the costs is at most $0.037\,\kappa$. The check in \texttt{SelACert} uses recursion depth seven. This proves Lemma~S for $h\le0.20$.

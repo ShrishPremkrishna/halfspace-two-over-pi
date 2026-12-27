@@ -1,0 +1,239 @@
+\section{Blocks of twos and ones}\label{sec:twos}
+
+Let $k=(2^\ell,1^m)$ up to zeros, with $\ell\ge1$ and $m$ even, so $d=4\ell+m$. Let $I$ be the sum of the $\ell$ bits with coefficient~$2$ and $J$ the sum of the $m$ bits with coefficient~$1$, so $H=2I+J$. We prove Lemma~B for all these blocks with the radii in Table~\ref{tab:list}.
+
+\step{Counts}
+In this step let $m\ge2$, so that $p>0$. We delete one bit in the definition of $C_i$. For a one, the rest of $H$ is odd, and $C_i=\frac12\Pr(\text{rest}=\pm1)=p$. For a two the rest is even, and $C_i=\Pr(\text{rest}=0)+\frac12\Pr(\text{rest}=\pm2)=p'+p$, where $p'=\Pr(H=0)$ for the block with one two fewer. Put $\xi=p'/p-1$. Then $M=C\cdot k=2\ell(p+p')+mp$, and
+\begin{equation}\label{eq:drift2}
+ M=p\,(d+2\ell\xi),\qquad \Bigl|C-\frac Mdk\Bigr|=p\,\xi\sqrt{\frac{\ell m}d} ,
+\end{equation}
+and the vector $C-\frac Mdk$ is constant on each of the two groups. We write $p=p(\ell,m)$ and $\xi=\xi(\ell,m)$. We need a recursion and two moments. Let $[\,\cdot\,]$ denote the constant coefficient of a Laurent polynomial in $z$, let $\partial=z\frac d{dz}$, and
+\[
+ y=\tfrac12(z+z^{-1}),\qquad c=\tfrac{1+y}2,\qquad\nu=\tfrac m2 .
+\]
+Then $p(\ell,m)=[y^\ell c^\nu]$, since $c=\frac14(z^{1/2}+z^{-1/2})^2$. We have $(\partial y)^2=y^2-1=2c(y-1)$ and $\partial^2y=y$, and $[\partial\phi]=0$ for every~$\phi$. For $\ell\ge2$, with $\phi=(\partial y)y^{\ell-1}c^\nu$ this is
+\begin{equation}\label{eq:rec}
+ (\ell+\nu)\,p(\ell,m)=\nu\,p(\ell-1,m)+(\ell-1)\,p(\ell-2,m),
+\end{equation}
+which is a recursion for $\xi$ with $\xi(1,m)=\frac2m$. On ties $J=-2I$, so $\E I^2\one_{H=0}=-\E I\,\frac J2\one_{H=0}=-[\partial(y^\ell)\,\partial(c^\nu)]=\frac{\ell m}2(p'-p)$, and $\E I^4\one_{H=0}=[\partial^2(y^\ell)\,\partial^2(c^\nu)]$ is computed in the same way. For $\tau_1=\E(I^2\mid H=0)$ and $\tau_2=\frac13\bigl(\E(I^4\mid H=0)+2\tau_1\bigr)$ the result is, with~\eqref{eq:rec},
+\begin{equation}\label{eq:tau}
+ \tau_1=\tfrac{\ell m}2\xi,\qquad
+ 3\tau_2=\tfrac{\ell m}2(\nu-1)+\bigl[\nu+2-(\nu-1)(\nu-1+2\ell)\bigr]\tau_1 .
+\end{equation}
+
+\step{Few ones}
+\emph{No ones.} For even $\ell$ the vector $k/2$ is a flat block, and by~\eqref{eq:half} the radius $0.70$ is allowed for $k$. For odd $\ell$ we test $k/2=(1^\ell)$ at $t=0.35$. The form $\sum x_i$ has no zero, and its correlations are all equal, so they are orthogonal to~$v$, and $W\ge(\ell p_{\ell-1})^2/(\ell+t^2)$ with $\ell p_{\ell-1}=(\ell+1)p_{\ell+1}$. By~\eqref{eq:wallis} this is greater than $K$, because $(\ell+1)^2>(\ell+0.1225)\bigl(\ell+\frac32+\frac1{8\ell+12}\bigr)$.
+
+\emph{Two ones, $\ell$ even.} A tie has $I=J=0$, so $p=\frac12p_\ell$, and $M=(2\ell+1)p_\ell$. We use the null direction $E=(I-\ell J)/\sqrt{\ell+2\ell^2}$. It is orthogonal to~$k$ and vanishes on ties. Elsewhere $\abs E\le\abs H$: this is clear for $I=0$, and otherwise $\abs I\ge2\ge\abs J$, $\abs H\ge\abs I$ and $\abs{I-\ell J}\le(\ell+1)\abs I$, where $(\ell+1)^2\le \ell+2\ell^2$. So Lemma~\ref{lem:test}(iii) applies with $\epsilon=t=1$. The remainder $T$ has coefficient sum $0$ on both groups. So $C\cdot\tau=0$. On ties the two ones have opposite signs, and their part of $T$ is a free bit with at least the same energy, and $\E\abs T\one_{H=0}\ge\frac23\cdot\frac12p_\ell$ by Lemma~\ref{lem:slice}. The test gives
+\[
+ W\ge\frac{p_\ell^2(2\ell+\frac43)^2}{4\ell+3}>K .
+\]
+
+\emph{Two ones, $\ell$ odd.} On a tie the two ones have the same sign, opposite to $I=\pm1$. We take for $E$ the normalized difference of these two bits. Off the ties $\abs E\ne0$ implies $J=0$ and $\abs H\ge2$, so $\epsilon^2=\frac12$, and $t=0.81$ is allowed. Here $p=\frac12p_{\ell+1}$, and $M=4(\ell+1)p$, since $\E\abs I=\E\abs{I\pm1}=(\ell+1)p_{\ell+1}$. On ties the ones become one bit that completes the twos to a balanced slice of length $\ell+1$. The term $C\cdot\tau$ is at least $-p/\sqrt{\ell(2\ell+1)}$ by~\eqref{eq:drift2}, since $\xi=\frac1\ell$ here. For $\ell\ge3$ the two terms are at least $(\frac23-\frac14)p$. For $\ell=1$ we have $\tau=(\gamma,-\gamma,-\gamma)$ and free coefficients with the energy $1-3\gamma^2$. On ties $T$ is a sign sum with the energy $1+6\gamma^2$, and $\abs{C\cdot\tau}=\abs\gamma\,p$ because of $p'=2p$. So the two terms are at least $p\bigl((\frac12+3\gamma^2)^{1/2}-\abs\gamma\bigr)\ge p/\sqrt3$. In all cases $(M+0.81\cdot\frac5{12}p)^2>K(d+0.81^2)$ by~\eqref{eq:wallis}.
+
+\step{One two}
+Let $\ell=1$ and $m\ge4$. We add a multiple of $k$ to $v$ such that the coefficients $a_i$ of the ones have the sum zero. This does not change $V$ on ties. Let $\gamma$ be the new coefficient of the two, where we may assume $\gamma\ge0$, $A=\sum a_i^2$, and let $\Phi$ be the sum of the squares of the free coefficients. The multiple is $\frac{2\gamma}dk$, so
+\[
+ A+\Phi+\gamma^2-\frac{4\gamma^2}d=A+\Phi+\frac md\gamma^2=1 .
+\]
+We have $p=\frac m{m+2}p_m$, $p'=p_m$ and $M=(m+2)p_m$, and $\abs{C\cdot v}=(p+p')\gamma-\frac{2\gamma}dM=\frac{2\gamma}{m+4}\,p$. So it suffices to prove
+\begin{equation}\label{eq:lone}
+ \E(\abs V\mid H=0)-\frac{2\gamma}{m+4}\ge s_m ,
+\end{equation}
+where $s_m$ is chosen by~\eqref{eq:radial}. For $t=0.60$ the numbers $s_4=0.380$ and $s_6=0.485$ are sufficient, for $m=8$ and $t=0.654$ we use $s_8=0.553$, for $m=10$ and $t=0.70$ we use $s_{10}=0.587$, and for $m\ge12$ and $t=1/\sqrt2$ the following choice, using~\eqref{eq:wallis},
+\[
+ s_m=\frac{((8m+4)(2m+5)-8(8m+4)+2m+9)(m+2)}{\sqrt2\,(8m+4)(2m+5)m}.
+\]
+
+If $m=4$, the ties with a positive two have one positive one, at a uniform place~$i$. Then $V=\gamma+2a_i$ plus the free part, up to the sign. With $\varphi=\sqrt{\Phi/2}$ and $B=\frac14\sum_i\max(\varphi,\abs{\gamma+2a_i})$ the left mean in~\eqref{eq:lone} is at least $B\ge\gamma$. The numbers $\max(\varphi,\abs{\gamma+2a_i})-\varphi$ are nonnegative and have the sum $4(B-\varphi)$. So $\frac14\sum(\gamma+2a_i)^2\le\varphi^2+2\varphi(B-\varphi)+4(B-\varphi)^2$, and with $d=8$
+\[
+ 1=\frac14\sum(\gamma+2a_i)^2-\frac{\gamma^2}2+2\varphi^2\le4B^2-6B\varphi+5\varphi^2-\frac{\gamma^2}2\le4B^2-\frac{\gamma^2}2 .
+\] If $\gamma\le0.9B$, then $B-\frac\gamma4\ge0.775B\ge0.3875$, and otherwise $1\le3.595B^2$ and $\frac34B>0.38$.
+
+If $m\ge6$, a tie arises as follows. Choose two ones at random and match the remaining ones at random. Give the triple (the two and the two chosen ones) a sign, where the ones are opposite to the two, and give the matched pairs opposite signs. This is the single admissible matching in the case $\ell=1$ of Lemma~\ref{lem:matching} below, up to permutations. Let $a_{ij}=a_i+a_j$ for the chosen ones, and let $S$ be the sum of the squared differences of the $a_l$ along the other pairs. The value of $V$ on the triple is $\pm(\gamma-a_{ij})$. After replacing $a$ by $-a$ the number $Z$ in~\eqref{eq:match} is
+\[
+ Z=(\gamma+a_{ij})^2+S+\Phi=Y+(1-\theta)(\gamma+a_{ij})^2,\qquad Y=\theta(\gamma+a_{ij})^2+S+\Phi ,
+\]
+where we may choose $\theta\in(0,1]$. As $\E a_{ij}=0$, we have $\E\abs{\gamma+a_{ij}}\ge\gamma$. By the triangle inequality for the vectors $\bigl(\sqrt{1-\theta}\,(\gamma+a_{ij}),\sqrt Y\bigr)$ and by H\"older's inequality
+\begin{equation}\label{eq:lonesplit}
+ 2\,\E(\abs V\mid H=0)^2\ge(\E\sqrt Z)^2\ge(1-\theta)\gamma^2+(\E\sqrt Y)^2\ge(1-\theta)\gamma^2+\frac{(\E Y)^3}{\E Y^2} .
+\end{equation}
+We choose $\theta=1$ for $m\in\{6,8\}$, $\theta=\frac57$ for $m=10$ and $\theta=\frac47$ for $m\ge12$.
+
+The two moments of $Y$ are elementary. Write $R_j=\sum a_i^j$ and $\Delta=m(m-1)$. For ordered distinct places the means of $a^2$, $ab$, $a^3$, $a^2b$, $a^4$, $a^3b$, $a^2b^2$, $a^2bc$, $abce$ are
+\[
+ \frac Am,\ \frac{-A}\Delta,\ \frac{R_3}m,\ \frac{-R_3}\Delta,\ \frac{R_4}m,\ \frac{-R_4}\Delta,\ \frac{A^2-R_4}\Delta,\ \frac{2R_4-A^2}{\Delta(m-2)},\ \frac{3A^2-6R_4}{\Delta(m-2)(m-3)} .
+\]
+With $U=\theta\gamma^2+\Phi$ and $Y=U+2\theta\gamma a_{ij}+Y'$, $Y'=\theta a_{ij}^2+S$, one finds
+\[
+ \E Y'=\frac{(m-2)(m+2\theta)}\Delta A,\qquad\E a_{ij}^2=\frac{2(m-2)}\Delta A,\qquad\E a_{ij}Y'=-\frac{2(m-\theta(m-4))}\Delta R_3 ,
+\]
+and $\E Y'^2=\theta^2\E a_{ij}^4+2\theta\,\E a_{ij}^2S+\E S^2=c_2A^2-c_4R_4$ with numbers $c_2$, $c_4>0$ that are rational in~$m$. So
+\[
+ \E Y^2=U^2+2U\,\E Y'+4\theta^2\gamma^2\,\E a_{ij}^2+4\theta\gamma\,\E a_{ij}Y'+c_2A^2-c_4R_4 .
+\]
+Since $\sum a_i=0$, we have $R_3^2\le A\bigl(R_4-\frac{A^2}m\bigr)$, and the terms with $R_3$ and $R_4$ are at most $c_2A^2-\frac{c_4}mA^2+\frac{16\,\theta^2\gamma^2(m-\theta(m-4))^2}{\Delta^2c_4}A$ by the inequality $2\alpha\beta-c_4\beta^2\le\alpha^2/c_4$. The result is an upper bound for $\E Y^2$ that depends on $\gamma$, $A$, $\Phi$ only. We insert it in~\eqref{eq:lonesplit}. Then~\eqref{eq:lone} is a polynomial inequality in $\gamma$ and the ratio of $A$ and $\Phi$, of degree $6$ in $\gamma$. For $\gamma\ge1$, and for $m=6$ already for $\gamma\ge0.61$, we use $\E(\abs V\mid H=0)\ge\gamma$ instead. For $\gamma\le1$ we substitute $m=12+m'$ and check that all coefficients of the polynomial in $m'\ge0$ and in the nonnegative coordinates of each interval of $\gamma$ are nonnegative. The intervals are $[0,\frac12]$, $[\frac12,\frac34]$, $[\frac34,1]$. For $m=6$ the interval $[0,0.61]$ needs no subdivision, and for $m=8,10$ ten equal intervals are used.
+
+\step{Four ones}
+\emph{Even $\ell\ge2$.} Write $P=p_\ell$, so $\Pr(I=2)=\frac \ell{\ell+2}P$. A tie has $J=I=0$, with probability $\frac38P$, or $J=-2I=\pm4$, with probability $\frac18\cdot\frac \ell{\ell+2}P$. By~\eqref{eq:tau} this gives $\xi p=\frac P{4(\ell+2)}$, and $M=(2\ell+\frac32)P$ by~\eqref{eq:drift2}. Let
+\[
+ E=g\Bigl(I-\frac{2\ell}dH\Bigr)=g\Bigl(-\frac J2+\frac H{2(\ell+1)}\Bigr),\qquad g=\sqrt{\frac{\ell+1}\ell} ,
+\]
+the normalized form that is orthogonal to $k$ and constant on each group. Let $v=\alpha e+\beta\tau$ with $\alpha\ge0$, after a change of the sign of $E$. We use the tilted test with $w=\min(\alpha,0.85)$. For $w=\alpha$ it is the radial test. As $H\equiv J\pmod4$, we have $\abs J\le\abs H$ off the ties, so $\abs{E/H}\le g\frac{\ell+2}{2(\ell+1)}$, and $w=0.85$ is allowed. On ties $E=gI$, and by~\eqref{eq:drift2} $\abs{C\cdot e}=p\,\xi/g$. Hence
+\[
+ C\cdot e+\E\abs E\one_{H=0}\ge\frac{g\ell P}{4(\ell+2)}-\frac P{4g(\ell+2)}=P\,\frac{g\,\ell^2}{4(\ell+1)(\ell+2)}=:A_\ell
+\]
+for both signs of $E$. The form $T$ has coefficient sum zero on both groups, so $C\cdot\tau=0$ and on ties the mean of $T$ is zero for $I=\pm2$. On $I=J=0$ Lemma~\ref{lem:slice} gives $\E\abs T\one_{I=J=0}\ge B_\ell$ with $B_2=\frac23\cdot\frac38P=\frac14P$ and $B_\ell=\frac12\cdot\frac38P$ for $\ell\ge4$. So the bracket in Lemma~\ref{lem:test} is at least $wA_\ell+\sqrt{1-w^2}B_\ell$, a concave function of~$w$. We use the lower bounds $0.109$ for $\ell=2$, $9/128$ for $\ell=4$ and $0.185P$ for $\ell\ge6$, as the values at $w=0$ and $w=0.85$ show. At $t=0.70$ this gives $W>K$: for $\ell=2$ and $\ell=4$ with the exact values of $p_\ell$, and for $\ell\ge6$ by~\eqref{eq:wallis}, since
+\[
+ (2\ell+1.5+0.7\cdot0.185)^2>(4\ell+4.49)\Bigl(\ell+\frac12+\frac1{8\ell+4}\Bigr) .
+\]
+
+\emph{Odd $\ell\ge5$.} Now $P=p_{\ell+1}$, $p=\frac P2$ and $M=(2\ell+\frac52)P$. On a tie one of the ones, at a uniform place $i$, is opposite to the other three, and the sign of these three completes the twos to a balanced slice of length $\ell+1$. Let $u_j$ and $c_j$ be the coefficients of $V$ on the ones and the twos, $w_i=\sum_ju_j-2u_i$, $\bar c$ the mean of the $c_j$, and let $B$ be the sum of the energies of the centered $c_j$ and of the free coefficients. Let $S_i$ be the mean of $\abs V$ for given~$i$. On such a tie, with the sign $\varsigma$ of the three ones, $V=\varsigma(w_i-\bar c)+\sum(c_j-\bar c)x_j$ plus the free part, because the bits of the twos have the sum $-\varsigma$. Then $S_i\ge\abs{w_i-\bar c}$, the mean over the other bits, and $S_i\ge g:=\sqrt{B/3}$ by Lemma~\ref{lem:slice}. From $v\cdot k=0$ we have $\sum u_j=-2\ell\bar c$, so
+\[
+ \tfrac14\sum(w_i-\bar c)^2=\sum u_j^2+(2\ell+1)\bar c^2\ge\sum u_j^2+\ell\bar c^2=1-B .
+\]
+With $S=\sum S_i\ge4g$, and as the numbers $S_i-g\ge0$ have the sum $S-4g$,
+\[
+ 4\le12g^2+\sum S_i^2\le12g^2+2gS-4g^2+(S-4g)^2=S^2-6g(S-4g)\le S^2 .
+\]
+So $\E(\abs V\mid H=0)=\frac S4\ge\frac12$. By~\eqref{eq:drift2} $\abs{C\cdot v}\le\frac p{2\sqrt{\ell(\ell+1)}}\le0.1\,p$. At $t=0.70$ the radial test gives $W>K$, since $(2\ell+2.5+0.14)^2>(4\ell+4.49)\bigl(\ell+\frac32+\frac1{8\ell+12}\bigr)$.
+
+\emph{Three twos.} For $k=(2^3,1^4)$ we have $p=\frac3{16}$ and $M=\frac{51}{16}$. Here the matching described next has exactly one triple. This makes a quartic term in the centered coefficients of the ones change its sign, and we use $\sum a_i^4\le\frac7{12}(\sum a_i^2)^2$ for four numbers with sum zero. With this estimate the quadratic test below uses $t=1/\sqrt2$, $\theta=1.65$, $D=0.1021$ and $\Lambda=17.2857$ to give radius $0.70$.
+
+\step{At least two twos and six ones}
+\begin{lemma}\label{lem:matching}
+Let $\ell\ge1$ and let $m\ge2$ be even. Call an integer $j$ admissible if $j\equiv\ell\pmod2$ and $0\le j\le\min(\ell,m/2)$. Write $S_j$ for the sum of $j$ independent signs. If a function $u$ satisfies $\E u(S_j)\ge A+Bj+Cj^2$ for every admissible $j$, then
+\[
+ \E(u(I)\mid H=0)\ge A+B\tau_1+C\tau_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Subtract $A+Bx^2+C(x^4+2x^2)/3$ from $u(x)$. Its mean at $S_j$ is $A+Bj+Cj^2$, and on ties it is $A+B\tau_1+C\tau_2$ by~\eqref{eq:tau}. It remains to transfer nonnegativity. Write $L_{\ell,m}(u)=\E u(I)\one_{H=0}$ and $\bar u(x)=(u(x+1)+u(x-1))/2$. For $\ell,m\ge2$, marking a cancelling triple or an opposite pair of twos gives
+\[
+\begin{aligned}
+ &(2\ell m(m-2)+8(\ell+m-1)\ell^2)L_{\ell,m}(u)\\
+ &\qquad=2\ell m(m-1)L_{\ell-1,m-2}(\bar u)
+          +8(\ell+m-1)\ell(\ell-1)L_{\ell-2,m}(u).
+\end{aligned}
+\]
+Indeed the two orientations of a marked triple have weights $(\ell\mp I)(m\pm J)(m-2\pm J)$ and the opposite pairs have total weight $8(\ell+m-1)(\ell^2-I^2)$. Their sum is constant on $J=-2I$. Deleting the marked bits gives the two terms on the right. An admissible walk for $\bar u$ in the first term adds one sign and an admissible walk in the second term needs no change. Thus induction on $\ell$ proves nonnegativity. If $\ell=0$ or $m=0$ a tie forces $I=0$ and if $\ell=1$ and $m\ge2$ the two possible signs have equal weight.
+\end{proof}
+
+For each admissible $\mathcal T=j$, make $j$ triples, each with a two and two ones. Match the remaining bits in pairs of equal weight. Choose the positions by independent uniform permutations in the two groups. In each triple give the ones the sign opposite to the two, and in each pair use opposite signs. Choose the signs of the parts independently. Then $I$ has the law of $S_j$, and given $I$ the signs are uniform in the two groups with their prescribed sums. Thus we can use the lemma with $u(I)$ equal to the mean of $\abs V$ at these sums.
+
+In what follows take $\ell\ge2$ and even $m\ge6$. For moments of degree at most two in $\mathcal T$ we use $\E$ to denote averaging over the permutations followed by the linear substitution
+\[
+ 1\mapsto1,\qquad\mathcal T\mapsto\tau_1,\qquad\mathcal T^2\mapsto\tau_2 .
+\]
+We apply the substitution to the quadratic lower bound on $\sqrt Z$ below. This is precisely the operation in Lemma~\ref{lem:matching}.
+
+The energies of $V$ are $w=(w_0,w_1,w_2,w_3)$: the squared norms of the centered coefficients of the ones and of the twos, the energy $w_2$ of the part that is constant on each group, and the energy of the free coefficients. Their sum is~$1$. Put $\eta=\frac d{\ell m}$, $\Delta_0=m(m-1)$, $\Delta_1=\ell(\ell-1)$. 
+Let $a_i$ and $c_j$ be the centered coefficients of the ones and of the twos, so $w_0=\sum a_i^2$, $w_1=\sum c_j^2$. The part of $V$ that is constant on the groups is orthogonal to~$k$, so it has the values $c_0$ on the twos and $-\frac{2\ell}mc_0$ on the ones, and its energy is $w_2=c_0^2\,\frac{\ell d}m$. Taking $c_0\ge0$ by changing the overall sign of $V$ if necessary, on a triple it has the value $\pm c_0(1+\frac{4\ell}m)=\pm\sqrt{\eta w_2}$, and on a matched pair it vanishes. The ones in the triples are also in pairs. So the ones are matched completely, at random, and $\mathcal T$ of the $\frac m2$ pairs $\{i,i'\}$ belong to triples. Put $\varepsilon=1$ for these and $\varepsilon=-1$ for the other pairs. Then the number $Z$ in~\eqref{eq:match} is
+\begin{gather*}
+ Z=w_0+w_1+w_3+\mathcal T\eta w_2+2X_0-2X_1-2X_{01}+2\sqrt{\eta w_2}\,(Y_1-Y_0),\\
+ X_0=\sum_{\text{pairs of ones}}\varepsilon a_ia_{i'},\qquad X_1=\sum_{\text{matched twos}}c_jc_{j'},\qquad X_{01}=\sum_{\text{triples}}c_j(a_i+a_{i'}),
+\end{gather*}
+where $Y_1$ is the sum of the $c_j$ and $Y_0$ the sum of the $a_i$ in the triples. We need the resulting expressions for $Z$ and $Z^2$, with an upper bound for the latter. When both $\gamma_i$ below are positive, they satisfy
+\begin{equation}\label{eq:qU}
+ \E Z=g\cdot w,\qquad g=\Bigl(1+\frac{m-4\tau_1}{\Delta_0},\ 1+\frac{\ell-\tau_1}{\Delta_1},\ \eta\tau_1,\ 1\Bigr),\qquad \E Z^2\le w^{\mathsf T}Uw ,
+\end{equation}
+where the symmetric matrix~$U$ is the sum of three parts,
+\[
+ U=gg^{\mathsf T}+(\tau_2-\tau_1^2)bb^{\mathsf T}+U',\qquad b=\Bigl(-\frac4{\Delta_0},-\frac1{\Delta_1},\eta,0\Bigr).
+\]
+The first part is the square of the mean. The vector $b$ is the derivative of $g$ in~$\tau_1$, and the second part comes from substituting into the square of the conditional mean. After the same substitution, $w^{\mathsf T}U'w$ bounds the conditional variance from above. For the group $i=0$ of the ones and the group $i=1$ of the twos let
+\[
+\begin{array}{c|cccc}
+ i&n_i&\delta_i&\phi_i&\lambda_i\\\hline
+ 0&m&\frac m2&\frac{m^2}4-2m\tau_1+4\tau_2&2m\tau_1-4\tau_2\\[2pt]
+ 1&\ell&\frac{\ell-\tau_1}2&\frac{\ell^2-2\ell\tau_1+\tau_2}4&\ell\tau_1-\tau_2
+\end{array}
+\qquad
+ \omega_i=\frac{12(\phi_i-\delta_i)}{\Delta_i(n_i-2)(n_i-3)},
+\]
+\[
+ \gamma_i=\frac{4\delta_i}{\Delta_i}+2\omega_i,\qquad
+ \zeta_i=\frac\eta{4\gamma_i}\Bigl(\frac{4G_i\lambda_i}{\Delta_i(n_i-2)}\Bigr)^2,\qquad G_0=4,\ G_1=2 ,
+\]
+where $\omega_i=0$ if $n_i\le3$, and $U'_{11}=\zeta_1=\lambda_1=0$ if $\ell=2$. The nonzero entries of $U'$ are
+\begin{gather*}
+ U'_{ii}=\frac{4\delta_i}{\Delta_i}+\omega_i-\frac{4\phi_i}{\Delta_i^2}-\frac{\gamma_i}{n_i},\qquad
+ U'_{i2}=U'_{2i}=\frac{2\eta\lambda_i}{\Delta_i}+\frac{\zeta_i}2\qquad(i=0,1),\\
+ U'_{01}=U'_{10}=4\Bigl(\frac{\tau_1(m-2)}{\ell\Delta_0}+\frac{2(\tau_2-\tau_1)}{\Delta_0\Delta_1}\Bigr).
+\end{gather*}
+\begin{proof}[Proof of~\eqref{eq:qU}]
+Let $n$ be the length of the group and $A=\sum a_i^2$, $R_j=\sum a_i^j$ for centered numbers $a_i$. Only use products with at most $n$ distinct places. In particular, the covariance with $Y_1$ vanishes for $\ell=2$, since there are either no triples or no matched twos. The means over distinct places were listed in the case of one two: $\E a_1a_2=-\frac A{n(n-1)}$, $\E a_1^2a_2^2=\frac{A^2-R_4}{n(n-1)}$, $\E a_1a_2a_3a_4=\frac{3A^2-6R_4}{n(n-1)(n-2)(n-3)}$, $\E a_1^2a_2=-\frac{R_3}{n(n-1)}$, $\E a_1a_2a_3=\frac{2R_3}{n(n-1)(n-2)}$.
+
+\emph{The mean.} For given $\mathcal T$ we have $\E X_0=-(2\mathcal T-\frac m2)\frac{w_0}{\Delta_0}$, $\E X_1=-\frac{\ell-\mathcal T}2\cdot\frac{w_1}{\Delta_1}$, and the other three means are zero. This gives $\E(Z\mid\mathcal T)=g\cdot w+(\mathcal T-\tau_1)\,b\cdot w$, and the mean of its square is $(g\cdot w)^2+(\tau_2-\tau_1^2)(b\cdot w)^2$. It remains to bound the mean of the variance of $Z$ for given $\mathcal T$ by $w^{\mathsf T}U'w$.
+
+\emph{The squares.} The mean of $(\sum\varepsilon)^2=(\frac m2-2\mathcal T)^2$ over $\mathcal T$ is $\phi_0$, and the mean of the square of the number of pairs of twos is~$\phi_1$. So for the group $i$
+\[
+ 4\,\E X_i^2=4\delta_i\,\E a_1^2a_2^2+4(\phi_i-\delta_i)\,\E a_1a_2a_3a_4=\Bigl(\frac{4\delta_i}{\Delta_i}+\omega_i\Bigr)A^2-\gamma_iR_4 ,
+\]
+and the mean of $4\,\E(X_i\mid\mathcal T)^2$ is $\frac{4\phi_i}{\Delta_i^2}A^2$. With $R_4=\frac{A^2}{n_i}+(R_4-\frac{A^2}{n_i})$ this is $U'_{ii}w_i^2$, less $\gamma_i(R_4-\frac{A^2}{n_i})$, which we keep. Next, $4\,\E X_{01}^2=2U'_{01}w_0w_1$ by
+\[
+ \E X_{01}^2=\tau_1\,\frac{w_1}\ell\cdot\frac{2(m-2)w_0}{\Delta_0}+(\tau_2-\tau_1)\,\frac{w_1}{\Delta_1}\cdot\frac{4w_0}{\Delta_0} .
+\]
+Finally $\E Y_0^2=\frac{\lambda_0w_0}{\Delta_0}$ and $\E Y_1^2=\frac{\lambda_1w_1}{\Delta_1}$, which gives $4\eta w_2\lambda_iw_i/\Delta_i$.
+
+\emph{The products.} For fixed $\mathcal T$ the two permutations are independent, and $X_{01}$ has mean zero with either permutation fixed. Only the covariances of $X_i$ with $Y_i$ remain. Counting whether the place of $Y_i$ belongs to the pair of $X_i$ gives, after substitution,
+\[
+ \E X_0Y_0=-\frac{2\lambda_0R_3}{\Delta_0(m-2)},\qquad\E X_1Y_1=\frac{\lambda_1R_3}{\Delta_1(\ell-2)}\quad (\ell>2),
+\]
+with $R_3$ from the respective group. For $\ell=2$ the second product is zero. For $n_i>2$ the resulting term in the variance is $\pm4G_i\lambda_i\sqrt{\eta w_2}\,R_3/(\Delta_i(n_i-2))$. By $R_3^2\le w_i(R_4-\frac{w_i^2}{n_i})$ and the inequality for the arithmetic and geometric means it is at most $\gamma_i(R_4-\frac{w_i^2}{n_i})+\zeta_iw_iw_2$. The first summand cancels the term that we kept. This is the matrix $U'$.
+\end{proof}
+
+By~\eqref{eq:drift2} we have $\abs{C\cdot v}\le p\,\xi\sqrt{\ell m/d}\,\sqrt{w_2}$. For any $\theta>0$ use $\sqrt Z\ge(3\theta^2Z-Z^2)/(2\theta^3)$ in~\eqref{eq:match}, before the substitution. The conditional means of $Z$ and $Z^2$ are polynomials of degree at most two in $\mathcal T$. By Lemma~\ref{lem:matching} and~\eqref{eq:qU},
+\begin{equation}\label{eq:matrix}
+ \E(\abs V\mid H=0)\ge\frac{3\theta^2(g\cdot w)-w^{\mathsf T}Uw}{2\sqrt2\,\theta^3}.
+\end{equation}
+
+\begin{proposition}\label{prop:interior}
+Let $\ell\ge2$ and let $m\ge6$ be even. Then Lemma~B holds for $k=(2^\ell,1^m)$ at radius $0.70$, except that the radius is $0.60$ for $(\ell,m)=(2,6)$ and $0.675$ for $(\ell,m)=(2,8)$.
+\end{proposition}
+
+\begin{proof}
+We use $t=1/\sqrt2$ in the radial test and~\eqref{eq:matrix} for the ties. We check $\gamma_i>0$ along with the scalar inequalities. In the uniform estimates we take $\theta=1+6/d$. With $\sqrt{w_2}\le\frac{1+w_2}2$ the inequality~\eqref{eq:radial} follows if, for all $w\ge0$ with $\sum w_i=1$,
+\begin{equation}\label{eq:form}
+ d+2\ell\xi-\Lambda+\frac{3\theta^2\,(g\cdot w)-w^{\mathsf T}Uw}{4\theta^3}-\frac D2(1+w_2)\ge0 ,
+\end{equation}
+where $\Lambda>\frac1p\sqrt{K(d+\frac12)}$ and $D\ge\xi\bigl(\frac{\ell m}{2d}\bigr)^{1/2}$. Here we divided the inequality by~$p$. With $1=\sum w_i$ the left side is a quadratic form in $w$ with ten coefficients. It suffices that they are nonnegative. Let $\ell\ge3$.
+
+(a) \emph{The tie probability.} We have
+\begin{equation}\label{eq:tielow}
+ p\ge p_d\Bigl(1-\frac{3\ell}{(d-1)(d-3)}\Bigr) ,
+\end{equation}
+and with~\eqref{eq:wallis} we may take $\Lambda=(d+\frac12+\frac1{16d+8})\bigl(1-\frac{3\ell}{(d-1)(d-3)}\bigr)^{-1}$. To prove~\eqref{eq:tielow} let $s=\frac{1-y}2$. Then $p=[c^\nu y^\ell]$, $p_d=[c^{d/2}]$ and $c^2-y=s^2$, and telescoping twice shows that the difference of the two sides of~\eqref{eq:tielow} is
+\[
+ \sum_{j=0}^{\ell-2}(\ell-1-j)\bigl[s^4c^{\nu+2\ell-4-2j}y^j\bigr] .
+\]
+Each term is nonnegative for $m\ge8$, since $[(cs)^iy^j]\ge0$ for all $i,j\ge0$. For $m=6$ only the last term can be negative, and the first one compensates it.
+
+(b) \emph{The ratio $\xi$.} From~\eqref{eq:rec}
+\[
+ \xi(\ell,m)=\frac{1-(\ell-1)\,\xi(\ell-1,m)}{\nu+(\ell-1)+(\ell-1)\,\xi(\ell-1,m)} .
+\]
+This is a decreasing function of $\xi(\ell-1,m)$. To see how close $\xi$ is to $\frac1{\nu+2\ell}$, let $S=\nu+2\ell$ and write
+\[
+ \xi(\ell,m)=\frac{4(S-\upsilon_\ell)}{(4S-2)(S-\upsilon_\ell)-6\nu+3},\qquad\upsilon_1=\frac52,\qquad
+ \upsilon_\ell=\frac{10\nu-15-(4\ell+6)\upsilon_{\ell-1}}{4\nu+4\ell-10-4\upsilon_{\ell-1}} .
+\]
+For $\nu\ge5$ all $\upsilon_\ell$ are in $[0,\frac52]$. The two last steps of the recursion, started with $\upsilon_{\ell-2}=0$ and with $\upsilon_{\ell-2}=\frac52$, enclose $\xi$ between two explicit rational functions of $m$ and~$\ell$.
+
+(c) \emph{Six quadrants.} In~\eqref{eq:form} we take $D=\frac{49(\ell+3)}{240}\xi$, which is allowed because of $\frac{\ell m}d\le \ell\le\frac{(\ell+3)^2}{12}$. The numbers $\tau_1$, $\tau_2$ are affine functions of~$\xi$, and so the ten coefficients are concave functions of~$\xi$: in $U$ the squares of $\tau_1$ from $gg^{\mathsf T}$ and from $-\tau_1^2bb^{\mathsf T}$ cancel, and the only terms that are not affine are $\zeta_0$ and $\zeta_1$. These are squares of affine functions divided by positive affine functions, so they are convex, and they occur with a negative sign. So we check the coefficients at the two ends of the enclosure in~(b). After clearing denominators they are polynomials in $\nu-\nu_0$ and $\ell-\ell_0$, and all their coefficients are nonnegative for
+\[
+ (\nu_0,\ell_0)=(5,12),\ (7,10),\ (10,8),\ (12,6),\ (16,5),\ (30,4) .
+\]
+This proves the claim in six quadrants, whose union contains all but finitely many pairs with $\ell\ge4$, $m\ge10$. For $\ell=3$, $m\ge160$ and for $m=6,8$, $\ell\ge25$ the same method is used in one variable. For $m\le8$ the numbers $\xi$ are explicit, for example $\upsilon_\ell=\pm\frac52$ for $m=8$.
+
+(d) \emph{Finitely many pairs.} For the remaining pairs, which have $\ell<25$, $m<160$, we use~\eqref{eq:form} with the exact values of $\xi$, $\tau_1$, $\tau_2$ and with rational bounds $\Lambda$ and $D$ close to the exact numbers. For $\ell=3$ and $m\le10$ we divide the range of $w_2$ at $\frac{169}{400}$, and check that the form, written in the products of the vertices of each part of the simplex, has nonnegative coefficients.
+
+(e) \emph{Two twos.} Let $\ell=2$. For $w_2\le\frac{169}{400}$ the same proof works. If $\sqrt{w_2}>0.65$, let $E=\sqrt\eta\,(I-\frac4dH)$, the normalized form that is constant on the groups, and $v=\alpha e+\beta\tau$, where $\alpha=\sqrt{w_2}$ after a change of the sign of~$E$. We use the tilted test with $w=\min(\alpha,0.85)$, as for four ones. Off the ties $\abs I\le2\le\abs H$, so $\abs{E/H}\le\sqrt\eta\,(1+\frac4d)$, and this is at most $0.85/\rho_0$ for the radius $\rho_0$ of the block. On ties $E=\sqrt\eta\,I$, so $\E(\abs E\mid H=0)=\sqrt\eta\,\frac{\tau_1}2$, and $\abs{C\cdot e}=p\,\xi/\sqrt\eta$ by~\eqref{eq:drift2}. On $I=0$, which has probability $1-\frac{\tau_1}4$ on the ties, Lemma~\ref{lem:slice} gives $\frac23$ for the remainder. So with $\sigma=\sqrt{1-w^2}$ the bracket in Lemma~\ref{lem:test} is at least
+\[
+ p\Bigl(w\Bigl(\sqrt\eta\,\frac{\tau_1}2-\frac\xi{\sqrt\eta}\Bigr)+\frac23\,\sigma\Bigl(1-\frac{\tau_1}4\Bigr)\Bigr) ,
+\]
+and as this is concave in $w$, it is enough to check~\eqref{eq:radial} for $w=0.65$ and for $w=0.85$. Both parts lead to polynomial inequalities in $m$ for $m\ge60$ and to $27$ single cases for $m<60$.
+\end{proof}
+
+This completes the proof of Lemma~B for all blocks of maximum~$2$.

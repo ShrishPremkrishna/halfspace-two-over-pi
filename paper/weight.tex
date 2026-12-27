@@ -1,0 +1,57 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,alltt,tikz,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Every halfspace has Fourier weight more than 2/pi on degrees 0 and 1},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{lemmaS}{Lemma S}
+\newtheorem*{lemmaB}{Lemma B}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\br}[1]{\langle#1\rangle}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+\newcommand{\step}[1]{\subsection*{#1}}
+
+\title{Every halfspace has Fourier weight more than $2/\pi$ on degrees 0 and 1}
+\author{Shrish Premkrishna}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 06E30; Secondary 60E15, 60G50, 42A05, 68V20}
+\keywords{halfspace, linear threshold function, Fourier weight, Rademacher sum, Khintchine inequality, Lean}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+For every halfspace on the discrete cube, with any threshold and one fixed sign on ties, the squared mean and the squares of the first-order Fourier coefficients have a sum greater than $2/\pi$. This proves a conjecture in the book of O'Donnell, where it is called folklore. It is often attributed to Benjamini, Kalai and Schramm. The proof has two parts. We first make the threshold one more coefficient. If the normalized form has first absolute moment less than $\sqrt{2/\pi}$, its coefficient vector is close to a multiple of an integer vector with even sum. Apart from two exceptional patterns, the sum of fourth powers of the integer entries is at most eight times the sum of their squares. Near each listed vector we test against linear forms, using any zeros of the integer form. Both parts hold in all dimensions at once and end in finite calculations. The Lean~4 kernel checked the entire proof, including the finite calculations, in a clean build. AI systems found the proof, formalized it and wrote the paper. No person has checked it. A check by independent programs is in progress and has given no verdict.
+\end{abstract}
+\maketitle
+
+\input{intro}
+\input{reduction}
+\input{tests}
+\input{twos}
+\input{large}
+\input{select}
+\input{middle}
+\input{trees}
+\input{formal}
+\input{bib}
+\end{document}

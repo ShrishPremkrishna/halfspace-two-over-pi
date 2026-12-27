@@ -1,0 +1,161 @@
+\section{Region B: a chain of integer vectors and a potential}\label{sec:B}
+
+Let $0.20\le h\le0.55$ and $b\le0.33$. The cells that the ray meets form a chain. Two neighbours in the chain compete: if both contain points with a large product, then each of them has a correction from the other one. The number of possible blocks is large, but, once the steps to its neighbours are given, our upper bound for the cost of a cell depends on $k$ only through $r$ and $u=b\lambda$. So we use $d$ and $R$ \emph{once}, for a lower bound of $u$ in terms of~$r$, and then forget them. We bound the gaps between consecutive cells and also between cells two steps apart. At a cell between two short edges the two charges defined below have sum at most~$1$. A function on a finite set of states, the \emph{potential}, bounds the cost of all such chains at once.
+
+The region is divided into boxes. In this section let $h\in[h_0,H]$ and $b\in[b_0,\bar b]$, and
+\[
+ \Omega=2.80,\qquad L=1.06,\qquad\Theta=e^{-cL^2} .
+\]
+
+\step{Floor and excess}
+Let $\Pi_0(z)=\Pi(z)$ for $z\le\frac1{2h}$ and $\Pi_0(z)=0$ for larger $z$. By Proposition~\ref{prop:compare} it suffices that the number
+\begin{equation}\label{eq:pay}
+ \frac1\kappa\int_{1/(2h)}^{\Omega/b}\omega_\Omega(bz)\min(\Theta,\Pi_+)\,dz+\sum_k\frac1\kappa\int_{\mathrm{cell}(k)}\omega_\Omega(bz)(\Pi-\Theta)_+\,dz
+\end{equation}
+is at most the integral in~\eqref{eq:compare} with $\Pi_0$ in place of~$\Pi$. We call the first term of~\eqref{eq:pay} the \emph{floor} and the second the \emph{excess}. A point $z\in(\frac1{2h},\frac \Omega b)$ is \emph{active} if $\Pi(z)>\Theta$. By~\eqref{eq:cell} then $(z-\lambda)^2+r^2<L^2$. Rounding is monotone. So the blocks whose cells contain active points form a finite chain, which is nondecreasing in every coordinate, and along it $\lambda$ and $d$ increase strictly. For consecutive blocks $k,k'$ of the chain let $l=k'-k$, $m=\abs l^2$ and $t=\lambda'-\lambda=a\cdot l$. Then $m$ is even, $m\ge2$, and by~\eqref{eq:Am}
+\begin{equation}\label{eq:step}
+ t^2\le m\le t^2+(r+r')^2,\qquad t\le A_m:=\min\bigl(mH,\ \bar b^{1/2}m^{3/4}\bigr) .
+\end{equation}
+By Lemma~\ref{lem:switch}, at the point $z=\lambda+y$ of the cell of $k$ and at the point $z=\lambda'+y'$ of the cell of $k'$,
+\begin{equation}\label{eq:facing}
+\begin{aligned}
+ \Pi&\le e^{-c(r^2+y^2)}\,G\Bigl(\bigl(\psi+\tfrac{ty}m\bigr)_+\Bigr)^m,&\psi&=\frac{m-t^2+r^2-r'^2}{2m},\\
+ \Pi&\le e^{-c(r'^2+y'^2)}\,G\Bigl(\bigl(\psi'-\tfrac{ty'}m\bigr)_+\Bigr)^m,&\psi'&=\frac{m-t^2+r'^2-r^2}{2m}=1-\frac{t^2}m-\psi .
+\end{aligned}
+\end{equation}
+Indeed, $v=\lambda a-k$ satisfies $v\cdot a=0$, $v\cdot k=-r^2$ and $v\cdot k'=\lambda\lambda'-k\cdot k'$. In a cell with two neighbours both corrections hold together, because $k'-k\ge0$ for the right neighbour and $k'-k\le0$ for the left one.
+
+\step{The credit of a box}
+For the origin part we bound $\Pi_0\le e^{-cz^2-b^2y^4/12-\mathcal D}$, $y=\pi z$, where $\mathcal D$ contains the terms of order $6$ to $12$ of $-\log\cos$ with the coefficients $\frac1{45}$, $\frac{17}{2520}$, $\frac{31}{14175}$, $\frac{691}{935550}$ of $y^{2j}$, $3\le j\le6$, multiplied by the lower bounds
+\[
+ \sum a_i^{2j}\ge\nu^j+\frac{(b_0^2-\nu^2)_+^{j-1}}{(1-\nu)^{j-2}},\qquad\nu=\max(h_0,b_0)^2 .
+\]
+To obtain these bounds use the tangent to $x^{j-1}$ at $(b_0^2-\nu^2)_+/(1-\nu)$ with weights $a_i^2$, retaining the remainder at the largest coordinate. The quotient $(1-e^{-sb^2-\mathcal D})/b^2$ decreases in $b$ for fixed $\mathcal D$, and $\omega_\Omega(bz)-\frac2{(\pi bz)^2}$ is nonincreasing in $b$ here, since $\pi bz/\Omega\le\pi/(2\Omega)<0.95$. So we evaluate the first at $\bar b$ and the second at $b_0$.
+
+For the floor let $s=bz$. If $\Pi(z)>0$ and $z>\frac1{2h}$, then $z\ge\frac1{A_2}$, because before this point $hz<1$ and no two cosines are negative. If $d$ is the squared norm of the nearest vector, then $D^2\ge z^2+d-2\min\bigl(z\sqrt d,\,zb^{1/2}d^{3/4}\bigr)$. The minimum over all real $d\ge0$ gives
+\begin{equation}\label{eq:floor}
+ D^2\ge z^2\bigl(1-\tfrac{27}{16}s^2\bigr)\quad(s\le\tfrac23),\qquad D^2\ge\frac{(1-s)^2}{b^2}\quad(\tfrac23\le s\le1) ,
+\end{equation}
+and $\min(\Theta,\Pi_+)\le\exp(-c\max(L^2,D^2))$. If $9s^2\le8b$, then the lower bound for $D^2$ increases for $d\ge4$. So $\Pi_+$ is at most the larger of its values $E_4$ and $E_2\,G\bigl((1-\frac12zA_2)_+\bigr)^2$, where $E_d=e^{-cD^2}$ with the bound for this $d$. Here we used that the block for $d=2$ has two ones, whose cosines have the mean error $1-\frac12z\lambda$. The \emph{credit} of the box is the least value of the origin part minus the floor over pieces of length at most $0.010$ in~$b$, and $0.004$ or $0.005$ in five boxes.
+
+\step{Rows}
+\emph{A block with $d=2$ is never active.} By~\eqref{eq:Am}, $\lambda^4\le8b^2$ and $\lambda\le0.981$. Thus $D^2\ge r^2\ge1.037639$. At an active point $z-\lambda\le0.294$, so $z\le1.275$ and $1-z\lambda/2\ge0.37$. Projecting on $-k$ in Lemma~\ref{lem:switch} gives
+\[
+ \Pi(z)\le e^{-1.037639c}\,G(0.37)^2\le\Theta ,
+\]
+a contradiction.
+
+We cover $0\le r<L$ by $25$ intervals $[r_0,r_1]$, the \emph{rows}. Let a block with $d\ge4$ and largest entry $j=k_1$ have its radius in $[r_0,r_1]$, and put $\ell=\sqrt{d-r_1^2}\le\lambda$. Then
+\begin{equation}\label{eq:location}
+ \ell\le A_d,\qquad\abs{h\lambda-j}\le r\sqrt{1-h^2},\qquad b^2\ge\min_{h_0\le x\le H}\Bigl(x^4+\frac{(\ell-jx)_+^4}{\max(1,d-j^2)^3}\Bigr) .
+\end{equation}
+The second inequality is the projection of the first basis vector off $a$, and the third is H\"older's inequality for the other coordinates, where $\sum_{i\ge2}k_i^{4/3}\le d-j^2$. The last minimum, if larger than $b_0^2$, gives $u\ge\ell\cdot(\min)^{1/2}$, and always $u\ge b_0\ell$. If moreover
+\begin{equation}\label{eq:rowcontact}
+ r_1\sqrt{\frac d{d-r_1^2}}\le\rho_0,\qquad\rho_0=0.714\ (j=1),\quad\rho_0=0.70\ (j\ge2),
+\end{equation}
+then $k$ would be a contact unless $R>8$ or $k$ is one of the seven blocks with radius below $0.70$. In the case $R>8$ we have $j\ge3$, and $R\ge R_*:=1+\frac{12}d\bigl(\lfloor\frac{7d}{12}\rfloor+1\bigr)$ by~\eqref{eq:twelve}. Then Lemma~\ref{lem:ratio} gives two more lower bounds for~$u$. In~\eqref{eq:ratio2} we use $R(1+r^2/\lambda^2)=\frac{Rd}{\lambda^2}\ge\frac{R_*d}{d-r_0^2}$.
+
+For the seven shorter radii of maximum two we use the following check. Let $n$ be the number of twos and $N$ the number of ones. Choose $s,w\ge0$ with $s^2+0.70^2\le d$ and $w^2\ge nN$. If~\eqref{eq:rowcontact} holds then $\lambda\ge s$, $r\le0.70$, and projecting the indicator of the twos off $k$ gives a lower bound $X=(2ns-0.70w)/d$ on the sum of $a_i$ over the twos. In particular $X\le nh$. Using tangents to the fourth power at $p$ and $q$ on the ones and twos, respectively, where $p\ge0$ and $q^3\ge2p^3$, gives
+\[
+ b^2\ge4\bigl(p^3s+(q^3-2p^3)X\bigr)-3(Np^4+nq^4).
+\]
+The seven choices of $s,w,p,q$ in \texttt{SelException} give $b>0.33$ for six blocks. For $(2^7,1^4)$ they are $5.6133,5.2916,0.233,0.335$, giving $b>0.313$ and $h>0.334$. In boxes allowing these bounds we retain this possibility at $d=32$ in the row ending at $0.690$. At that endpoint~\eqref{eq:rowcontact} holds with $0.70$ but fails with the listed radius $0.69$.
+
+For each row we take a common lower bound $\sigma$ for $u$ over all $(d,j)$ that remain, rounding down to a multiple of $0.005$. We use $d\le400$ for $b_0\ge0.16$ and $d\le7000$ for $b_0<0.16$, since for larger $d$ we have $u>\Omega+\bar bL$, and there is no active point. \emph{From here on we know a block only by its row and by $u\ge\sigma$.}
+
+\step{Gaps}
+Let two blocks of the chain have rows with upper ends $r_1,r_1'$, put $p=r_1+r_1'$, and let $m\ge m_0$ with $m_0$ even, $2\le m_0\le100$. Let $m_*\ge m_0$ be the first even $m$ with $m-A_m^2\le p^2$ (or $100$, if there is none up to $100$). By~\eqref{eq:step} $m\ge m_*$, $t^2\ge m_*-p^2$ and $t^2\le bm^{3/2}$, so
+\begin{equation}\label{eq:gapB}
+ bt\ge g(p,m_0):=\max\Bigl(b_0\sqrt{(m_*-p^2)_+},\ \Bigl(1-\frac{p^2}{m_*}\Bigr)_+^{3/2}\Bigr) .
+\end{equation}
+
+\step{Edges and charges}
+For consecutive blocks with given rows and $m\in\{2,4,6\}$ the range $\sqrt{(m-p^2)_+}\le t\le A_m$ is divided into short intervals $[t_0,t_1]$. Each choice is an \emph{edge}. Its gap is at least $\max\bigl(b_0t_0,(t_0^2/m)^{3/2}\bigr)$, and lower bounds for $\psi,\psi'$ in~\eqref{eq:facing} are
+\[
+ \psi_0=\frac{m-t_1^2+r_0^2-r_1'^2}{2m},\qquad\psi_0'=\frac{m-t_1^2+r_0'^2-r_1^2}{2m} .
+\]
+We group $m\ge8$ in one \emph{far} edge, with the gap from~\eqref{eq:gapB} and without corrections. We start the far edge earlier if the rounded lower bound from~\eqref{eq:gapB} with $m_0$ itself in place of $m_*$ reaches $0.80$ for $m_0=2,4$ or $6$.
+
+Let $\Phi(\theta)=-\log G(\theta_+)$, with value $+\infty$ for $\theta\ge\frac12$. This function is convex. Let $\mathcal B=c(L^2-r_0^2)$ for the row of~$k$. At an active point of the cell of $k$ the sum of the corrections $m\Phi(\cdot)$ from both neighbours and of $cy^2$ is at most $\mathcal B$, by~\eqref{eq:facing}. We divide $cy^2$ into two halves and add $-6y$ on one side and $6y$ on the other. Let $\beta_+$ and $\beta_-$ satisfy
+\begin{equation}\label{eq:charges}
+\begin{aligned}
+ \text{right neighbour:}\quad&m\Phi\bigl(\psi+\tfrac{ty}m\bigr)+\tfrac c2y^2\ge\beta_+\mathcal B+6y,\\
+ \text{left neighbour:}\quad&m\Phi\bigl(\psi'-\tfrac{ty}m\bigr)+\tfrac c2y^2\ge\beta_-\mathcal B-6y
+\end{aligned}
+\end{equation}
+for all $\abs y\le\sqrt{L^2-r_0^2}$, $t\in[t_0,t_1]$, $\psi\ge\psi_0$, $\psi'\ge\psi_0'$, where $m$, $t$ and $\psi'$ in the second line belong to the left edge. For two short edges at the same cell, adding at the same active point gives
+\[
+ \beta_++\beta_-\le1 .
+\]
+The point of the common linear term is that each charge now depends on one edge only, although the two corrections are used at the same point~$y$. A charge may be negative. Take finitely many lower lines $Kx+C\le\Phi(x)$ with nonnegative slopes, some positive. For each row put $Y=\sqrt{L^2-r_0^2}$, $J(v,d)=\max_{0\le x\le Y}(vx-dx^2)$. At an active point in the left cell of a pair we have
+\[
+ \psi\le U:=\min\Bigl(\tfrac12+t_1Y/m,\ \min_{K>0}\frac{\mathcal B+J(Kt_1,c)-mC}{mK}\Bigr)
+\]
+by the cell condition and by using just this correction. Similarly $\psi'\le U'$ with the other row. Put $S=1-t_1^2/m\le\psi+\psi'$. Reject the edge if $\psi_0>U$, $\psi_0'>U'$ or $S>U+U'$. Otherwise raise $\psi_0$ to $\max(\psi_0,S-U')$ and $\psi_0'$ to $\max(\psi_0',S-U)$. For the first line of~\eqref{eq:charges} we may now take
+\[
+ \beta_+=\frac1{\mathcal B}\max_{K,C}
+ \bigl[m(K\psi_0+C)-J(\max(\abs{6-Kt_0},\abs{6-Kt_1}),c/2)\bigr],
+\]
+since $\abs{6-Kt}$ is largest at an end. For the charge at the other end use $\psi_0'$ and replace $y$ by $-y$. Charges are rounded to five labels by
+\[
+ \mathrm{lab}(\beta)=\min\bigl(4,\max(0,\lfloor\tfrac53(\beta+1)\rfloor)\bigr) .
+\]
+So the label $\mathrm{lab}(\beta_-)$ that a cell receives from its left edge is at most $\mathrm{lab}(1-\beta_+)$ for its right edge. For a far or missing neighbour use label $0$ on entry and allowance $4$ on exit.
+
+For example, the label on entry and the allowance on exit at one cell must be compatible. If its neighbours give an incoming label of $3$ and an outgoing allowance of $1$, the two edges cannot occur consecutively.
+
+\step{Two steps}
+All steps of the chain are nonnegative vectors with $m\ge2$. So two blocks with another one between them have a difference with squared norm at least~$4$, and~\eqref{eq:gapB} holds with $m_0=4$. We use this only if the later one has a row with $r_1\le0.75$. For a block of the chain with upper row end $r_1$ let $\alpha=\sqrt{(m_*-(r_1+0.75)^2)_+}$, where $m_*$ belongs to $p=r_1+0.75$ and $m_0=4$. The later blocks with $r_1\le0.75$, from the second step on, have centers at least $\lambda+\alpha$. At a block of the chain keep a number $\phi\in\{0,\dots,5\}$, initially $0$. When $\phi>0$, every later block with $r_1\le0.75$ must have its center more than $(\phi-1)A_2$ away. On an edge with $t\le t_1$ and $\nu=\min(5,\lceil t_1/A_2\rceil)$, or $\nu=5$ on a far edge, put
+\begin{equation}\label{eq:memory}
+ \phi'=\max\bigl(0,\max(\phi,\min(5,\lceil\alpha/A_2\rceil))-\nu\bigr) .
+\end{equation}
+Indeed, before the step any such block beyond the next one must satisfy both the old distance bound and the bound $\alpha$. Subtracting at most $\nu A_2$ proves the new bound when $\nu<5$. For $\nu=5$ we have $\phi'=0$. If the next block has $r_1\le0.75$, then $\phi\le\nu$ is necessary and the scaled gap is at least $b_0A_2(\phi-1)_+$.
+
+\step{Prices}
+The excess in the right half of the cell of $k$ is at most
+\[
+ \mathcal C_+(u)=\frac1\kappa\int_0^L\omega_\Omega(u+b_0y)\Bigl[e^{-c(r_0^2+y^2)}G\Bigl(\bigl(\psi_0+\tfrac{t_0y}m\bigr)_+\Bigr)^m-\Theta\Bigr]_+dy .
+\]
+For the left half there is an analogous bound $\mathcal C_-(u)$ with $\omega_\Omega(u-\bar by)$ and $\psi_0'$ from the incoming edge, again with a plus sign before $t_0y/m$ since the offset is $-y$. The weight argument is positive, since $\sigma\ge0.70$ for all retained rows and $\bar bL<0.35$. If the neighbour is far or missing, we put $G=1$ and write $\mathcal C_\pm^{\mathrm{free}}$. We use that the kernel is nonincreasing in the argument and bounded above by the chord between successive knots, also across the cutoff.
+
+Put $N=620$ if $\bar b\le0.28$ and $640$ otherwise. Then $u<\Omega+\bar bL<0.005\,N$. Omit rows with $\sigma_i>0.005\,N$, and write $s_i=\sigma_i/0.005$ for the others. For each edge and allowed $\phi$, fix an integer $\delta\ge1$ such that $0.005\,\delta$ is a lower bound for the scaled gap, using also the two-step bound when applicable. Positivity of each such step is checked.
+
+\begin{proposition}\label{prop:potential}
+Let $B$ be nonnegative and at most the credit of the box. Let $V(i,n,\ell,\phi)\ge0$ be numbers for all remaining rows $i$, integers $s_i\le n\le N$, labels $\ell$ and integers $0\le\phi\le5$, nonincreasing in $\ell$. Write the prices at $0.005\,n$ with argument $n$. Suppose that
+\begin{enumerate}
+\item $V(i,n,\ell,\phi)\ge\mathcal C_+^{\mathrm{free}}(i,n)$;
+\item for every edge from $i$ to $i'$ allowed for $\phi$, with allowance $a_+$ at $i$, label $a_-$ at $i'$, $n'=\max(s_{i'},n+\delta)\le N$ and $\phi'$ from~\eqref{eq:memory},
+\[
+ V(i,n,a_+,\phi)\ge\mathcal C_+(n)+\mathcal C_-(n')+V(i',n',a_-,\phi') ;
+\]
+\item $\mathcal C_-^{\mathrm{free}}(i,s_i)+V(i,s_i,0,0)\le B$.
+\end{enumerate}
+Then $F(a)\ge\kappa$ for all $a$ with $(h,b)$ in the box that have no contact in the list.
+\end{proposition}
+
+\begin{proof}
+If a block has row $i$, $u\ge0.005\,n$, incoming label $\ell$ and number $\phi$, the excess in its right half and in all later cells is at most $V(i,n,\ell,\phi)$. We induct on the number of later blocks. If there is none, use~(i). Otherwise the next block has $u'\ge0.005\,n'$ by the gap and the definition of $\sigma_{i'}$, so $n'\le N$. The prices decrease in $u$. By induction at $n'$ and by~(ii), the cost is at most $V(i,n,a_+,\phi)$, and $\ell\le a_+$. For the first block start at $s_i$ with $\ell=\phi=0$ and apply~(iii). The empty chain costs $0\le B$.
+\end{proof}
+
+The index gives only a lower bound on the location. The check does not require monotonicity of $V$ in $n$.
+
+\begin{proposition}\label{prop:B}
+Lemma~S holds for $0.20\le h\le0.55$, $b\le0.33$.
+\end{proposition}
+
+The $176$ boxes are described in Table~\ref{tab:B}. For each box a potential is given, and the assumptions of Proposition~\ref{prop:potential} are verified in integers, with all roundings in the safe direction: lower bounds for the origin part, the gaps, the locations, the arguments of $G$, $\omega_\Omega$ and the Gaussian and the charges, and upper bounds for $A_m$, the floor and the prices. We use the same upper rounding of $A_2$ in the two-step test and~\eqref{eq:memory}, rounding $\alpha$ down. Lowering a slope in a lower line is safe on nonnegative arguments, and on negative arguments the line stays nonpositive. We divide a nonnegative charge numerator by an upper bound for $\mathcal B$, a negative one by a lower bound. For the half prices we take rectangles of width $0.005$, the smaller weight argument and the left endpoint for the other factors. At knots spaced by $0.05$ we round the prices up to millionths. Linear interpolation at the intervening grid points then gives prices in units of $10^{-7}$. We use these same units to compare prices, potentials and the initial bound. The boxes cover the region because of $h^2\le b\le h$ and the endpoint checks in \texttt{SelGridCover}. The verification establishes the required bound separately in each box.
+
+\begin{table}[t]
+\centering\small
+\caption{Region B. Inventory of the boxes in \texttt{SelGrid}. The two side lengths refer to $h$ and $b$, respectively.}
+\label{tab:B}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+$b$ & boxes & sides at most\\
+\midrule
+$0.04$--$0.16$ & $25$ & $0.04\times0.02$\\
+$0.16$--$0.28$ & $58$ & $0.06\times0.03$\\
+$0.28$--$0.33$ & $93$ & $0.02\times0.01$\\
+\bottomrule
+\end{tabular}
+\end{table}

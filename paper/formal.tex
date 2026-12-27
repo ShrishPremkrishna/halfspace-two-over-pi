@@ -1,0 +1,106 @@
+\section{What is computed and what is checked}\label{sec:lean}
+
+\subsection{The Lean proof}
+Theorem~\ref{thm:main} is formalized in Lean~4~\cite{Lean}, version 4.37.0-rc2, with the library mathlib~\cite{mathlib}. The statement in \texttt{Half/Final.lean} is as follows.
+{\small
+\begin{alltt}
+theorem weight\_gt\_two\_div\_pi
+    (n : \(\mathbb{N}\)) (a : Fin n \(\to\) \(\mathbb{R}\)) (s b : \(\mathbb{R}\)) (hb : b = 1 \(\vee\) b = -1) :
+    let f : Cube n \(\to\) \(\mathbb{R}\) := fun x => if lin a x = s then b else Real.sign (lin a x - s)
+    2 / \(\pi\) < (Ex f)\^{}2 + \(\sum\) i, (Ex fun x => f x * sg (x i))\^{}2
+\end{alltt}
+}
+\noindent Here \texttt{Cube n} is \texttt{Fin n $\to$ Bool}, \texttt{sg} maps \texttt{true} to $1$ and \texttt{false} to~$-1$, \texttt{lin a x} is $\sum a_i\,\texttt{sg}(x_i)$, and \texttt{Ex} is the mean over the cube. The file \texttt{Challenge.lean} gives the statement with these definitions over mathlib alone. In \texttt{replay/Compare.lean} Lean accepts \texttt{weight\_gt\_two\_div\_pi} directly as a proof of that statement.
+
+The theorem \texttt{weight\_ge\_two\_div\_pi} combines Lemmas~B and~S and gives the non-strict inequality. The weight is rational and $2/\pi$ is irrational, so the inequality is strict. For $n\ge1$, \texttt{odonnell} gives the strict inequality for any $f$ that is $1$ if $a\cdot x\ge s$ and $-1$ otherwise, for some $a,s$, as in~\cite{OD}. None of the three theorems takes a numerical check as a hypothesis.
+
+AI systems compiled the proof in pieces on one Mac, and then a second time from an empty folder (Section~\ref{sec:size}). The Lean kernel accepted every part both times. No person has checked it. For each of the three theorems Lean reports only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The Lean proof follows the argument of this paper. It includes proofs of Szarek's inequality, of Lemma~\ref{lem:slice}, and of the parts of~\cite{P2,P3} that are cited in Section~\ref{sec:flat}. The finite checks use the kernel of Lean throughout. We do not use \texttt{native\_decide}. In the table we omit \texttt{Halfspace.} and abbreviate \texttt{Two.Test}, \texttt{Two.Sel} and \texttt{Two.Trees} to their last components. We write \texttt{Grid} for \texttt{Two.Sel.Middle.Grid}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+& Lean theorem\\
+\midrule
+the reduction in Section~\ref{sec:red} & \texttt{Two.affine}\\
+Lemma~B & \texttt{Two.blocks\_upperContacts}\\
+\quad Lemma~\ref{lem:test} (i), (ii), (iii) & \texttt{Test.radial}, \texttt{Two.Tilt.safe}, \texttt{Two.null\_switch}\\
+\quad flat blocks & \texttt{flat\_block}\\
+\quad Section~\ref{sec:twos} & \texttt{Two.Table.maximum\_two}\\
+\quad the direct test & \texttt{Test.checked\_signed}\\
+\quad two odd entries, no odd entry & \texttt{Test.checked\_pair}, \texttt{Test.stable\_half}\\
+\quad Proposition~\ref{prop:uniform} & \texttt{Test.uniform\_high} and the other cases in \texttt{claims.md}\\
+\quad the scalar test, the pair test & \texttt{Test.Full.scalar\_stable}, \texttt{Test.checked\_light}\\
+\quad the event test & \texttt{Test.eventRows}\\
+\quad all blocks with $d\ge162$ & \texttt{Test.Full.upper\_blocks}\\
+Lemma~S, $h\le0.20$ & \texttt{Two.small\_upperContacts}\\
+\quad Lemma~\ref{lem:kernel}, Proposition~\ref{prop:compare} & \texttt{Sel.minorant}, \texttt{Sel.kernel\_comparison}\\
+Lemma~S, $0.20<h<0.80$ & \texttt{Sel.Middle.Grid.middle}\\
+\quad Proposition~\ref{prop:potential} & \texttt{Sel.Path.select\_of\_potential}\\
+\quad the check of a box, the covering & \texttt{Sel.Middle.check\_selects}, \texttt{Grid.cover}\\
+\quad Proposition~\ref{prop:minorant}, Section~\ref{sec:C} & \texttt{Trees.minorant}, \texttt{Trees.verify\_safe}\\
+Lemma~S, $h\ge0.80$ & \texttt{Two.selection\_eight\_tenths}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{claims.md} gives the full declaration names and their source files.
+
+\subsection{The size of the calculations}\label{sec:size}
+Table~\ref{tab:size} lists the finite calculations. Lean verifies the certificates independently of the programs that produced them.
+
+\begin{table}[ht]
+\centering\small
+\caption{The finite calculations. The last column gives the size of the generated Lean files in decimal megabytes.}
+\label{tab:size}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+place & what is checked & number & MB\\
+\midrule
+Section~\ref{sec:flat} & certificates for $6$, $8$, $10$ equal entries~\cite{P2} & $3$ matrices\\
+Section~\ref{sec:twos} & polynomials with nonnegative coefficients & $6$ quadrants, $\ell=2$, $\ell=3$, $m=6,8$\\
+& single pairs $(\ell,m)$ in~\eqref{eq:form} & about $200$\\
+Section~\ref{sec:uniform} & comparisons for intervals of $R$ & $76$\\
+& tables for $\br{\Phi_z}$ & about $30$\\
+Section~\ref{sec:finite} & single blocks, $d\le160$ & $23\,890$ & $2.4$\\
+& single blocks, $d\ge162$ & $483\,212$, of which & $8.5$\\
+& & $36\,310$ by the other tests\\
+Section~\ref{sec:A} & rectangle sums, a recursion of depth $7$ & $29$ sums\\
+Section~\ref{sec:B} & potentials & $176$ boxes & $138.1$\\
+Section~\ref{sec:C} & leaves and cuts & $232\,865$ nodes & $11.4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the first verification, the recorded times for the $1748$ files in the box manifest summed to $9.6$ hours. The longest single file took $142.5$ seconds, and the largest physical footprint in this group was about $1.0$ gigabytes. Other files need more. In the table \texttt{replay/resources.tsv}, which lists the $2930$ files of the whole proof, $547$ files are above $1.4$ gigabytes, and the largest, \texttt{FullRun127S1}, needs $5.2$ gigabytes. (These numbers are peaks of the physical footprint.) The times of all files sum to about $26$ hours on one core. The finite verifications use integer and rational arithmetic.
+
+The file \texttt{replay/Controls.lean} checks that the tests reject a dropped row, a changed potential entry and an empty block in place of a valid leaf. It also checks the arithmetic for the majority of $1001$ bits, whose weight is less than $0.637$.
+
+After the proof was complete, all $2930$ files were compiled again from an empty folder on the same Mac. Only Lean, mathlib and the libraries that mathlib needs were taken in compiled form. The lists, trees and boxes were assembled again from stored inputs. The box with lower endpoints $h_0=0.300$ and $b_0=0.250$ retains its original potential, since a later search found a different one. The assembled source files agree with those in the repository. All compiled files are identical to those of the first build, byte for byte. The sources have $834\,417$ lines. The successful compilations took $22.9$ hours on one core in total. The files in the manifests account for $9.6$ hours for the potentials of Section~\ref{sec:B}, $5.7$ for the trees of Section~\ref{sec:C} and $6.9$ for the blocks of Section~\ref{sec:finite}. The largest file again needed $5.2$ gigabytes, and the compiled files have $2.1$ gigabytes. A guard for free disk space interrupted eight of the jobs, and the build then went on from the files it had made. The table \texttt{replay/fresh.tsv} lists every file with its time, memory and hashes.
+
+\smallskip\noindent\textit{Independent checks.}
+From the clean build, \texttt{lean4export}~3.1.0 exported \texttt{Halfspace.halfspace} and \texttt{Halfspace.odonnell} with all their dependencies. These include the proof of Theorem~\ref{thm:main}. The file contains $501\,066$ declaration records in $1\,421\,538\,321$ bytes, counting each inductive block once. The comparison target is a separate export of the statement in \texttt{Challenge.lean} under the name \texttt{Halfspace.halfspace}.
+
+The comparison asks \texttt{con-leche} to check the proof and match the separate statement. The control replaces $2/\pi$ by $0.637$ in the target. The other program, \texttt{nanoda}, checks only the proof file. Neither program has returned a verdict on the full export. The control has not yet run. The file \texttt{lean/REPLAY.md} gives the commands, versions, times and file hashes.
+
+\subsection{What no person has verified}
+A person can check the statement of the theorem and the definitions in it. A person can also follow the arguments in Sections~\ref{sec:red} to~\ref{sec:C}, which are complete up to the numerical comparisons that we name. No person has done this so far. Programs performed the numerical comparisons. Those in Section~\ref{sec:uniform}, \ref{sec:pair} and~\ref{sec:A} can be repeated with a short program, and \texttt{check.py} does this for most of them. For their correctness we rely on the kernel of Lean. Parts of the calculations were also done by programs in C++, Go and Python that are independent of the Lean proof. The text describes the proof that is checked in Lean. The index \texttt{claims.md} records the scope of the tests and their rounding conventions. The accounts of the results of others and of priority are bibliographic and are not a part of the formal proof.
+
+\section{What remains open}\label{sec:open}
+
+\emph{Equality.} By Theorem~\ref{thm:main} no halfspace attains $2/\pi$.
+
+\emph{Stability.} For $\abs a=1$ without ties and small coefficients, $W(a)\ge\frac2\pi+c\sum a_i^4$ with an absolute constant $c>0$~\cite{P1,P2}. What is the largest $c$ for which this holds for all such unit vectors without the restriction on their largest coefficient?
+
+\emph{A fixed number of bits.} For a given $n$ we do not know the least weight of a halfspace on $n$ bits. For the related question about noise stability the majority is not extremal~\cite{Go,Jain}.
+
+\emph{Noise stability.} Let $S_r(f)=\sum_A r^{\abs A}\widehat f(A)^2$. Gopi conjectured that $S_r(f)\ge\frac2\pi\arcsin r$ for every halfspace $f$ and $0<r<1$~\cite{Go}. Kamath, Kumar and Manurangsi~\cite[Conjecture~1]{KKM} state it for unbiased halfspaces in odd dimension. At $r=1/2$ the comparison is proved for every halfspace in~\cite{HalfNoise}. The comparison for unit normals with sufficiently small coefficients at every positive correlation below one, and for arbitrary unit normals at correlations sufficiently close to one, is proved in~\cite{Noise}. The full range of correlations is a separate problem.
+
+\emph{Other domains.} The proof uses throughout that the bits are uniform signs, for example in the parity of the nearest integer vector. We do not know the analogous constant for biased bits.
+
+\emph{A shorter proof.} Both lemmas depend on large calculations. We do not know a proof that a person can check completely.
+
+\section*{Note on AI assistance}
+AI systems found the proof, wrote the Lean formalization and the programs, searched the literature and wrote this paper (Anthropic Claude and OpenAI Codex). No person has checked the arguments.
+% SEARCH: Update the following sentence with the release-day search.
+The literature search of 25 and 26 December 2026 covered arXiv, the AIRR catalogue, Hexagon, Zenodo, GitHub, the page of this problem at Left to Solve and the general web, mostly in English. It was not exhaustive.

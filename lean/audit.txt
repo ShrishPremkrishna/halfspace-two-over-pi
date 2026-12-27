@@ -1,0 +1,508 @@
+@[reducible] def Halfspace.Cube : ℕ → Type :=
+fun n => Fin n → Bool
+def Halfspace.sg : Bool → ℝ :=
+fun b => if b = true then 1 else -1
+def Halfspace.lin : {n : ℕ} → (Fin n → ℝ) → Halfspace.Cube n → ℝ :=
+fun {n} a x => ∑ i, a i * Halfspace.sg (x i)
+def Halfspace.Ex : {n : ℕ} → (Halfspace.Cube n → ℝ) → ℝ :=
+fun {n} F => (∑ x, F x) / 2 ^ n
+def Halfspace.W : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} a => ∑ i, (Halfspace.Ex fun x => (Halfspace.lin a x).sign * Halfspace.sg (x i)) ^ 2
+def Halfspace.dot : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℝ :=
+fun {n} a b => ∑ i, a i * b i
+def Halfspace.Two.F : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} a => Halfspace.Ex fun x => |Halfspace.lin a x|
+def Halfspace.Two.Strict : {n : ℕ} → (Fin n → ℝ) → Prop :=
+fun {n} a => ∀ (x : Halfspace.Cube n), Halfspace.lin a x ≠ 0
+def Halfspace.Two.vec : {n : ℕ} → (Fin n → ℤ) → Fin n → ℝ :=
+fun {n} k i => ↑(k i)
+def Halfspace.Two.mass : {n : ℕ} → (Fin n → ℤ) → ℝ :=
+fun {n} k => Halfspace.dot (Halfspace.Two.vec k) (Halfspace.Two.vec k)
+def Halfspace.Two.ratio : {n : ℕ} → (Fin n → ℤ) → ℝ :=
+fun {n} k => (∑ i, Halfspace.Two.vec k i ^ 4) / Halfspace.Two.mass k
+def Halfspace.Two.odds : {n : ℕ} → (Fin n → ℤ) → ℕ :=
+fun {n} k => {i | k i % 2 = 1}.card
+def Halfspace.Two.flat : {n : ℕ} → (Fin n → ℤ) → Prop :=
+fun {n} k => ∀ (i : Fin n), |k i| ≤ 1
+def Halfspace.Two.special : {n : ℕ} → (Fin n → ℤ) → Prop :=
+fun {n} k => {i | |k i| = 3}.card = 2 ∧ ∀ (i : Fin n), |k i| = 0 ∨ |k i| = 2 ∨ |k i| = 3
+structure Halfspace.Two.ContactRow : Type
+number of parameters: 0
+fields:
+  Halfspace.Two.ContactRow.n1 : ℕ
+  Halfspace.Two.ContactRow.n2 : ℕ
+  Halfspace.Two.ContactRow.n3 : ℕ
+  Halfspace.Two.ContactRow.n4 : ℕ
+  Halfspace.Two.ContactRow.n5 : ℕ
+  Halfspace.Two.ContactRow.milli : ℕ
+constructor:
+  Halfspace.Two.ContactRow.mk (n1 n2 n3 n4 n5 milli : ℕ) : Halfspace.Two.ContactRow
+def Halfspace.Two.multiplicity : {n : ℕ} → (Fin n → ℤ) → ℕ → ℕ :=
+fun {n} k j => {i | (k i).natAbs = j}.card
+def Halfspace.Two.Matches : {n : ℕ} → (Fin n → ℤ) → Halfspace.Two.ContactRow → Prop :=
+fun {n} k row =>
+  (∀ (i : Fin n), (k i).natAbs ≤ 5) ∧
+    Halfspace.Two.multiplicity k 1 = row.n1 ∧
+      Halfspace.Two.multiplicity k 2 = row.n2 ∧
+        Halfspace.Two.multiplicity k 3 = row.n3 ∧
+          Halfspace.Two.multiplicity k 4 = row.n4 ∧ Halfspace.Two.multiplicity k 5 = row.n5
+def Halfspace.Two.Listed : {n : ℕ} → List Halfspace.Two.ContactRow → (Fin n → ℤ) → ℝ → Prop :=
+fun {n} rows k r =>
+  Halfspace.Two.flat k ∧ r ≤ 0.714 ∨
+    162 ≤ Halfspace.Two.mass k ∧ Halfspace.Two.ratio k ≤ 8 ∧ r ≤ 0.7 ∨
+      ∃ row ∈ rows, Halfspace.Two.Matches k row ∧ r ≤ ↑row.milli / 1000
+structure Halfspace.Two.Near {n : ℕ} (rows : List Halfspace.Two.ContactRow) (a : Fin n → ℝ) (k : Fin n → ℤ) (r : ℝ) :
+  Prop
+number of parameters: 5
+fields:
+  Halfspace.Two.Near.pos : 0 < Halfspace.Two.mass k
+  Halfspace.Two.Near.parity : (∑ i, k i) % 2 = 0
+  Halfspace.Two.Near.nonneg : 0 ≤ r
+  Halfspace.Two.Near.listed : Halfspace.Two.Listed rows k r
+  Halfspace.Two.Near.forward : 0 < Halfspace.dot a (Halfspace.Two.vec k)
+  Halfspace.Two.Near.cap : Halfspace.Two.mass k ^ 2 ≤
+      Halfspace.dot a (Halfspace.Two.vec k) ^ 2 * (Halfspace.Two.mass k + r ^ 2)
+constructor:
+  Halfspace.Two.Near.mk {n : ℕ} {rows : List Halfspace.Two.ContactRow} {a : Fin n → ℝ} {k : Fin n → ℤ} {r : ℝ}
+    (pos : 0 < Halfspace.Two.mass k) (parity : (∑ i, k i) % 2 = 0) (nonneg : 0 ≤ r)
+    (listed : Halfspace.Two.Listed rows k r) (forward : 0 < Halfspace.dot a (Halfspace.Two.vec k))
+    (cap : Halfspace.Two.mass k ^ 2 ≤ Halfspace.dot a (Halfspace.Two.vec k) ^ 2 * (Halfspace.Two.mass k + r ^ 2)) :
+    Halfspace.Two.Near rows a k r
+def Halfspace.Two.Contact : {n : ℕ} → List Halfspace.Two.ContactRow → (Fin n → ℝ) → Prop :=
+fun {n} rows a => ∃ k r, Halfspace.Two.Near rows a k r
+def Halfspace.Two.Selects : {n : ℕ} → List Halfspace.Two.ContactRow → (Fin n → ℝ) → Prop :=
+fun {n} rows a => Halfspace.Two.F a < √(2 / Real.pi) → Halfspace.Two.Contact rows a
+def Halfspace.Two.Stable : {n : ℕ} → (Fin n → ℤ) → ℝ → Prop :=
+fun {n} k r =>
+  ∀ (w : Fin n → ℝ),
+    Halfspace.dot (Halfspace.Two.vec k) w = 0 →
+      Halfspace.dot w w ≤ r ^ 2 →
+        Halfspace.Two.Strict (Halfspace.Two.vec k + w) → 2 / Real.pi < Halfspace.W (Halfspace.Two.vec k + w)
+def Halfspace.Two.Blocks : List Halfspace.Two.ContactRow → Prop :=
+fun rows =>
+  ∀ {n : ℕ} (a : Fin n → ℝ),
+    Halfspace.dot a a = 1 → Halfspace.Two.Strict a → Halfspace.Two.Contact rows a → 2 / Real.pi < Halfspace.W a
+def Halfspace.Two.Small : List Halfspace.Two.ContactRow → ℝ → Prop :=
+fun rows H =>
+  ∀ {n : ℕ} (a : Fin n → ℝ), Halfspace.dot a a = 1 → (∀ (i : Fin n), |a i| ≤ H) → Halfspace.Two.Selects rows a
+def Halfspace.Two.Large : List Halfspace.Two.ContactRow → ℝ → Prop :=
+fun rows L => ∀ {n : ℕ} (a : Fin n → ℝ), Halfspace.dot a a = 1 → (∃ i, L ≤ |a i|) → Halfspace.Two.Selects rows a
+def Halfspace.Two.Middle : List Halfspace.Two.ContactRow → ℝ → ℝ → Prop :=
+fun rows H L =>
+  ∀ {n : ℕ} (a : Fin n → ℝ),
+    Halfspace.dot a a = 1 → (∃ i, H < |a i|) → (∀ (i : Fin n), |a i| < L) → Halfspace.Two.Selects rows a
+@Halfspace.Two.affine : ∀ {rows : List Halfspace.Two.ContactRow} (H L : ℝ),
+  Halfspace.Two.Blocks rows →
+    Halfspace.Two.Small rows H →
+      Halfspace.Two.Large rows L →
+        Halfspace.Two.Middle rows H L →
+          ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+            b = 1 ∨ b = -1 →
+              have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+              2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+'Halfspace.Two.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.blocks_of_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.switch_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.flat_block : ∀ {m : ℕ} (k : Fin m → ℤ) (w : Fin m → ℝ),
+  (∀ (i : Fin m), |k i| ≤ 1) →
+    0 < ∑ i, ↑(k i) ^ 2 →
+      (∑ i, k i) % 2 = 0 →
+        ∑ i, ↑(k i) * w i = 0 →
+          ∑ i, w i ^ 2 ≤ 0.714 ^ 2 →
+            (∀ (x : Halfspace.Cube m), Halfspace.lin (fun i => ↑(k i) + w i) x ≠ 0) →
+              2 / Real.pi < Halfspace.W fun i => ↑(k i) + w i
+'Halfspace.flat_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.flat_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.affine_of_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.twoRadius : ℝ → ℝ :=
+fun d => if 64 ≤ d then 0.7 else 0.6
+def Halfspace.G.mixed : (h k q : ℕ) → Fin (h + k + q) → ℝ :=
+fun h k q => Fin.append (Fin.append (fun x => 2) fun x => 1) 0
+def Halfspace.Two.MixedAt : ℕ → ℕ → ℝ → Prop :=
+fun h m r =>
+  ∀ {q : ℕ} (v : Fin (h + m + q) → ℝ) (δ : ℝ),
+    Halfspace.dot v v = 1 →
+      Halfspace.dot (Halfspace.G.mixed h m q) v = 0 →
+        0 < δ →
+          δ ≤ r →
+            Halfspace.Two.Strict (Halfspace.G.mixed h m q + δ • v) →
+              2 / Real.pi < Halfspace.W (Halfspace.G.mixed h m q + δ • v)
+def Halfspace.Two.MixedWin : ℕ → ℕ → Prop :=
+fun h m => Halfspace.Two.MixedAt h m (Halfspace.Two.twoRadius (4 * ↑h + ↑m))
+def Halfspace.Two.TwoWeights : Prop :=
+∀ {n : ℕ} (k : Fin n → ℤ),
+  0 < Halfspace.Two.mass k →
+    (∑ i, k i) % 2 = 0 →
+      (∀ (i : Fin n), |k i| ≤ 2) → Halfspace.Two.Stable k (Halfspace.Two.twoRadius (Halfspace.Two.mass k))
+Halfspace.Two.two_of_mixed : (∀ (h m : ℕ), 0 < h → 2 ≤ m → Even m → Halfspace.Two.MixedWin h m) →
+  Halfspace.Two.TwoWeights
+@Halfspace.Two.pure_twos : ∀ {n : ℕ} {k : Fin n → ℤ},
+  0 < Halfspace.Two.mass k →
+    (∑ i, k i) % 2 = 0 →
+      (∀ (i : Fin n), k i = 0 ∨ |k i| = 2) → Halfspace.Two.Stable k (Halfspace.Two.twoRadius (Halfspace.Two.mass k))
+@Halfspace.Two.mixed_one_four : Halfspace.Two.MixedWin 1 4
+'Halfspace.Two.two_of_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.pure_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.mixed_one_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.reserve_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.mixed_one : ∀ {m : ℕ}, 4 ≤ m → Even m → Halfspace.Two.MixedWin 1 m
+'Halfspace.Two.mixed_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Marked.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Poly.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.mixed_two_lights : ∀ {h : ℕ}, 0 < h → Halfspace.Two.MixedWin h 2
+'Halfspace.Two.mixed_two_lights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.mixed_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.mixed_one_all : ∀ {m : ℕ}, 2 ≤ m → Even m → Halfspace.Two.MixedWin 1 m
+Halfspace.Two.two_of_remaining : (∀ (h m : ℕ), 2 ≤ h → 4 ≤ m → Even m → Halfspace.Two.MixedWin h m) →
+  Halfspace.Two.TwoWeights
+'Halfspace.Two.mixed_one_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.two_of_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.FourOdd.win : ∀ {h : ℕ}, 3 ≤ h → Odd h → Halfspace.Two.MixedWin h 4
+'Halfspace.Two.FourOdd.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.mixed_four_lights : ∀ {h : ℕ}, 2 ≤ h → Halfspace.Two.MixedWin h 4
+Halfspace.Two.two_of_six : (∀ (h m : ℕ), 2 ≤ h → 6 ≤ m → Even m → Halfspace.Two.MixedWin h m) → Halfspace.Two.TwoWeights
+'Halfspace.Two.Tilt.mixed_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.mixed_four_lights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.two_of_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Count.recurrence : ∀ {m : ℕ} (h : ℕ),
+  0 < m →
+    (↑m / 2 + (↑h + 2)) * Halfspace.G.tieMass (h + 2) m =
+      ↑m / 2 * Halfspace.G.tieMass (h + 1) m + (↑h + 1) * Halfspace.G.tieMass h m
+@Halfspace.Two.Count.fourth : ∀ {h m : ℕ},
+  0 < h →
+    2 ≤ m →
+      have M := ↑m / 2;
+      Halfspace.Two.Count.moment h m 4 =
+        ↑h * M * (M - 1) * Halfspace.G.tieMass h m + (M - (M - 1) * (M - 1 + 2 * ↑h)) * Halfspace.Two.Count.moment h m 2
+@Halfspace.Two.Count.strict_mean : ∀ {h m : ℕ},
+  0 < h →
+    0 < m →
+      Even m →
+        Halfspace.G.twoMean h m =
+          (4 * ↑h + ↑m) * Halfspace.G.tieMass h m + 2 * ↑h * (Halfspace.G.tieMass (h - 1) m - Halfspace.G.tieMass h m)
+'Halfspace.Two.Count.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.ratio_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.ratio_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.strict_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Count.tie_lower : ∀ {h m : ℕ},
+  2 ≤ h →
+    6 ≤ m →
+      Even m →
+        have d := 4 * ↑h + ↑m;
+        Halfspace.Y.pn (4 * h + m) * (1 - 3 * ↑h / ((d - 1) * (d - 3))) ≤ Halfspace.G.tieMass h m
+'Halfspace.Two.Count.tie_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.Box.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.Box.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.Box.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.Box.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.Box.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Count.target_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Count.transfer : ∀ {h m : ℕ},
+  0 < h →
+    2 ≤ m →
+      Even m →
+        ∀ (f : ℝ → ℝ) (a b c : ℝ),
+          (∀ (t : ℕ), Halfspace.Two.Count.Admissible h m t → a + b * ↑t + c * ↑t ^ 2 ≤ Halfspace.Two.Count.walk t f) →
+            Halfspace.G.tieMass h m * (a + b * Halfspace.Two.Count.t₁ h m + c * Halfspace.Two.Count.t₂ h m) ≤
+              Halfspace.Two.Count.onTie h m f
+'Halfspace.Two.Count.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Sample.matrix : ∀ {h m q : ℕ},
+  2 ≤ h →
+    2 ≤ m →
+      Even m →
+        ∀ (v : Fin h → ℝ) (u : Fin m → ℝ) (b : Fin q → ℝ) {a : ℝ},
+          0 < a →
+            0 < (Halfspace.Two.Sample.heavy (↑h) (Halfspace.Two.Count.t₁ h m) (Halfspace.Two.Count.t₂ h m)).g →
+              0 < (Halfspace.Two.Sample.light (↑m) (Halfspace.Two.Count.t₁ h m) (Halfspace.Two.Count.t₂ h m)).g →
+                have T := Halfspace.Two.Count.t₁ h m;
+                have U := Halfspace.Two.Count.t₂ h m;
+                have A := Halfspace.dot (Halfspace.G.centered u) (Halfspace.G.centered u);
+                have B := Halfspace.dot (Halfspace.G.centered v) (Halfspace.G.centered v);
+                have C := Halfspace.G.δ v u ^ 2;
+                have F := Halfspace.dot b b;
+                Halfspace.G.tieMass h m *
+                    (3 * a ^ 2 * Halfspace.Two.Sample.lower (↑h) (↑m) T A B C F -
+                      Halfspace.Two.Sample.upper (↑h) (↑m) T U A B C F) ≤
+                  2 * a ^ 3 * (√2 * Halfspace.G.tieAbs v u b)
+'Halfspace.Two.Sample.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Sample.Check.win : ∀ {h m : ℕ} {a D Z r : ℝ},
+  Halfspace.Two.Sample.Check h m a D Z 1 → 2 ≤ h → 2 ≤ m → Even m → r ≤ 0.7 → Halfspace.Two.MixedAt h m r
+'Halfspace.Two.Sample.Check.win' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.Table.milli : ℕ → ℕ → ℕ :=
+fun h m =>
+  if h = 1 ∧ (m = 4 ∨ m = 6) then 600
+  else
+    if h = 1 ∧ m = 8 then 654
+    else
+      if h = 2 ∧ m = 6 then 600
+      else if h = 2 ∧ m = 8 then 675 else if h = 5 ∧ m = 4 then 660 else if h = 7 ∧ m = 4 then 690 else 700
+def Halfspace.Two.Table.Profiles : Prop :=
+∀ (h m : ℕ), 0 < h → 2 ≤ m → Even m → Halfspace.Two.MixedAt h m (Halfspace.Two.Table.radius h m)
+structure Halfspace.Two.Table.Extras : Prop
+number of parameters: 0
+fields:
+  Halfspace.Two.Table.Extras.one8 : Halfspace.Two.MixedAt 1 8 0.654
+  Halfspace.Two.Table.Extras.one10 : Halfspace.Two.MixedAt 1 10 0.7
+  Halfspace.Two.Table.Extras.two4 : Halfspace.Two.MixedAt 2 4 0.7
+  Halfspace.Two.Table.Extras.three4 : Halfspace.Two.MixedAt 3 4 0.7
+  Halfspace.Two.Table.Extras.four4 : Halfspace.Two.MixedAt 4 4 0.7
+constructor:
+  Halfspace.Two.Table.Extras.mk (one8 : Halfspace.Two.MixedAt 1 8 0.654) (one10 : Halfspace.Two.MixedAt 1 10 0.7)
+    (two4 : Halfspace.Two.MixedAt 2 4 0.7) (three4 : Halfspace.Two.MixedAt 3 4 0.7)
+    (four4 : Halfspace.Two.MixedAt 4 4 0.7) : Halfspace.Two.Table.Extras
+def Halfspace.Two.Table.Interior : Prop :=
+∀ (h m : ℕ), 2 ≤ h → 6 ≤ m → Even m → Halfspace.Two.MixedAt h m (Halfspace.Two.Table.radius h m)
+Halfspace.Two.Table.profiles : Halfspace.Two.Table.Extras → Halfspace.Two.Table.Interior → Halfspace.Two.Table.Profiles
+@Halfspace.Two.Table.finite : ∀ {n : ℕ} {k : Fin n → ℤ} {row : Halfspace.Two.ContactRow} {r : ℝ},
+  Halfspace.Two.Table.Profiles →
+    0 < Halfspace.Two.mass k →
+      (∑ i, k i) % 2 = 0 →
+        0 ≤ r →
+          row ∈ Halfspace.Two.contacts1 ++ Halfspace.Two.contacts2 →
+            Halfspace.Two.Matches k row → r ≤ ↑row.milli / 1000 → Halfspace.Two.Stable k r
+@Halfspace.Two.Table.large : ∀ {n : ℕ} {k : Fin n → ℤ} {r : ℝ},
+  Halfspace.Two.Table.Profiles →
+    162 ≤ Halfspace.Two.mass k →
+      (∑ i, k i) % 2 = 0 → (∀ (i : Fin n), |k i| ≤ 2) → 0 ≤ r → r ≤ 0.7 → Halfspace.Two.Stable k r
+Halfspace.Two.Table.baseline : Halfspace.Two.Table.Profiles → Halfspace.Two.TwoWeights
+'Halfspace.Two.Table.profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Table.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Table.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Table.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.Stable : {n : ℕ} → (Fin n → ℤ) → ℝ → Prop :=
+fun {n} k r =>
+  ∀ (w : Fin n → ℝ),
+    Halfspace.dot (Halfspace.Two.vec k) w = 0 →
+      Halfspace.dot w w ≤ r ^ 2 →
+        Halfspace.Two.Strict (Halfspace.Two.vec k + w) → 2 / Real.pi < Halfspace.W (Halfspace.Two.vec k + w)
+@Halfspace.Two.Form.upper_win : ∀ {h m : ℕ}, 3 ≤ h → 6 ≤ m → Even m → ∀ {r : ℝ}, r ≤ 0.7 → Halfspace.Two.MixedAt h m r
+'Halfspace.Two.Form.upper_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Form.pair_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Form.pair_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Table.interior : Halfspace.Two.Table.Interior
+'Halfspace.Two.Table.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Table.extras : Halfspace.Two.Table.Extras
+'Halfspace.Two.Table.extras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Table.two_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Table.maximum_two : ∀ {n : ℕ} {k : Fin n → ℤ} {r : ℝ},
+  0 < Halfspace.Two.mass k →
+    (∑ i, k i) % 2 = 0 →
+      0 ≤ r →
+        (∀ row ∈ Halfspace.Two.contacts1 ++ Halfspace.Two.contacts2,
+            Halfspace.Two.Matches k row → r ≤ ↑row.milli / 1000 → Halfspace.Two.Stable k r) ∧
+          (162 ≤ Halfspace.Two.mass k → (∀ (i : Fin n), |k i| ≤ 2) → r ≤ 0.7 → Halfspace.Two.Stable k r)
+'Halfspace.Two.Table.maximum_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.upperContacts : List Halfspace.Two.ContactRow :=
+Halfspace.Two.contacts1 ++ Halfspace.Two.contacts2 ++ Halfspace.Two.contacts3 ++ Halfspace.Two.contacts4 ++
+  Halfspace.Two.contacts5
+'Halfspace.Two.Sel.positive_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.distSq_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.positive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.contact_of_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.tan_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.cos_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.beta_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.Sel.Minorizes : (ℝ → ℝ) → Prop :=
+fun w =>
+  ∀ (y : ℝ),
+    MeasureTheory.IntegrableOn (fun s => w s * (1 - Real.cos (Real.pi * s * y))) (Set.Ioi 0) MeasureTheory.volume ∧
+      ∫ (s : ℝ) in Set.Ioi 0, w s * (1 - Real.cos (Real.pi * s * y)) ≤ |y|
+def Halfspace.Two.Sel.weight : ℝ → ℝ :=
+fun s =>
+  if 0 < s ∧ s < 1 then 2 * (1 - s + Real.sin (2 * Real.pi * s) / (2 * Real.pi)) / Real.sin (Real.pi * s) ^ 2 else 0
+'Halfspace.Two.Sel.response_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.band_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.correction_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.kernel_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.comparison_of_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.reference_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.far_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.moment_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.lattice_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.cellCost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.weight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.correction_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gain_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gain_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.fullGain_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gain_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.integrated_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.tail_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.select_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.small_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.Sel.SmallNear : List Halfspace.Two.ContactRow → Prop :=
+fun rows =>
+  ∀ {m : ℕ} (v : Fin m → ℝ) (b : ℝ) (i : Fin m),
+    Halfspace.dot v v = 1 →
+      (∀ (j : Fin m), 0 ≤ v j) →
+        (∀ (j : Fin m), v j ≤ v i) →
+          v i ≤ 0.20 →
+            0 < b →
+              Halfspace.Two.Sel.beta v = b ^ 2 →
+                ¬Halfspace.Two.Contact rows v →
+                  ∫ (z : ℝ) in Halfspace.Two.Sel.nearSet v 2.75 b (1 / (2 * v i)) 1.245,
+                      Halfspace.Two.Sel.tailAt v 2.75 b z ≤
+                    Halfspace.Two.Sel.kappa * 37e-3
+'Halfspace.Two.Sel.small_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.score_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gap_by_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.gap_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.ratio_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.profile_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.short_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.greedy_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.logFactor_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.project_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.switch_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.home_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Cluster.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Cluster.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.SliceBound.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Q.expUp_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Q.sliceUp_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Box.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Chain.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.RegionA.certificate' depends on axioms: [propext]
+'Halfspace.Two.Sel.RegionA.Setup.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.RegionA.small_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.small_upperContacts : Halfspace.Two.Small Halfspace.Two.upperContacts 0.20
+'Halfspace.Two.small_upperContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.excess_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.select_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.jumpLoss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.active_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.edge_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Path.Ordered.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Path.mass_two_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Path.split_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Path.select_of_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Path.middle_of_potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.origin_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.weak_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.credit_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.budget_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.ratio_or_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.active_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.RowInput.center_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.center_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.rows_for_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Pair.guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.lines_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Face.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Pair.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.kernel_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.rect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.knot_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.half_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Pair.edge_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.check_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.check_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Sel.Middle.check_selects {n : ℕ} {a : Fin n → ℝ} {H β : ℝ} {d : Halfspace.Two.Sel.Middle.BoxData}
+  (ha : Halfspace.Two.Sel.Path.Normalized a H β) (hi : Halfspace.Two.Sel.Middle.InBox d H β)
+  (hc : Halfspace.Two.Sel.Middle.check d = true) : Halfspace.Two.Selects Halfspace.Two.upperContacts a
+'Halfspace.Two.Sel.Middle.check_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Grid.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Sel.Middle.Grid.bands_valid' depends on axioms: [propext]
+'Halfspace.Two.Sel.Middle.Grid.box_count' does not depend on any axioms
+def Halfspace.Two.Sel.Middle.Grid.Checked : Prop :=
+Halfspace.Two.Sel.Middle.Grid.Passed Halfspace.Two.Sel.Middle.Grid.boxes
+def Halfspace.Two.Sel.Middle.Grid.Passed : List Halfspace.Two.Sel.Middle.Grid.Tile → Prop :=
+fun x => List.brecOn x Halfspace.Two.Sel.Middle.Grid.Passed._f
+def Halfspace.Two.Sel.Middle.Grid.Tile.Passed : Halfspace.Two.Sel.Middle.Grid.Tile → Prop :=
+fun r => ∃ pots, Halfspace.Two.Sel.Middle.check { hlo := r.h, hhi := r.H, blo := r.b, bhi := r.B, pots := pots } = true
+def Halfspace.Two.Sel.Middle.Grid.HighTree : Prop :=
+∀ {n : ℕ} (a : Fin n → ℝ),
+  Halfspace.dot a a = 1 →
+    (∃ i, 0.55 ≤ |a i|) → (∀ (i : Fin n), |a i| ≤ 0.80) → Halfspace.Two.Selects Halfspace.Two.upperContacts a
+def Halfspace.Two.Sel.Middle.Grid.MomentTree : Prop :=
+∀ {n : ℕ} (a : Fin n → ℝ),
+  Halfspace.dot a a = 1 →
+    0.33 ^ 2 ≤ ∑ i, a i ^ 4 → (∀ (i : Fin n), |a i| ≤ 0.80) → Halfspace.Two.Selects Halfspace.Two.upperContacts a
+Halfspace.Two.Sel.Middle.Grid.boxes_select (checks : Halfspace.Two.Sel.Middle.Grid.Checked) {n : ℕ} (a : Fin n → ℝ)
+  (ha : Halfspace.dot a a = 1) (hl : ∃ i, 0.20 ≤ |a i|) (hu : ∀ (i : Fin n), |a i| ≤ 0.55)
+  (hb : ∑ i, a i ^ 4 ≤ 0.33 ^ 2) : Halfspace.Two.Selects Halfspace.Two.upperContacts a
+'Halfspace.Two.Sel.Middle.Grid.boxes_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Sel.Middle.Grid.low_moment_selects (checks : Halfspace.Two.Sel.Middle.Grid.Checked)
+  (high : Halfspace.Two.Sel.Middle.Grid.HighTree) {n : ℕ} (a : Fin n → ℝ) (ha : Halfspace.dot a a = 1)
+  (hl : ∃ i, 0.20 ≤ |a i|) (hb : ∑ i, a i ^ 4 ≤ 0.33 ^ 2) : Halfspace.Two.Selects Halfspace.Two.upperContacts a
+'Halfspace.Two.Sel.Middle.Grid.low_moment_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Sel.Middle.Grid.middle (checks : Halfspace.Two.Sel.Middle.Grid.Checked)
+  (high : Halfspace.Two.Sel.Middle.Grid.HighTree) (tree : Halfspace.Two.Sel.Middle.Grid.MomentTree) :
+  Halfspace.Two.Middle Halfspace.Two.upperContacts 0.20 0.80
+'Halfspace.Two.Sel.Middle.Grid.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Sel.Middle.grid_checked : Halfspace.Two.Sel.Middle.Grid.Checked
+'Halfspace.Two.Sel.Middle.grid_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Halfspace.Two.Trees.Root : Prop :=
+Halfspace.Two.Trees.Safe [(33000, 80000)] 80000
+def Halfspace.Two.Trees.HighRoot : Prop :=
+Halfspace.Two.Trees.Safe [(55000, 80000)] 80000 false
+'Halfspace.Two.Trees.Root.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Trees.HighRoot.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Trees.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Trees.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_eight_to_twenty_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.uniform_zero_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.sharedCells_ok' depends on axioms: [propext]
+'Halfspace.Two.Test.Full.sharedAll_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.sweep_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.zoneMiddle_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.rows_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.cleared_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.even_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.Test.Full.upper_blocks : ∀ {n : ℕ} {k : Fin n → ℤ},
+  Halfspace.Two.Test.Full.Replays →
+    (∑ i, k i) % 2 = 0 →
+      162 ≤ Halfspace.Two.mass k →
+        ∑ i, Halfspace.Two.vec k i ^ 4 ≤ 8 * Halfspace.Two.mass k →
+          (∃ i, 3 ≤ (k i).natAbs) → Halfspace.Two.odds k ≠ 0 → Halfspace.Two.Stable k 0.70
+'Halfspace.Two.Test.Full.upper_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.scalar_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.fromFiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.joined3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.joined4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.joined5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.listComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.twos_of_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.checked_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Trees.high_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.Two.Trees.root_checked : Halfspace.Two.Trees.Root
+'Halfspace.Two.Trees.root_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.concentrated_upperContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.high_upperContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.eventRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Halfspace.Two.Test.Full.replays' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.Two.blocks_upperContacts : Halfspace.Two.Blocks Halfspace.Two.upperContacts
+'Halfspace.Two.blocks_upperContacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.weight_ge_two_div_pi : ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+  b = 1 ∨ b = -1 →
+    have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+    2 / Real.pi ≤ Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+'Halfspace.weight_ge_two_div_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Halfspace.weight_gt_two_div_pi : ∀ (n : ℕ) (a : Fin n → ℝ) (s b : ℝ),
+  b = 1 ∨ b = -1 →
+    have f := fun x => if Halfspace.lin a x = s then b else (Halfspace.lin a x - s).sign;
+    2 / Real.pi < Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+'Halfspace.weight_gt_two_div_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Halfspace.odonnell : ∀ {n : ℕ},
+  1 ≤ n →
+    ∀ (f : Halfspace.Cube n → ℝ),
+      (∃ a s, ∀ (x : Halfspace.Cube n), f x = if s ≤ Halfspace.lin a x then 1 else -1) →
+        2 / Real.pi < Halfspace.Ex f ^ 2 + ∑ i, (Halfspace.Ex fun x => f x * Halfspace.sg (x i)) ^ 2
+'Halfspace.odonnell' depends on axioms: [propext, Classical.choice, Quot.sound]

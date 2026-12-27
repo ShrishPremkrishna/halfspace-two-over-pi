@@ -1,0 +1,499 @@
+\section{Blocks with an entry of absolute value at least three}\label{sec:large}
+
+Let $k$ be a block with $k_{\max}=\max\abs{k_i}\ge3$ and $R\le8$. We prove Lemma~B at radius $0.70$. We begin with three reductions and the finite test. Then we treat all large $d$, and in the end the finite list.
+
+\subsection{Special numbers of odd entries}\label{sec:special}
+\emph{No odd entry.} If $k/2$ is a block, then its ratio is at most $2$, and by~\eqref{eq:half} the radius $0.35$ is needed for it. This follows from Sections~\ref{sec:flat} and~\ref{sec:twos} or, by induction on~$d$, from this section. If $\sum k_i/2$ is odd, then $H$ has no zero, and~\eqref{eq:radial} is satisfied if
+\begin{equation}\label{eq:notie}
+ M-t\,\Bigl|C-\frac Mdk\Bigr|>\sqrt{K(d+t^2)} .
+\end{equation}
+
+\emph{Two odd entries.} Let $k_i$ and $k_j$ be the odd entries, and suppose that there is a tie. Reduction of $H=0$ modulo~$4$ gives $x_j=\varsigma x_i$ on all ties, with the sign $\varsigma=(-1)^{\sum k_l/2}$. So the pair $e=(1,-\varsigma)$ at $i,j$ is a null direction. Let $\bar e$ be the projection of $e$ off~$k$ and $E=\bar e\cdot x/\abs{\bar e}$. Off the ties
+\begin{equation}\label{eq:pairsafe}
+ \abs{E/H}\le\epsilon:=\frac{1+\abs{k_i-\varsigma k_j}/d}{\sqrt{2-(k_i-\varsigma k_j)^2/d}} ,
+\end{equation}
+because $\abs{e\cdot x}\le2\le\abs H$. We apply Lemma~\ref{lem:test}(iii). On ties the two bits are one bit, and $T$ is a form on the block $k'$ in which $k_i,k_j$ are replaced by $\frac12(k_i+\varsigma k_j)$ and all other entries by their halves. The probability of $k'\cdot x=0$ is $2p$. The norm of $T$, projected off $k'$, is at least~$1$: if both coefficients of $T$ are $\pm\nu$, the new coefficient is $2\nu$, which adds $2\nu^2$ to the squared norm, and the projection removes at most this. So a nonnegative lower bound for the mean absolute value of every unit form orthogonal to $k'$ on its ties also applies to $T$.
+
+\subsection{The quartic test}\label{sec:quartic}
+Suppose $p>0$. Let $\E_0$ denote the mean over the ties of $H$. For $\theta>0$ and all real $V$ we have $2\theta^3\abs V\ge3\theta^2V^2-V^4$, since the difference is $\abs V(\abs V+2\theta)(\abs V-\theta)^2$. Let $t=0.70$ and choose $s$ with $M+tps>\sqrt{K(d+t^2)}$. By~\eqref{eq:radial} and $2\abs{C\cdot v}/p\le\delta+\delta^{-1}(C\cdot v/p)^2$ it suffices that, for some $\theta,\delta>0$,
+\begin{equation}\label{eq:quartic}
+ 3\theta^2\,\abs v^2\,\E_0V^2-\E_0V^4-2\theta^3\Bigl(\bigl(s+\tfrac\delta2\bigr)\abs v^4+\frac{\abs v^2(C\cdot v)^2}{2\delta p^2}\Bigr)>0\qquad(v\perp k,\ v\ne0).
+\end{equation}
+After reflecting the signs to make $k$ nonnegative, the moments $\E_0x_ix_j$ and $\E_0x_ix_jx_lx_{l'}$ depend on the absolute values of the entries only, and all of them and $M$, $p$, $C$ come from the coefficients of the polynomials $\prod(1+z^{\abs{k_i}})$ with at most four factors changed to $1-z^{\abs{k_i}}$. In the calculation such a polynomial is one integer, its value at a power of~$2$.
+
+The left side of~\eqref{eq:quartic} is a quadratic form in the products $v_iv_j$. It is not changed on $k^\perp$ if we add $(k\cdot v)Q(v)$ with a cubic form~$Q$. We choose $Q$ such that the matrix of the form becomes, after a scaling of its rows by positive weights, strictly diagonally dominant with a positive diagonal. As the entries depend on the values $\abs{k_i}$ only, there is one inequality for each value and for each pair of values, where $0$ is one of the values. So one finite check covers any number of free coordinates. This is the \emph{direct test} for~$k$. With the merged block and~\eqref{eq:pairsafe} it also serves for two odd entries.
+
+\subsection{Integrals over the frequency}\label{sec:fourier}
+Let $d\ge162$. As in Section~\ref{sec:tests}, $v$ is a unit vector perpendicular to $k$. We put
+\[
+ P=\frac\kappa{\sqrt d},\qquad\br{\phi}=\frac1{\pi P}\int_{-\pi/2}^{\pi/2}\phi(y)\,dy,\qquad x=\sqrt d\,\abs y ,
+\]
+\[
+ \varphi(y)=\prod_i\cos k_iy,\qquad\Phi_z(y)=\prod_i\cos(k_iy+zv_i),\qquad D_v(y)=\E V\sin(yH) .
+\]
+For even $j\ne0$ the function $\cos jy$ has the integral $0$ over $[-\frac\pi2,\frac\pi2]$, $\sin(jy)\cot y$ has the integral $\pi\sgn j$, and $(1-\cos jy)\sin^{-2}y$ has the integral $\pi\abs j$. Hence
+\begin{equation}\label{eq:inversion}
+\begin{gathered}
+ \frac pP=\br\varphi,\qquad\frac{C\cdot v}P=\br{D_v\cot y},\qquad
+ \frac MP\ge d-0.251+\br{(\cos^dy-\varphi)\sin^{-2}y},\\
+ \frac1P\E\abs V\one_{H=0}\ge\frac{\br\varphi-\br{\Phi_z}}{0.725\,z}\qquad(z>0).
+\end{gathered}
+\end{equation}
+In the formula for $M$ we compared $k$ with $d$ equal entries~$1$ and used~\eqref{eq:wallis}. The last formula follows from $1-\cos u\le0.725\abs u$ and $\E\cos(zV)\one_{H=0}=P\br{\Phi_z}$. As $\sqrt{d(d+t^2)}\le d+\frac{t^2}2$, the test~\eqref{eq:radial} with $t=0.70$ is implied by
+\begin{equation}\label{eq:uniform}
+ \Bigl\langle\frac{\cos^dy-\varphi}{\sin^2y}+\vartheta\varphi\Bigr\rangle-\vartheta\br{\Phi_z}+0.70\br{D_v\cot y}>0.496,\qquad\vartheta=\frac{0.70}{0.725\,z} .
+\end{equation}
+
+Two elementary estimates are used throughout. For integers $k_i$ and $m\ge2$ the inequality $k_i^2(m^2-k_i^2)\le(m^2-1)k_i^2$ shows that
+\begin{equation}\label{eq:small}
+ \sum_{\abs{k_i}<m}k_i^2\ \ge\ \frac{m^2-R}{m^2-1}\,d .
+\end{equation}
+And since $k_i^2(k_i^2-1)\ge0$, every entry satisfies
+\begin{equation}\label{eq:kmax}
+ k_{\max}^2(k_{\max}^2-1)\le(R-1)d,\qquad\text{so}\quad k_{\max}^2\le\tfrac12+\sqrt{(R-1)d+\tfrac14} .
+\end{equation}
+
+\begin{lemma}\label{lem:center}
+Let $s=k_{\max}^2/d<1$, $0<Y\le\pi/2$ and $\one_Y=\one_{\abs y\le Y}$, $X=Y\sqrt d$.
+\begin{enumerate}
+\item If $Yk_{\max}\le1.57$, then
+\begin{align*}
+ \Bigl\langle\frac{\cos^dy-\varphi}{\sin^2y}\,\one_Y\Bigr\rangle&\ge\frac{R-1}{12}\Bigl(\bigl(1-\tfrac{0.251}d\bigr)\bigl(1-\tfrac1d\bigr)-\frac{15(R-1)}{24d}-\kappa\Bigl(X+\frac1X\Bigr)e^{-X^2/2}\Bigr),\\
+ \br{\varphi\,\one_Y}&\ge1-\frac R{2d}-\frac\kappa X\,e^{-X^2/2} .
+\end{align*}
+\item If $Yk_{\max}\le1.77$, then for every real number $\hat R$
+\[
+ \abs{\br{D_v\cot y\,\one_Y}}\le\frac1{3d}\Bigl(\sum(k_i^3-\hat R k_i)^2\Bigr)^{1/2}+\frac{0.4}{d^2(1-s)^{5/2}}\Bigl(\sum k_i^{10}\Bigr)^{1/2} .
+\]
+With $\hat R=R$ the right side is at most $\displaystyle\frac13\sqrt{(R-1)\Bigl(s-\frac Rd\Bigr)}+\frac{0.4\,\sqrt R\,s^{3/2}}{(1-s)^{5/2}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Comparing logarithms on $\abs y\le Y$ gives $\log(\cos^dy/\varphi)\ge\frac1{12}\sum(k_i^4-k_i^2)y^4=\frac{d(R-1)}{12}y^4$. We use $1-e^{-u}\ge u-\frac{u^2}2$ and $\sin^{-2}y\ge y^{-2}$. The first term is $\frac{d(R-1)}{12}\br{y^2\cos^dy}$. Here $\br{\cos^dy}=p_d/P\ge1-\frac{0.251}d$ by~\eqref{eq:wallis}, and the mean of $y^2$ with respect to the density proportional to $\cos^dy$ is at least $\frac{d-1}{d^2}$, by partial integration of $y\tan y$ and the Cauchy--Schwarz inequality. What is lost beyond $Y$ is at most the corresponding Gaussian integral, since $\abs{\cos y}\le e^{-y^2/2}$ for $\abs y\le\frac\pi2$. In the quadratic term $\cos^dy$ is replaced by the larger $e^{-dy^2/2}$, and $\br{y^6e^{-dy^2/2}}\le15d^{-3}$ by extending the Gaussian integral to the real line, where the normalized mass is $1$. The second part follows from $1-e^{u^2/2}\cos u\le\frac{u^4}6$ for $\abs u\le1.57$. The product of the numbers $e^{(k_iy)^2/2}\cos k_iy$ in $[0,1]$ is at least $1-\frac{y^4}6\sum k_i^4$, and $\br{y^4e^{-dy^2/2}}\le3d^{-2}$.
+
+(ii) We have $D_v=\sum_iv_i\sin(k_iy)\prod_{l\ne i}\cos k_ly$ and $\bigl|\sin u-(u+\frac{u^3}3)\cos u\bigr|\le\frac2{15}\abs u^5$. The linear term contributes a multiple of $v\cdot k=0$, and for the same reason we may replace $k_i^3$ by $k_i^3-\hat R k_i$ in the cubic term. We use $\abs{\cot y}\le\abs y^{-1}$, the bound $\abs{\cos u}\le e^{-u^2/2}$ for $\abs u\le1.77$, the Cauchy--Schwarz inequality for the sum over~$i$, and $\br{y^2e^{-dy^2/2}}\le\frac1d$. In the last term one factor is missing in the product, so the Gaussian is $e^{-(1-s)dy^2/2}$, and $\frac2{15}\br{y^4e^{-(1-s)dy^2/2}}\le\frac{0.4}{d^2(1-s)^{5/2}}$. For $\hat R=R$ the first sum is $d$ times the variance of $k_i^2$ with respect to the weights $k_i^2/d$, and the variance of a variable with mean $R$ and values in $[1,k_{\max}^2]$ is at most $(R-1)(k_{\max}^2-R)$. Finally $\sum k_i^{10}\le k_{\max}^6Rd$.
+\end{proof}
+
+\begin{lemma}\label{lem:shift}
+Let $u=k/\sqrt d$ and $z>0$. For even $j\ge2$ let $h_j$ be a number with $\abs{u\cdot l}\le\frac12jh_j$ for all $l\in\Z^n$ with $\abs l^2=j$, and let
+\[
+ \theta_j=\max\bigl\{x\alpha+z\beta:\ \alpha^2+\beta^2\le j,\ \alpha\le\tfrac12jh_j\bigr\} .
+\]
+Write $p_-=3.14159$ and $p_+=3.141593$. Suppose $\Phi_z(y)>0$. Let $j$ be the squared norm of the nearest integer vector to $(yk+zv)/\pi$. Then $j$ is even. For $j=0$ we have $-2\log\Phi_z(y)\ge x^2+z^2$. For $j>0$ we have $-2\log\Phi_z(y)\ge D$ whenever $E\le Q_0\le x^2+z^2$ and
+\begin{equation}\label{eq:shift}
+ \theta_j\le\frac{Q_0+p_-^2j-E}{2p_+},\qquad
+ 6j^3(2p_+)^4(D-E)\le(p_-^2j+E-Q_0)_+^4 .
+\end{equation}
+If $\Phi_z(y)\ne0$ and the entries in a set of coordinates have the energy $\varpi^2$ in $u$ and do not leave $[-\frac\pi2,\frac\pi2]$ as $k_iy$, then also $-2\log\abs{\Phi_z(y)}\ge(\varpi x-z)_+^2$. Let $j_0\in\{2,4\}$, $h>0$ and $g=\frac12h\sqrt d\ge1$. If
+\begin{equation}\label{eq:hj}
+ (R-1)\,d\le j_0\,(g^4-g^2),
+\end{equation}
+then $h_j=h$ is allowed for all $j\ge j_0$.
+\end{lemma}
+
+\begin{proof}
+For $y<0$ change $v$ to $-v$ and use evenness of cosine, so we may suppose $y\ge0$. Let $l$ be the integer vector next to $(xu+zv)/\pi$, and $\eta=xu+zv-\pi l$. By the quartic lower bound for $-\log\cos$ we have $-2\log\abs{\Phi_z}\ge\sum(\eta_i^2+\frac16\eta_i^4)$. The sign of $\Phi_z$ is $(-1)^{\sum l_i}$, so $j=\abs l^2$ is even. If $l=0$, then $\abs\eta^2=x^2+z^2$. Let $l\ne0$ and $\theta=(xu+zv)\cdot l$. As $u$ and $v$ are orthonormal, $\alpha=u\cdot l$ and $\beta=v\cdot l$ satisfy $\alpha^2+\beta^2\le j$, so $\theta\le\theta_j$. The first inequality of~\eqref{eq:shift} bounds the projection $\theta$, which is all that is needed. Indeed,
+\[
+ \abs\eta^2=x^2+z^2+\pi^2j-2\pi\theta\ge E,\qquad
+ 2p_+\abs{\eta\cdot l}\ge(p_-^2j+E-Q_0)_+ .
+\]
+For the first bound use $E\le Q_0$ if $\theta<0$, and otherwise $p_-<\pi<p_+$. For the second use $\abs{\eta\cdot l}\ge\pi j-\theta$. Two applications of Cauchy--Schwarz and $\sum\abs{l_i}\le j$ give $(\eta\cdot l)^4\le j^3\sum\eta_i^4$. Thus the second inequality of~\eqref{eq:shift} gives $D-E\le\frac16\sum\eta_i^4$. The bound with $\varpi$ uses only the selected factors and the triangle inequality.
+
+For the last claim let $\omega(\xi)=\xi^4-\xi^2$ and $\nu=g-\omega(g)/\omega'(g)$, the zero of the tangent of $\omega$ at~$g$. Convexity gives $\omega(\xi)\ge\omega'(g)(\xi-\nu)_+$ for $\xi\ge1$ and for $\xi=0$. So by~\eqref{eq:hj} $\sum(\abs{k_i}-\nu)_+\le(R-1)d/\omega'(g)\le j_0(g-\nu)$. For integers $l_i$ we have $\abs{k_il_i}\le\nu l_i^2+(\abs{k_i}-\nu)_+$: for $\abs{l_i}\le1$ this is clear, and for $\abs{l_i}\ge2$ it follows from $\abs{k_i}\le3\nu\le\nu(\abs{l_i}+1)$. Here $\abs{k_i}\le\nu+4(g-\nu)\le3\nu$, since $\nu\ge\frac34g$. The sum over $i$ is $\abs{k\cdot l}\le\nu j+j_0(g-\nu)\le jg$.
+\end{proof}
+
+On an interval $x_0\le x\le x_1$ we use $Q_0=x_0^2+z^2$ and bound the projection using $x_1\abs\alpha+z\beta$. For $x_1\le7$ and $z\le3.6$ only $j=2,4,\ldots,24$ need separate tests. For $j\ge26$ we have $4(x^2+z^2)\le\pi^2j$, so the distance to $\pi l$ is at least the distance to zero. For fixed $z$, $h_2$, $h_4$, $\varpi$ the integral $\br{\Phi_z}$ over $x\le7$ is bounded by a sum over a partition of $[0,7]$ into intervals, on each of which Lemma~\ref{lem:shift} gives one number, and the rest is a Gaussian tail. Such a table depends on $k$ only through the three constants. So a few tables serve for all blocks. For a fixed $h$ and upper bound on $R$, divide~\eqref{eq:hj} by $d$ and check it at the least $d$ of the range. Table~\ref{tab:shift} contains the tables that we use. The range of integration is determined by the entries that give $\varpi$, since $k_iy$ has to stay in $[-\frac\pi2,\frac\pi2]$ for them. In rows 1 to 3 these are the entries $\pm1,\pm2,\pm3$, and $3\cdot0.4<\frac\pi2$. In rows 5 and 6 they are $\pm1$ and $\pm2$, and $\abs y\le\frac\pi4$. In the other rows they are $\pm1$ only, and there is no restriction. What comes from larger $\abs y$ in rows 1 to 3, 5 and 6 is estimated separately.
+
+\begin{table}[t]
+\centering\small
+\caption{Bounds for $\br{\Phi_z}$. In rows 1 to 3 the integral is over $\abs y\le0.4$, in rows 5 and 6 over $\abs y\le\frac\pi4$, and in the other rows over the whole interval $\abs y\le\frac\pi2$. The last row gives the ranges of the ten sets of parameters (last four columns in millionths). In that row $v\cdot l\le1.115$ is assumed for $\abs l^2=2$ and the bounds depend on $R-1\in[0,1.1]$.}
+\label{tab:shift}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+used for & $z$ & $h_2$ & $h_j$, $j\ge4$ & $\varpi$ & bound\\
+\midrule
+$q\ge24$, $R\le5$, $d\ge308$ & $1.3$ & $0.575$ & $0.556$ & $0.73$ & $0.4345$\\
+$R\le8$, $d\ge308$ & $1.1$ & $0.66$ & $0.556$ & $0.73$ & $0.5535$\\
+$R\le8$, $d\ge308$ & $1$ & $0.66$ & $0.556$ & $0.73$ & $0.6095$\\
+$q=2$, merged block & $1.3$ & $0.75$ & $0.75$ & $0.76$ & $0.481$\\
+$2.1\le R\le4.2$ & $0.6$ & $0.5$ & $0.5$ & $0.77$ & $0.8365$\\
+$2.1\le R\le4.2$ & $2.05$ & $0.28$, $0.35$, $0.5$ & $0.5$ & $0.77$ & $0.131$, $0.145$, $0.194$\\
+$R\le2.1$, $d\ge400$ & $1.25$ & $0.392$ & $0.392$ & $0.79$ & $0.4584$\\
+$R\le2.1$, merged block & $1.5$ & $0.62$ & $0.62$ & $0.76$ & $0.344$\\
+$R\le2.1$, $d\ge400$ & $3.6$ & $223607$--$391674$ & $192395$--$331663$ & $795822$--$983192$ & $57965$--$213878$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{All large blocks}\label{sec:uniform}
+
+\begin{table}[t]
+\centering\small
+\caption{The uniform theorem. Every block with $k_{\max}\ge3$, $R\le8$ and the properties in the first two columns satisfies Lemma~B at radius $0.70$.}
+\label{tab:uniform}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+odd entries & further conditions & test & $z$ & intervals of $R$\\
+\midrule
+$q\ge24$ & $R\ge4.2$, $d\ge308$ & \eqref{eq:uniform} & $1.3$, $1.1$ & $9$\\
+$8\le q\le22$ & $d\ge308$ & \eqref{eq:uniform} & $1.1$ & $6$\\
+$q=6$ & $d\ge350$ & \eqref{eq:uniform} & $1.1$ & $6$\\
+$q=4$ & $d\ge600$ & \eqref{eq:uniform} & $1$ & $27$\\
+$q=2$ & $d\ge800$ & null direction, $t=0.85$ & $1.3$ & $15$\\
+$q=0$, $k/2$ no block & $d\ge400$ & \eqref{eq:notie} & -- & $1$\\
+$q\ge24$ & $2.1\le R\le4.2$, $d\ge162$, & two frequencies & $0.6$, $2.05$ & $3$ ranges of $h_2$\\
+& $d\ge16k_{\max}^2$, and~\eqref{eq:mid} & & &\\
+all $q$ & $R\le2.1$, $d\ge400$ & Section~\ref{sec:pair} & $1.25$, $3.6$ & $10$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:uniform}
+The statements in the rows of Table~\ref{tab:uniform} are true.
+\end{proposition}
+
+The proof takes the rest of this subsection and Section~\ref{sec:pair}. We give the cutoffs explicitly so that one calculation covers a whole range of masses.
+
+\step{The center}
+Let $d\ge308$ and $R\le8$. By~\eqref{eq:kmax} $k_{\max}^2\le2.675\sqrt d$. So the two cutoffs $y_1=0.959\,d^{-1/4}$ and $y_2=1.082\,d^{-1/4}\le0.4$ satisfy $y_1k_{\max}\le1.57$ and $y_2k_{\max}\le1.77$. We use the following three bounds.
+\begin{itemize}
+\item On $[0,y_1]$ Lemma~\ref{lem:center}(i), where $x\le x_1=0.959\,d^{1/4}$, and $x_1\ge3.98$.
+\item On $[y_1,y_2]$ the bound $\abs{\cos u}\le e^{-u^2/2}$ for $\abs u\le1.77$, which gives $\abs\varphi\le e^{-x^2/2}$.
+\item On $[y_2,0.4]$ the bound $\dist(u,\pi\Z)^2\ge u^2-0.172\,u^4$, which gives $\abs\varphi\le e^{-(0.88x)^2/2}$, since $1-0.172\cdot8\cdot0.4^2>0.88^2$.
+\end{itemize}
+The first interval gives a lower bound $0.0816(R-1)+0.9869\,\vartheta$ for the combined integral by Lemma~\ref{lem:center}(i), using $d\ge308$ and $R\le8$. Beyond $y_1$ the combined integrand in~\eqref{eq:uniform} is at least $-\abs\varphi\sin^{-2}y$ if $0\le\vartheta\le2$, because $\vartheta\sin^2y\le2$. The Gaussian tail bounds on the other two intervals give a loss of at most $0.0017$ on each. Thus
+\begin{equation}\label{eq:gain308}
+ \Bigl\langle\Bigl(\frac{\cos^dy-\varphi}{\sin^2y}+\vartheta\varphi\Bigr)\one_{\abs y\le0.4}\Bigr\rangle\ge0.0816(R-1)+0.9869\,\vartheta-0.0034\qquad(0\le\vartheta\le2).
+\end{equation}
+For $d\ge600$ the same calculation, with $R$ kept in the second bracket, gives the lower bound
+\begin{equation}\label{eq:gain600}
+ 0.0825(R-1)+\vartheta\Bigl(1-\frac R{1200}-3\cdot10^{-6}\Bigr)-0.00018 .
+\end{equation}
+
+\step{The distance to the lattice}
+For $\abs y\ge0.4$ all three functions in~\eqref{eq:uniform} are estimated by
+\[
+ G(y)=\sum_i\dist(k_iy,\pi\Z)^2 .
+\]
+Clearly $\abs\varphi\le e^{-G/2}$ and $\abs{\Phi_z}\le e^{-(\sqrt G-z)_+^2/2}$. For the drift let $\delta=\dist(u,\pi\Z)\le\frac\pi2$. Then $\abs{\sin u}\,e^{\delta^2/2}\le2.56\,\delta$, so
+\begin{equation}\label{eq:drift256}
+ \abs{D_v}\le\sum\abs{v_i\sin k_iy}\prod_{l\ne i}\abs{\cos k_ly}\le2.56\sqrt G\,e^{-G/2} .
+\end{equation}
+With $G\ge(0.88x)^2$ the drift on $y_2\le\abs y\le0.4$ is at most $0.0045$ for $d\ge308$. For larger $\abs y$ we compare all terms with the shifted one. Let $1.1\le z\le1.3$. For the case $q\ge24$, $R\ge4.2$ treated next, we will use
+\begin{equation}\label{eq:sqrtG}
+ \sqrt G\ge3.63\ \text{ for }\abs y\ge0.4,\qquad\sqrt G\ge5.08\ \text{ for }0.4\le\abs y\le0.94 .
+\end{equation}
+As $e^{-G/2}=e^{-(\sqrt G-z)^2/2}\,e^{z^2/2-z\sqrt G}$ and the last factor decreases in $z$ and in~$G$, the values at $z=1.1$ and at the lower bounds in~\eqref{eq:sqrtG} give
+\begin{equation}\label{eq:envelope}
+ \frac{e^{-G/2}}{\sin^2y}\le0.054\,e^{-(\sqrt G-z)^2/2},\qquad2.56\sqrt G\,e^{-G/2}\abs{\cot y}\le0.26\,e^{-(\sqrt G-z)^2/2} .
+\end{equation}
+So if $\Lambda$ is a bound for $\br{e^{-(\sqrt G-z)^2/2}\one_{\abs y\ge0.4}}$, then the losses in~\eqref{eq:uniform} from $\abs y\ge0.4$ are at most $\Lambda$ for the shifted term, $0.26\Lambda$ for the drift and $0.054\Lambda$ for the first bracket.
+
+We need lower bounds for~$G$. \emph{In the middle}, for $0.4\le\abs y\le1.31$, let $\alpha-\beta\kappa^2$, $\beta\ge0$, be a line that lies below $\dist(\kappa y,\pi\Z)^2/\kappa^2$ at $\kappa=1,2,3$ and below $0$ for $\kappa^2\ge16$. The mean with the weights $k_i^2/d$ gives $G\ge(\alpha-\beta R)\,d$. We use a certified line on each short interval of~$y$. \emph{Near $\frac\pi2$} let $y'=\frac\pi2-\abs y\le\frac\pi{12}$. The distance of $k_iy$ to $\pi\Z$ is $\abs{k_i}y'$ for even $k_i$ with $\abs{k_i}\le6$, and it is at least $\frac\pi2-\abs{k_i}y'\ge\abs{k_i}y'$ for odd $\abs{k_i}\le3$. So by~\eqref{eq:small} with $m=5$
+\begin{equation}\label{eq:endG}
+ G\ge\frac{25-R}{24}\,d\,y'^2+\sum_{i\in S}\Bigl(\frac{\pi^2}4-\pi\abs{k_i}y'\Bigr)
+\end{equation}
+for every set $S$ of odd entries: for $\abs{k_i}\le3$ the square $(\frac\pi2-\abs{k_i}y')^2$ exceeds $k_i^2y'^2$ by the summand, and for $\abs{k_i}\ge5$, which are not in the first term, the squared distance is at least the summand.
+
+\step{At least 24 odd entries, \texorpdfstring{$R\ge4.2$}{R at least 4.2}}
+In~\eqref{eq:endG} let $S$ be empty or consist of $24$ entries. By H\"older's inequality $\sum_S\abs{k_i}\le24^{3/4}(Rd)^{1/4}$. With $x'=\sqrt d\,y'$ and $\eta=(24^3R/308)^{1/4}$ this is
+\[
+ G\ge\frac{25-R}{24}x'^2+\bigl(6\pi^2-\pi\eta x'\bigr)_+ .
+\]
+The proof bounds this expression from below by $(m+w\abs{x'-a})^2$, where $m\ge3.63$. The parameters for each range are checked in \texttt{TestHighRoof} and \texttt{TestHighPrices}. Together with the bounds in the middle this gives~\eqref{eq:sqrtG} and the values of $\Lambda$ in Table~\ref{tab:high}. Let $J$ be the bound for $\br{\Phi_z\one_{\abs y\le0.4}}$ from Table~\ref{tab:shift}. There $\varpi=0.73$ comes from~\eqref{eq:small} with $m=4$, since $\frac{16-8}{15}>0.73^2$ and $3\cdot0.4<\frac\pi2$. For $B$ we bound the two terms of Lemma~\ref{lem:center}(ii) separately over each interval, using $d\ge308$, and add $0.0045$ for the drift between $y_2$ and $0.4$. Then~\eqref{eq:uniform} is implied by
+\begin{equation}\label{eq:high}
+ 0.496+\vartheta(J+\Lambda)+0.7(B+0.26\Lambda)<0.0816(R_0-1)+0.9869\,\vartheta-0.0034-0.054\Lambda ,
+\end{equation}
+where $\vartheta=\frac{0.70}{0.725\,z}$. This is true for the nine rows of Table~\ref{tab:high}.
+
+\begin{table}[t]
+\centering\small
+\caption{At least $24$ odd entries, $d\ge308$. The numbers in~\eqref{eq:high} for $R_0\le R\le R_1$.}
+\label{tab:high}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$R_0$ & $R_1$ & $z$ & $J$ & $\Lambda$ & $B$\\
+\midrule
+$4.2$ & $4.4$ & $1.3$ & $0.4345$ & $0.006613$ & $0.23088$\\
+$4.4$ & $4.7$ & $1.3$ & $0.4345$ & $0.010468$ & $0.24746$\\
+$4.7$ & $5$ & $1.3$ & $0.4345$ & $0.010468$ & $0.26357$\\
+$5$ & $5.35$ & $1.1$ & $0.5535$ & $0.007607$ & $0.28241$\\
+$5.35$ & $5.75$ & $1.1$ & $0.5535$ & $0.020376$ & $0.30379$\\
+$5.75$ & $6.5$ & $1.1$ & $0.5535$ & $0.020376$ & $0.34454$\\
+$6.5$ & $7.5$ & $1.1$ & $0.5535$ & $0.0451$ & $0.39787$\\
+$7.5$ & $7.9$ & $1.1$ & $0.5535$ & $0.097217$ & $0.4164$\\
+$7.9$ & $8$ & $1.1$ & $0.5535$ & $0.12262$ & $0.42041$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\step{Between 4 and 22 odd entries}
+Let $D$ be the least value of $d$ in Table~\ref{tab:uniform}, and $\bar q=22,6,4$ the largest value of~$q$. Now there are not enough odd entries near $\frac\pi2$, but $R$ cannot be much smaller than~$4$. The numbers $\Delta_i=k_i^4-4k_i^2+3\cdot\one_{k_i\text{ odd}}$ are nonnegative, and
+\begin{equation}\label{eq:defect}
+ \sum_i\Delta_i=(R-4)d+3q\le wd,\qquad w=R-4+\frac{3\bar q}D .
+\end{equation}
+The plan is as follows. Near $\abs y=\frac\pi2$ the factor of an odd entry is a sine of a small argument, so a few odd entries that we select make the product small, and the other entries still give a Gaussian factor. The numbers $\Delta_i$ show how the energy is divided between the two kinds. By~\eqref{eq:defect} $R\ge4-\frac{3\bar q}D$, and if $R$ is close to $4$, then most entries are $0$ or $\pm2$, and the drift is small. This compensates the smaller gain in~\eqref{eq:gain308}. In detail:
+
+\emph{Drift.} From $k_{\max}^2(k_{\max}^2-4)\le wd$ we get $k_{\max}^2\le sd$ with $s=(2+\sqrt{4+wD})/D$. In Lemma~\ref{lem:center}(ii) we take $\hat R=4$. As $k_i^2(k_i^2-4)^2\le sd\,\Delta_i$ for $k_i\ne\pm1$, and the value is $9$ for $k_i=\pm1$, the first term is at most $\frac13(sw+9\bar q/D^2)^{1/2}$. Together with the second term and $0.0045$ for $y_2\le\abs y\le0.4$ this is the bound $B$ for the drift on $\abs y\le0.4$.
+
+\emph{Between the center and the end.} Let $x'=\sqrt d(\frac\pi2-\abs y)$, and call $x'\le4.5$ the end. Between $\abs y=0.4$ and the end the bounds in~\eqref{eq:sqrtG} hold as well, since there $G\ge\frac{25-R}{24}x'^2$ with $x'\ge4.5$ near $\frac\pi2$. For $q\le6$ we can also use the entries $\pm2$ alone: summation of $k_i^2(16-k_i^2)$, which is at most $64$ for odd $k_i$ and nonpositive for $\abs{k_i}\ge4$, gives $4n_2\ge\frac1{12}((16-R)d-64q)$ for the number $n_2$ of these entries, and $G\ge4n_2\min(\abs y,\frac\pi2-\abs y)^2$. So~\eqref{eq:envelope} applies with $z=1.1$. Let $\Lambda$ be the bound for the integral over this range. For $q\ge8$ it is $0.0118$, $0.0173$, $0.0343$, $0.0796$, $0.1031$ for $R\le5.5$, $6.8$, $7.5$, $7.9$, $8$. For $q=4$ it is $0.0036$ and $0.0101$ for $R\le5.5$ and $R\le7$, and otherwise, and for $q=6$, it is $0.027$.
+
+\emph{The end.} Here the factor of an odd entry is $\pm\sin(k_iy')$. Since $\sin^2u\le\frac{3u^2}{3+u^2}$, and the right side is a concave function of $u^2$, the product of $j$ odd factors with $\sum k_i^2y'^2=\mathcal S$ is at most
+\begin{equation}\label{eq:Fj}
+ F_j(\mathcal S)=\Bigl(\frac{3\mathcal S}{3j+\mathcal S}\Bigr)^{j/2} .
+\end{equation}
+We select $j=8,6,4$ odd entries. For a number $\lambda$ between $\frac1{21}$ and $\frac15$, or between $\frac1{60}$ and $\frac15$ if all odd entries are selected, let $\gamma_\lambda=\max(1,9-48\lambda,25-528\lambda,49-2208\lambda)$. Then $k_i^2\le\lambda\Delta_i+\gamma_\lambda$ for odd $k_i$. For the entries that are not selected $(k_i^2-\lambda\Delta_i)y'^2\le\dist(k_iy,\pi\Z)^2$. Indeed the left side is at most $k_i^2y'^2$, it is not positive for $\abs{k_i}\ge8$, and for odd $k_i$ it is at most the square of the distance $\ge\frac\pi2-\abs{k_i}y'$ for $\abs{k_i}\le3$ and negative otherwise, if $\lambda\ge\frac1{21}$. We choose $\lambda$ and $a,c\ge0$ with
+\[
+ a^2\ge\lambda w+\frac{j\gamma_\lambda}D,\qquad 0\le c^2\le1-a^2 .
+\]
+The energy of the selected entries is at most $\lambda wd+j\gamma_\lambda$, so $\mathcal S\le a^2x'^2$. And the sum of $k_i^2-\lambda\Delta_i$ over the other entries is at least $d-j\gamma_\lambda-\lambda\sum\Delta_i\ge c^2d$, where the last sum is over all entries. So the others contribute at least $c^2x'^2$ to~$G$. On $y'\le\frac\pi{12}$ we have $\sin^{-2}y\le1.08$ and $\abs{\cot y}\le1.04\,y'$. So the first bracket in~\eqref{eq:uniform} and the drift lose at most $0.8\,\mathcal A$ and $0.8\,\mathcal B$ at the end, where
+\begin{align*}
+ \mathcal A&=1.08\int_0^{4.5}F_j(a^2x^2)\,e^{-c^2x^2/2}\,dx,\\
+ \mathcal B&=\frac{1.04}{\sqrt D}\int_0^{4.5}x\,\bigl(\sqrt jF_{j-1}(a^2x^2)+2.56\,F_j(a^2x^2)\max(1,cx)\bigr)e^{-c^2x^2/2}\,dx .
+\end{align*}
+The two terms in $\mathcal B$ come from the derivative of a selected factor, which leaves $j-1$ sines, and of another one, as in~\eqref{eq:drift256}. The factor $0.8$ is a bound for $\kappa$ in $\br{\cdot}$.
+
+In the shifted product let $\omega$ be the norm of $zv$ on the selected entries and $r=\sqrt{z^2-\omega^2}$ on the others. At $y$ and at $-y$ the arguments of the selected sines are $k_iy'-zv_i$ and $k_iy'+zv_i$ up to signs. The sum of their squares is at most $(ax'+\omega)^2$ at both points and at most $a^2x'^2+\omega^2$ at one of them. So the end contributes at most $0.8\,\mathcal J$ to $\br{\Phi_z}$, with
+\[
+ \mathcal J=\max_{0\le\omega\le z}\int_0^{4.5}\tfrac12\bigl(F_j((ax+\omega)^2)+F_j(a^2x^2+\omega^2)\bigr)e^{-(cx-r)_+^2/2}\,dx .
+\]
+The maximum is bounded by dividing $[0,z]$ into short intervals. Altogether~\eqref{eq:uniform} follows from
+\begin{equation}\label{eq:few}
+ 0.496+\vartheta\bigl(J+\Lambda+0.8\mathcal J\bigr)+0.7\bigl(B+0.26\Lambda+0.8\mathcal B\bigr)<g-0.054\Lambda-0.8\mathcal A ,
+\end{equation}
+where $g$ is the right side of~\eqref{eq:gain308}, or~\eqref{eq:gain600} for $q=4$, at the smaller end of an interval for~$R$, and all other quantities are taken at the larger end. The intervals are
+\begin{itemize}
+\item $3.78$, $4.6$, $5.5$, $6.8$, $7.5$, $7.9$, $8$ for $8\le q\le22$, with $z=1.1$;
+\item $3.94$, $4.4$, $4.8$, $5.5$, $6.25$, $7$, $8$ for $q=6$, with $z=1.1$;
+\item $3.98$, $4.15$, $4.23$, $4.3$, $4.36$, $4.46$, $4.5$, $4.54$, $4.61$, $4.73$, $4.8$, $4.85$, $4.95$, $5.15$, $5.36$, $5.5$, $5.67$, $5.8$, $5.92$, $6.19$, $6.3$, $6.4$, $6.63$, $7$, $7.24$, $7.5$, $7.88$, $8$ for $q=4$, with $z=1$.
+\end{itemize}
+The proof checks~\eqref{eq:few} using upper sums for the three integrals.
+
+\step{Two odd entries}
+Let $q=2$, $d\ge800$. If there is no tie, the proof for $q=0$ below applies, since it only uses $q\le2$. Otherwise we use~\eqref{eq:pairsafe} and Lemma~\ref{lem:test}(iii). For odd $k_i$ the estimate $k_i^2\le\Delta_i/60+16.2$ and $\sum_i\Delta_i\le4.0075d$ give
+\[
+ k_i^2+k_j^2\le0.108\,d,\qquad\abs{k_i}+\abs{k_j}\le\sqrt{0.216\,d}\le0.017\,d .
+\]
+Hence $\epsilon\le1.017/\sqrt{2-0.216}<0.8$ in~\eqref{eq:pairsafe}, and $t=0.85$ is allowed, because $0.49(1+0.64\cdot0.85^2)<0.85^2$. The merged block $k'$ has $d'=\abs{k'}^2=\frac14(d+2\varsigma k_ik_j)$, which lies between $0.892\cdot\frac d4$ and $1.108\cdot\frac d4$. Among its entries are $n_2\ge\frac1{48}((16-R)d-128)$ ones, which have at least the fraction $0.76^2$ of the energy. These ones do not leave $[-\frac\pi2,\frac\pi2]$ for any~$y$, so the bound in the fourth row of Table~\ref{tab:shift} is one for the whole integral. For $h_j=0.75$ apply the tangent bound of Lemma~\ref{lem:shift} to the original entries at $g=0.235\sqrt d$, with $(R-1)d\le3(g^4-g^2)$. The excess above the tangent threshold $\nu$ increases by at most $\nu$ on merging two entries before halving. The new entry still has absolute value at most $3\nu$ by the pair bound above. Thus the excess is at most $3g-2\nu$ and $3g\le0.75\sqrt{4d'}$, as required for $j\ge2$. So this row, with $z=1.3$, applies to~$k'$, and as the normalizations differ by the factor $(\frac d{4d'})^{1/2}\le1.06$,
+\[
+ \E\abs T\one_{H=0}\ge\frac{p-1.06\cdot0.481\,P}{0.725\cdot1.3} .
+\]
+The test with $t=0.85$ needs $0.251+\frac{t^2}2=0.61225$ in the place of $0.496$. So we have to check
+\[
+ 0.61225+\vartheta\cdot1.06\cdot0.481+0.85\bigl(B+0.26\Lambda+0.8\mathcal B\bigr)<g-0.054\Lambda-0.8\mathcal A,\qquad\vartheta=\frac{0.85}{0.725\cdot1.3},
+\]
+with $\Lambda=0.027$, $j=2$, $D=800$, and the other quantities as before. This is done on the $15$ intervals between $3.99$, $4.25$, $4.39$, $4.6$, $4.7$, $4.87$, $4.95$, $5.01$, $5.12$, $5.33$, $5.54$, $5.8$, $6.19$, $6.54$, $7.32$ and~$8$.
+
+\step{No tie}
+Let $q=0$, $d\ge400$, and suppose that $\frac k2$ is no block. More generally let $q\le2$, $d\ge400$, and suppose that there is no tie. Then $\br\varphi=0$, so we may add $1.027\br\varphi$ to the bound for $M/P$ in~\eqref{eq:inversion}, and~\eqref{eq:notie} with $t=0.70$ follows from
+\[
+ \Bigl\langle\frac{\cos^dy-\varphi}{\sin^2y}+1.027\,\varphi\Bigr\rangle-0.70\,\abs{\br{D_v\cot y}}>0.496 .
+\]
+By~\eqref{eq:defect} $R\ge3.985$, so by~\eqref{eq:gain308} the center contributes at least $0.0816\cdot2.985+1.027\cdot0.9869-0.0034>1.253$. The bound $\Lambda=0.027$ holds as for $q=6$. At the end $x'\le4.5$ the absolute value of $\sin^{-2}y-1.027$ is at most $0.027$, so the unnormalized loss in the $x'$ integral is at most $0.122$. There $\abs{D_v}\le1$, since $D_v(y)$ is a mean of $V\sin(yH)$. On the three intervals with endpoints $0,1.5,3,4.5$ the upper sum for $0.052x'$ is at most $0.703$. The center drift costs at most $0.218+0.052+0.0045$. Thus the total drift loss before multiplication by $0.70$ is at most $0.85$, including $0.26\Lambda$ and $0.8\cdot0.703$. We have
+\[
+ 1.253-0.054\Lambda-0.8\cdot0.122-0.70\cdot0.85>0.496 .
+\]
+
+\step{Intermediate ratios}
+Let $q\ge24$, $2.1\le R\le4.2$, $d\ge162$ and $d\ge16k_{\max}^2$. We put
+\[
+ {\mathcal L}=d(R-1)=\sum k_i^2(k_i^2-1),\qquad Q=\sum k_i^2(k_i^2-1)^2 .
+\]
+The center is now $\abs y\le1.57/k_{\max}$, so $x\le1.57\sqrt d/k_{\max}$, where the last number is at least~$5.3$. In Lemma~\ref{lem:center}(ii) we take $\hat R=1$, so the first term is $\frac{\sqrt Q}{3d}$. We have $k_i^{10}\le k_i^2+(\frac d{15})^2k_i^2(k_i^2-1)^2$, for $\abs{k_i}\ge4$ from $16k_i^2\le d$, and for $\abs{k_i}=2,3$ from $d\ge162$, and $(1-s)^{5/2}\ge(\frac{15}{16})^{5/2}$, so the second term is at most $0.032\frac{\sqrt Q}d+0.0003$. Beyond the center and up to $\frac\pi4$ the entries $\pm1$, $\pm2$ alone, by~\eqref{eq:small} with $m=3$, give $G\ge0.6\,x^2$. For $y'=\frac\pi2-\abs y\le\frac\pi4$ they give $G\ge0.6\,d\,y'^2$ as well, and in addition $G\ge36$:
+\begin{itemize}
+\item If $d\le1200$, then $k_i^4-4k_i^2$ is $-3$ for $\pm1$, nonnegative for even $k_i$ and at least $45$ for the other odd ones. So $0.2d\ge45q-48n_1$ and $n_1\ge18$ for the number $n_1$ of the entries $\pm1$. As in~\eqref{eq:endG}, $G\ge0.6\cdot162\,y'^2+18(\frac{\pi^2}4-\pi y')>36$.
+\item If $d\ge1200$, then~\eqref{eq:endG} with $24$ odd entries gives $G\ge36$ for $y'\le\frac\pi{12}$, and $0.6\cdot1200(\frac\pi{12})^2>36$.
+\end{itemize}
+So all contributions from outside the center are very small, and Lemma~\ref{lem:center} gives
+\begin{equation}\label{eq:mid4}
+ \frac MP\ge d-0.2512+0.0814\,\frac{\mathcal L}d,\qquad\frac pP\ge1-\frac R{2d}-0.00002,\qquad\frac{\abs{C\cdot v}}P\le0.365\frac{\sqrt Q}d+0.0006 .
+\end{equation}
+The inequality
+\[
+ 1-\cos0.6u+0.2(1-\cos2.05u)\le0.519\abs u\qquad(u\in\R)
+\]
+combines two shifts. All entries of $u=k/\sqrt d$ have absolute value at most $\frac14$, so $h_j=0.5$ is allowed for all~$j$. Let $h_2$ be the sum of the two largest absolute values, or $0.28$, $0.35$, $0.5$ as an upper bound for it. With rows 5 and 6 of Table~\ref{tab:shift} for $\abs y\le\frac\pi4$, and with $0.00001$ and $0.003$ for the range beyond $\frac\pi4$ in the two shifts, write $J$ for the corresponding bound in row 6. We get
+\[
+ \frac1P\E\abs V\one_{H=0}\ge\frac1{0.519}\Bigl(1.2\,\frac pP-0.83651-0.2\,(J+0.003)\Bigr)\ge\xi-1.157\frac Rd-0.0001,
+\]
+with $\xi=0.648$, $0.642$, $0.623$. We insert this and~\eqref{eq:mid4} in~\eqref{eq:radial} with $t=0.70$, multiply by $\frac d{0.7}$ and use $R\le4.2$. The result is that Lemma~B holds if
+\begin{equation}\label{eq:mid}
+ \zeta d+0.365\sqrt Q+5<0.116\,{\mathcal L} ,
+\end{equation}
+where $\zeta=0.710-\xi=0.062$, $0.068$, $0.087$ if the sum of the two largest absolute values is at most $0.28\sqrt d$, $0.35\sqrt d$, or arbitrary.
+
+Condition~\eqref{eq:mid} is always satisfied if ${\mathcal L}\ge61\,k_{\max}^2$. In fact $ {\mathcal L}\ge549$ and $\sqrt Q\le k_{\max}\sqrt {\mathcal L}\le0.129\,{\mathcal L}$. When the sum of the two largest absolute values exceeds $H\sqrt d$ we use $H^2d<4k_{\max}^2$ with $H=0.35$ or $0.28$. In the remaining case use $1.1d\le{\mathcal L}$. Substitution in each of the three cases gives~\eqref{eq:mid}.
+
+\subsection{Small ratios: the pair}\label{sec:pair}
+For $R$ near~$1$ the room in~\eqref{eq:uniform} disappears, and we need the argument for flat blocks again: if the radial test fails, then $v$ is close to a pair. Let $d\ge400$, $k_{\max}\ge3$, $R=1+l$ with $0<l\le1.1$. By~\eqref{eq:small} with $m=2$ the entries $\pm1$ have at least the fraction $1-\frac l3$ of the energy. So there are at least $0.63\cdot400$ of them, and $\varpi^2=1-\frac l3$ is allowed in Lemma~\ref{lem:shift} for all~$y$. By~\eqref{eq:kmax} $s=k_{\max}^2/d$ is at most $\min(\frac l8,\frac{1+\sqrt{1+1600\,l}}{800})\le0.054$, so $d\ge16k_{\max}^2$. For functions on the cube let $\E_1\phi=\frac1P\E\phi\one_{H=0}$. As in~\eqref{eq:mid4}, now with $\hat R=R$, we have
+\[
+ M/P\ge d-0.25102+0.0814\,l,\qquad p/P\ge1-R/(2d)-0.00002.
+\]
+On each interval $l_0\le l\le l_1$ let $\bar s$ bound $s$, choose $c>0$ with $c^2\le1-\bar s$, and choose $e\ge0$ with
+\[
+ 0.4^2(400^{-3}+1.125\,\bar s^3l_1)\le(e c^5)^2 .
+\]
+For the first term of Lemma~\ref{lem:center}(ii) we use $Al+B$ with $(A,B)=(1/9,0)$ or $(a/4,1/(4800a^3))$, $a>0$. These bounds use $k_{\max}^2-1\le ld/9$ or the tangent estimate in \texttt{TestRatioCost}. The second term is at most $e$ by $k_i^{10}\le k_{\max}^6\cdot1.125\,k_i^2(k_i^2-1)+k_i^2$. Thus the drift costs at most $B_l=Al+B+e+0.00002$. Suppose the weight bound fails. The radial test at $t=0.70$ gives
+\begin{equation}\label{eq:low}
+ \E_1\abs V<Y,\qquad
+ 0.49602-0.0814\,l_0+0.70 B_{l_0}<0.70Y ,
+\end{equation}
+where we choose $0.70A\le0.0814$. The ten values of $Y$ in \texttt{TestRatioRows} run from $0.685002$ to $0.708825$.
+
+\emph{Covariances.} For unit vectors $v\perp k$ we have $1-\delta\le\E_1V^2\le1+\delta'$, where
+\[
+ \delta=1-\frac pP+7s\frac Rd+0.006,\qquad\delta'=s+5.5s^2+0.006 .
+\]
+Indeed, $\E_1V^2=\br{\varphi\cdot(A-B^2)}$ with $A=\sum v_i^2\cos^{-2}k_iy$ and $B=\sum v_i(\tan k_iy-k_iy)$, where the linear term was subtracted because of $v\perp k$. For $\abs u\le1.1$ we have $\tan^2u\le u^2+\frac{11}6u^4$ and $(\tan u-u)^2\le\frac7{15}u^6$. As $\sum v_i^2(k_iy)^2\le sx^2$ and $\sum(k_iy)^6\le\frac{sR}dx^6$, we get
+\[
+ 1\le A\le1+sx^2+\tfrac{11}6s^2x^4,\qquad B^2\le\tfrac7{15}\cdot\tfrac{sR}d\,x^6\qquad(\abs y\,k_{\max}\le1.1),
+\]
+and the Gaussian means of $x^2,x^4,x^6$ are $1,3,15$. The number $0.006$ bounds what comes from $\abs y>1.1/k_{\max}$, that is, from $x>4.7$. By polarization we also control $\E_1UV$ for two such forms.
+
+\emph{The inverse step.} We claim that some pair $e$ of two entries $\pm1$ has $v\cdot e>1.115$. Suppose not. We use
+\begin{equation}\label{eq:two}
+ 1-\cos1.25u+0.135(1-\cos3.6u)\le0.9412\abs u\qquad(u\in\R) .
+\end{equation}
+The mean of the left side for $u=V$ is $1.135\frac pP-\br{\Phi_{1.25}}-0.135\br{\Phi_{3.6}}$. For $z=1.25$ Lemma~\ref{lem:shift} gives $\br{\Phi_{1.25}}\le0.4584$. For $z=3.6$ and $j=2$ we use the additional restriction $\beta=v\cdot l\le1.115$, since $l$ is then a signed pair. In~\eqref{eq:shift} we may therefore bound the projection by $xh_2+1.115z$. This gives the last row of Table~\ref{tab:shift}. For example, if $l\le0.1$, then $\frac pP\ge0.998605$, $\br{\Phi_{3.6}}\le0.058297$ and $Y=0.708825$, and
+\[
+ 1.135\cdot0.998605-0.4584-0.135\cdot0.058297>0.9412\cdot0.708825 .
+\]
+In all ten intervals for $l$ the result contradicts~\eqref{eq:low}. (The difference is so small because the tables were computed only as finely as necessary.)
+
+\emph{The tilt.} So there is a pair $e$ with $v\cdot e>1.115$. Let $\bar e$ be the projection of $e$ off~$k$, $E=\bar e\cdot x/\abs{\bar e}$ and $v=\alpha\frac{\bar e}{\abs{\bar e}}+\beta\tau$. As $\abs{e\cdot k}\le h_2\sqrt d$ with the number $h_2\le0.392$ from the last row of Table~\ref{tab:shift}, we have $\abs{\bar e}^2\ge2-h_2^2\ge1.84$. Then $\alpha\ge1.115/\sqrt2$, and we use the tilted test with $w=\min(\alpha,0.9)$ and $t=0.70$. It is allowed, since $0.70\abs{E/H}\le0.7(1+h_2/\sqrt d)/\abs{\bar e}<1.115/\sqrt2$ off the ties, as in~\eqref{eq:pairsafe}. On ties $e\cdot x$ is $0$ or $\pm2$, so $\sgn E=\frac12\abs{\bar e}E$. Let $\sigma=\sqrt{1-w^2}$ and $U=wE+\sigma T$. The coefficient vectors of $E$ and $U$ are unit vectors with the inner product~$w$, so those of $E+U$ and $E-U$ have the squared norms $2+2w$ and $2-2w$. From the bounds for the second moments of the \emph{sum} and of the \emph{difference},
+\[
+ 4\,\E_1EU=\E_1(E+U)^2-\E_1(E-U)^2\ge(1-\delta)(2+2w)-(1+\delta')(2-2w) ,
+\]
+we get
+\[
+ \E_1\bigl(w\abs E+\sigma\sgn(E)T\bigr)=\frac{\abs{\bar e}}2\E_1E(wE+\sigma T)\ge\frac{\abs{\bar e}}2\Bigl(w-\frac{1+w}2\delta-\frac{1-w}2\delta'\Bigr) .
+\]
+On $E=0$ the two bits of $e$ become one bit of a merged block $k'$ with $0.923\,d\le\abs{k'}^2\le1.077\,d$, and as in Section~\ref{sec:special} $T$ becomes a form whose norm after projection off $k'$ is at least~$1$. For $k'$ the numbers $h_j=0.62$ and $\varpi=0.76$ are allowed: we apply the tangent bound with $g=0.196\sqrt d$ to the original block and allow for the merged entry as in \texttt{TestMergeBudget}. By~\eqref{eq:inversion} for $k'$, with the table for $z=1.5$ and with $0.977$ as a lower bound for the normalized probability of a tie of~$k'$,
+\[
+ \E_1\abs T\one_{E=0}\ge\frac{0.977-0.344}{2\cdot1.038\cdot0.725\cdot1.5}\ge0.279 .
+\]
+In particular there is a tie of $H$ with $E=0$, so $\beta>0$. The sum
+\[
+ \frac{\abs{\bar e}}2\Bigl(w-\frac{1+w}2\delta-\frac{1-w}2\delta'\Bigr)+0.279\sqrt{1-w^2}
+\]
+is concave in $w$ and at least $Y$ at $w=1.115/\sqrt2$ and at $w=0.9$. The drift for the tilted direction has the same bound $B_l$ as the one in~\eqref{eq:low}. So $W>K$. The numbers are checked for ten intervals of $l$ that cover $[0,1.1]$, with the ends $0.1$, $0.18$, $0.2$, $0.23$, $0.27$, $0.35$, $0.44$, $0.6$, $0.8$, $1.1$. This completes the proof of Proposition~\ref{prop:uniform}.\qed
+
+\subsection{The remaining blocks}\label{sec:finite}
+The blocks $(3,3)$ and $(3,3,2)$ have $R>8$. Both are included at radius $0.60$ in the small list.
+
+The finite calculation covers the remaining blocks with $k_{\max}\ge3$ and $R\le8$. We use the following ranges, allowing overlap with the uniform tests.
+\begin{enumerate}
+\item All blocks with $d\le160$. There are $23\,890$, with $k_{\max}\in\{3,4,5\}$.
+\item All blocks with $162\le d\le306$, and those with $q=0,2,4,6$ and $d$ at most $398$, $798$, $598$, $348$. Here $k_{\max}\le8$, since $9^4-9^2>7\cdot800$.
+\item The blocks with $q\ge24$, $R\le4.2$, and $308\le d\le398$ or $400\le d<16k_{\max}^2$. In the second case $k_{\max}^2-1\le\frac{d(R-1)}{k_{\max}^2}<51.2$, so $k_{\max}\le7$.
+\item The blocks with $q\ge24$, $2.1\le R\le4.2$, $d\ge\max(400,16k_{\max}^2)$ that do not satisfy~\eqref{eq:mid}. Then $k_{\max}^2-1\le {\mathcal L}/k_{\max}^2<61$, so $k_{\max}\le7$, and $d\le\frac{10}{11}{\mathcal L}<2720$.
+\end{enumerate}
+That nothing else remains is seen by going through Table~\ref{tab:uniform}. If $q\ge8$, then $d\ge308$ is covered for $q\le22$ and for $R\ge4.2$, and if $q\ge24$, $R\le4.2$, $d\ge400$, then $R\le2.1$ is covered, and (iii) and (iv) contain the rest. So the number of remaining blocks is finite. A recursion over the possible entries, from the largest one down, with the budgets $d$ and $d(R-1)$, lists all of them. For $d\ge162$ the recursion is a part of the proof: it is a program that is proved to reach every block of the kinds (ii) to (iv), and it applies to each block first~\eqref{eq:mid} and then the scalar test below. For $q>0$ the blocks that pass neither are compared with a list of $35\,945$ certificates. The $365$ blocks with $q=0$ use the no-tie test or halving.
+
+\step{The tests}
+\emph{Direct test.} This is the test of Section~\ref{sec:quartic}, for two odd entries with the merged block and with~\eqref{eq:pairsafe}.
+
+\emph{No odd entry.} If $\frac k2$ is a block, it is a smaller block, and radius $0.35$ is needed for it. Otherwise we check~\eqref{eq:notie}.
+
+\emph{Direct test with an auxiliary sum.} In~\eqref{eq:quartic} the drift $C\cdot v$ entered through its square. If a few equal entries cause most of it, the following is better. For $a\ge1$ let $J_a=\sum_{\abs{k_i}=a}\sgn(k_i)x_i$, a sum of $n_a$ signs. Let $\lambda$ be a number with $\abs\lambda n_a\le1$, and suppose that for all unit vectors $v\perp k$
+\[
+ \E_0\abs V\ge y\qquad\text{and}\qquad\abs{C\cdot v-\lambda p\,\E_0J_aV}\le\nu p .
+\]
+As $\abs{\E_0J_aV}\le n_a\E_0\abs V$, we get
+\begin{equation}\label{eq:auxtest}
+ \E_0\abs V+\frac{C\cdot v}p\ge(1-\abs\lambda n_a)\,\E_0\abs V-\nu\ge(1-\abs\lambda n_a)\,y-\nu ,
+\end{equation}
+and by~\eqref{eq:radial} it suffices that the right side is greater than $s$. Here $\nu$ is the norm of the vector with the coordinates $C_i/p-\lambda\E_0J_ax_i-\mu k_i$ for a suitable $\mu$, and $y$ comes from the inequality~\eqref{eq:quartic} without its last term and with $y$ in the place of $s+\frac\delta2$.
+
+\emph{Scalar test.} We use the exact values of $M$, $p$ and $\abs{C-\frac Mdk}$ in~\eqref{eq:radial}, and for the ties only the estimate
+\[
+ \E\abs V\one_{H=0}\ge\frac{p-P\br{\Phi_z}}{0.725\,z}
+\]
+with a bound for $\br{\Phi_z}$. For $x\le7$ the bound is one of a few tables as in Lemma~\ref{lem:shift}. Beyond $7$ it is a sum over cells of frequencies, in which each entry $k_i$ contributes a lower bound for $\dist(k_iy,\pi\Z)^2$, and $\abs{\Phi_z}\le e^{-(\sqrt G-z)_+^2/2}$. No certificate is needed, only a comparison of integers.
+
+\emph{Pair test.} This is the proof of Section~\ref{sec:pair}, for a single block with exact values of $M$, $p$ and $C$. If~\eqref{eq:radial} fails, then $\E_1\abs V\le Y$ with a known number~$Y$. The two shifts in~\eqref{eq:two} yield a pair $e$ of two signed unit vectors with $v\cdot e>1.115$, and the tilted test with $w=\min(\alpha,0.9)$ gives a contradiction. The conditions are concave in~$w$, so they are checked at $w=1.115/\sqrt2$ and at $w=0.9$. For $d\le160$ the estimates of this proof are too weak for some of the blocks, and there are three improvements. We describe their ideas only. The complete statements, with the inequalities that are checked for a block, are the theorems \texttt{checked} (the test without improvements), \texttt{checked\_hybrid}, \texttt{checked\_broad} and \texttt{checked\_tight} in the Lean files \texttt{ListLight}, \texttt{ListHybrid} and \texttt{ListSharpRows}, and \texttt{separate} in \texttt{ListSeparate} for the last step. First, $Y$ is computed with~\eqref{eq:auxtest}. Second, for every type of pair (two values of entries and a relative sign) the numbers $\E_1E^2$ and $\E_1ET$ are bounded from the exact covariances, and $\E_1\abs T\one_{E=0}$ is bounded by the direct test for the merged block. Third, if this still does not suffice at $w=1.115/\sqrt2$, we replace $1.115$ by $1.04$ and use a better bound for the sum of the products at $y$ and $-y$. For an entry $k_i=\pm1$ let $\eta_i$ and $\eta_i'$ be the signed distances of $k_iy+zv_i$ and of $-k_iy+zv_i$ to the nearest multiples of~$\pi$. Then $\eta_i-\eta_i'$ differs from $2k_iy$ by a multiple of~$\pi$, so
+\[
+ \abs{\eta_i-\eta_i'}\ge2\min\bigl(\abs y,\tfrac\pi2-\abs y\bigr),\qquad\eta_i^2+\eta_i'^2\ge2\min\bigl(\abs y,\tfrac\pi2-\abs y\bigr)^2 .
+\]
+Hence at one of the points $y,-y$ the squared distance is at least the number of the entries $\pm1$ times $\min(\abs y,\frac\pi2-\abs y)^2$. At the other point we use Lemma~\ref{lem:shift}.
+
+\step{Few ties: the event test}
+We use a different test for $29$ small blocks of ones, twos and threes. Let $n_1,n_2,n_3$ be the numbers of the entries $1,2,3$. The blocks are
+\begin{align*}
+ (n_1,n_2,n_3)={}&(1,1,1),(3,1,1),(1,3,1),(4,0,2),(0,2,2),(2,2,2),(0,4,2),(3,1,3),\\
+ &(2,4,2),(1,3,3),(2,2,4),(1,5,3),(0,4,4),(1,7,3),(1,3,5),(0,6,4),\\
+ &(1,9,3),(1,5,5),(0,8,4),(0,4,6),(0,10,4),(0,6,6),(0,12,4),(0,8,6),\\
+ &(0,14,4),(0,6,8),(0,16,4),(0,18,4),(0,6,10).
+\end{align*}
+One argument treats all $29$ blocks. Let $k_i\ge0$, after reflections. The argument fixes the group sums $X=(X_1,X_2,X_3)$, with $H=X_1+2X_2+3X_3$, and it tests $f$ on each event of this kind separately.
+
+Choose one value $\pm\xi$ of $X$ with $H=0$, and let $u$ be the vector that is constant on each group, zero at the free places, and has the sum $\xi_g$ on the group~$g$. So $u\perp k$. (The choice $\xi=0$, $u=0$ is allowed if all $n_g$ are even.) Let $\ell=\abs u^2=\sum\xi_g^2/n_g$, omitting empty groups here and below. Write the perturbation as
+\[
+ \rho v=m+b\,\tau,\qquad b>0,\quad\abs\tau=1,\quad\tau=N+cu ,
+\]
+where $m$ is constant on the groups, zero at the free places and orthogonal to~$u$, and $N$ has the sum zero on each group. This is possible: subtract from $\rho v$ the vector of its group means, and add the multiple of $u$ in it. We have $b\ne0$, because otherwise $\rho V=m\cdot x$ would vanish together with $H$ at the points with $X=\xi$. (For $\xi=0$ we put $c=0$, and below $F=0$ and $Q=\sum X_g^2/n_g$.) The three vectors $m,N,u$ are orthogonal, so $\abs m^2+b^2=\rho^2\le0.49$ and $\abs N^2+c^2\ell=1$, and $m,\tau\perp k$.
+
+We test $f$ with $H+tT$, $T=\tau\cdot x$. For given $X$ the mean of $N\cdot x$ is zero, so the mean of $T$ is $cF$ with $F=\sum\xi_gX_g/n_g$.
+
+\emph{The event $X=\pm\xi$.} Here $H=0$ and $m\cdot x=\pm m\cdot u=0$. So $f=\sgn T$, and $T=\pm c\ell+N\cdot x$. In each group we match the signs that cancel at random, as in Lemma~\ref{lem:slice}. For a group of $n\ge2$ bits with sum $\xi_g$ and a vector $a$ with coordinate sum~$0$ let $\Delta$ be the vector of the differences of $a$ along the $\frac{n-\abs{\xi_g}}2$ edges. For $a=0$ the lower bound below is immediate. Otherwise $\abs\Delta^2\le2\abs a^2$, so $\abs\Delta\ge\abs\Delta^2/(\sqrt2\abs a)$, and
+\[
+ \E\abs\Delta\ge\frac{\E\abs\Delta^2}{\sqrt2\abs a}=\frac{n-\abs{\xi_g}}{n-1}\cdot\frac{\abs a}{\sqrt2}\ge\sqrt{2r}\,\abs a\qquad\text{if }4r\le\Bigl(\frac{n-\abs{\xi_g}}{n-1}\Bigr)^2 .
+\]
+Let $0\le r\le\frac12$ satisfy this for all groups with $n_g\ge2$. The bits that are not matched contribute a number whose mean over the matchings is zero. We use Szarek's inequality for given matchings and then the triangle inequality for the vectors whose entries are the constant part, the three numbers $\abs\Delta$ and the norm of the free part. This gives
+\[
+ \E\bigl(\abs T\mid X=\pm\xi\bigr)\ge\frac1{\sqrt2}\bigl(c^2\ell^2+2r\abs N^2\bigr)^{1/2}=\Bigl(r+\bigl(\tfrac{\ell^2}2-r\ell\bigr)c^2\Bigr)^{1/2}\ge Y+D\abs c ,
+\]
+where $Y+D\abs c$ is any line below this function of~$c$.
+
+\emph{Other events with $H\ne0$.} The value of $m\cdot x$ is $m\cdot\hat X$, where $\hat X$ is constant $X_g/n_g$ on the group~$g$. Let $Q=\sum X_g^2/n_g-F^2/\ell$, the squared norm of the projection of $\hat X$ off~$u$. Let $t>0$, $\gamma\ge0$ and $t\gamma\le1$. If
+\begin{equation}\label{eq:event}
+ 0.49\,(Q+\gamma^2H^2)\le H^2 ,
+\end{equation}
+then $\abs{m\cdot x}+b\gamma\abs H\le(\abs m^2+b^2)^{1/2}(Q+\gamma^2H^2)^{1/2}\le\abs H$. So at a switch $bT\sgn H\le-\abs H+\abs{m\cdot x}\le-b\gamma\abs H$, and
+\[
+ f\,(H+tT)\ge(2t\gamma-1)\abs H+t\sgn(H)\,T .
+\]
+This holds at the other points as well, where the left side is $\abs H+t\sgn(H)T$. The mean of the right side is $(2t\gamma-1)\abs H+t\sgn(H)cF$. For $\gamma=\frac1t$ this is the value without a loss.
+
+\emph{The rest.} In any case $\E(f\cdot(H+tT)\mid X)\ge-\abs H-t\abs c\abs F$, since $f$ is an increasing function of $N\cdot x$ for given $X$, which has mean zero. We use this for the ties with $X\ne\pm\xi$ and wherever~\eqref{eq:event} is violated.
+
+The sum over all $X$, with the binomial probabilities, is a number $A_0+A_1c+A_2\abs c$. If $\abs{A_1}\le A_2$, it is at least~$A_0$, and $A_0>\sqrt{K(d+t^2)}$ implies $W>K$, as in Lemma~\ref{lem:test}. So a block needs the rational numbers $\xi$, $r$, $Y$, $D$, $t$ and one value $\gamma<\frac1t$, which is used at all events where~\eqref{eq:event} fails for $\frac1t$. Only the certificate for $(2,4,2)$ uses a positive extra value.
+
+For example, let $k=(1,2,2,2,3)$, $\xi=(1,1,-1)$, so $\ell=\frac73$, $r=\frac14$, $Y=0.48683$, $D=\frac13$, $t=1.06$. The check in \texttt{EventSmall} is \texttt{check\_1\_3\_1}. It sums over the $16$ possible triples of group sums and verifies the two comparisons for $A_0,A_1,A_2$. The other $28$ certificates are in the Lean file \texttt{EventSmall}, and each of them can be checked in this way.
+
+\step{The result}
+Table~\ref{tab:rows} shows which test is used how often. We chose the first test that succeeds, so the numbers do not mean that a block needs its test.
+
+\begin{table}[t]
+\centering\small
+\caption{Tests recorded for the finite lists with $k_{\max}\ge3$ and $R\le8$.}
+\label{tab:rows}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+test & $d\le160$ & $d\ge162$\\
+\midrule
+condition~\eqref{eq:mid} or scalar test & -- & $446\,902$\\
+direct & $22\,379$ & $8\,457$\\
+direct for the merged block, two odd entries & $194$ & $12\,092$\\
+direct with an auxiliary sum & $103$ & --\\
+pair & $1\,134$ & $15\,396$\\
+no odd entry, no tie & $24$ & $184$\\
+no odd entry, $\frac k2$ a block & $27$ & $181$\\
+event & $29$ & --\\
+\midrule
+all & $23\,890$ & $483\,212$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:rows}
+Lemma~B holds for all blocks with $k_{\max}\ge3$ in the list.
+\end{proposition}
+
+\begin{proof}
+For $d\ge162$ and $q>0$ this is Proposition~\ref{prop:uniform} or one of the tests of Table~\ref{tab:rows}. If $q=0$ and $\frac k2$ is a block, we use~\eqref{eq:half} and induction on~$d$: the radius $0.35$ is below all radii in the list, and $\frac k2$ has $R\le2$, so it is in the list, or it has the maximum $1$ or $2$ and was treated before. If $q=0$ and $\frac k2$ is no block, Table~\ref{tab:uniform} contains the case $d\ge400$. For $d\le160$ see Table~\ref{tab:rows}.
+\end{proof}
+
+For $d\le160$ the Lean proof joins $187$ data files and the two groups of rows in \texttt{ListSample}. The $29$ rows left for the event test are proved in \texttt{eventRows}. The two blocks with $R>8$ at the beginning of this subsection are in the Lean list but outside Table~\ref{tab:rows}. For $d\ge162$ the proof uses $239$ generated files, including the last one, \texttt{FullReplay}, which joins the checks of the recursion. With the result for maximum two this gives \texttt{blocks\_upperContacts}, Lemma~B for the whole list.

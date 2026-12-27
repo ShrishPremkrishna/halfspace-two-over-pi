@@ -1,0 +1,136 @@
+\section{Tests near a block, and flat blocks}\label{sec:tests}
+
+Let $k$ be a block, $0<\rho\le\rho_0$, $v\perp k$, $\abs v=1$, and let $H=k\cdot x$, $V=v\cdot x$, where $H+\rho V$ has no zero on the cube. Let $f=\sgn(H+\rho V)$. As $\sum k_i$ is even, $H$ takes even values only. We put
+\[
+ M=\E\abs H,\qquad p=\Pr(H=0),\qquad C_i=\E x_i\sgn H .
+\]
+Then $C\cdot k=M$. For $\rho=0$ the hypothesis in Lemma~B requires $H$ to have no zero. One can then test $H$ itself when $M>\sqrt{Kd}$, as in Section~\ref{sec:special}. A \emph{switch} is a point with $H\ne0$ and $f\ne\sgn H$. We say that a form $U$ is \emph{safe} at $t$ if $(H+tU)\sgn H\le0$ at every switch.
+
+\begin{lemma}\label{lem:test}
+Let $u\perp k$, $\abs u=1$ and $t\ge\rho$. Suppose $U=u\cdot x$ is safe at~$t$ by (i) or (ii) below. Then
+\[
+ \sqrt{W(k+\rho v)\,(d+t^2)}\ \ge\ M+t\bigl(C\cdot u+\E fU\one_{H=0}\bigr).
+\]
+The first two tests give safe forms. The third gives the strict bound under a uniform slope hypothesis.
+\begin{enumerate}
+\item $U=V$, if $t\ge\rho$. Here $fU=\abs V$ on ties.
+\item $U=wE+\sigma T$, if $t\ge\rho$ and $v=\alpha e+\beta\tau$, where $e,\tau$ are orthonormal and orthogonal to $k$, $E=e\cdot x$, $T=\tau\cdot x$, $\alpha^2+\beta^2=1$, $\beta>0$, $0\le w\le\alpha$, $\sigma=\sqrt{1-w^2}$, and
+\[
+ \rho\abs E\le w\abs H\quad\text{wherever }H\ne0 .
+\]
+Here $fU\ge w\abs E+\sigma\bigl(\sgn(E)T+\abs T\one_{E=0}\bigr)$ on ties.
+\item Let $e$ be a unit vector perpendicular to $k$, and $E=e\cdot x$. Suppose $\rho\le0.70$, there is a tie, $\epsilon>0$, $\abs E\le\epsilon\abs H$ everywhere and $0.70^2(1+\epsilon^2t^2)\le t^2$. If
+\[
+ C\cdot\tau+\E\abs T\one_{H=0}\ge Y
+ \quad\text{for every unit }\tau\perp k,e,\quad T=\tau\cdot x,
+\]
+and $M+tY>\sqrt{K(d+t^2)}$, then $W(k+\rho v)>K$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be the vector of the correlations of $f$. Its norm is $W^{1/2}$, and $k+tu$ has norm $\sqrt{d+t^2}$. So the left side is at least $\E f(H+tU)$. On ties $f(H+tU)=tfU$. Elsewhere $f(H+tU)\ge\sgn(H)(H+tU)$, because the two sides agree if there is no switch, and at a switch the left side is nonnegative and the right side is not positive. The mean of $\sgn(H)(H+tU)$ is $M+tC\cdot u$.
+
+By symmetry we consider a switch with $H>0$, so that $V<-H/\rho$. (i) $H+tV\le0$. (ii) We have
+\[
+ U=\frac\sigma\beta V-\frac{\alpha\sigma-w\beta}\beta E ,\qquad \alpha\sigma\ge w\beta .
+\]
+With $\abs E\le wH/\rho$ this gives
+\[
+ U\le-\frac H{\rho\beta}\bigl(\sigma-w(\alpha\sigma-w\beta)\bigr)\le-\frac H\rho .
+\]
+The last step is $\sigma(1-\alpha w)\ge\beta(1-w^2)$, that is, $1\ge\alpha w+\beta\sigma$. So $H+tU\le0$. On ties let $E\ne0$ and $f\ne\sgn E$, for example $E>0>V$. Then $T<-\alpha E/\beta$, so $\sigma T\le-wE$, and $fU=-(wE+\sigma T)\ge wE+\sigma T$. If $f=\sgn E$ or $E=0$, there is equality.
+
+(iii) Write $v=\alpha e+\beta\tau$, with $\beta$ the norm of the component perpendicular to $e$. It is positive, since $E$ vanishes on every tie and $H+\rho V$ does not. Then $\tau$ is a unit vector perpendicular to $k,e$. For each $x$ put $z=\alpha E/H$ off ties and $z=0$ on ties. We have
+\[
+ H+\rho V=(1+\rho z)H+\rho\beta T,\qquad
+ \rho(\beta-tz)\le\rho\sqrt{1+\epsilon^2t^2}\le t ,
+\]
+by Cauchy--Schwarz and $\abs z\le\epsilon\abs\alpha$. Thus $\rho\beta\le(1+\rho z)t$. The switch test of \texttt{Projection.lean} applies with coefficient $1$ on $H$ in the test form. Indeed, at a switch the displayed inequalities give $(H+tT)\sgn H\le0$, and on ties $fT=\abs T$. The same comparison as above gives
+\[
+ M+tY\le M+t(C\cdot\tau+\E\abs T\one_{H=0})\le\sqrt{(d+t^2)W(k+\rho v)} .
+\]
+This proves (iii).
+\end{proof}
+
+For the two-direction estimate on ties see~\cite[Lemma~4]{Er}, \cite[Lemma~2.2]{P2}. We refer to (i) as the radial test, to (ii) as the tilted test with cosine~$w$, and to (iii) as the test off a null direction. With (i), it suffices for $W>K$ that
+\begin{equation}\label{eq:radial}
+ M+t\bigl(C\cdot v+\E\abs V\one_{H=0}\bigr)>\sqrt{K(d+t^2)}\qquad\text{for some }t\ge\rho .
+\end{equation}
+
+\step{First moments on ties}
+We need lower bounds for the mean of $\abs V$ over the ties. Use the random matchings of Section~\ref{sec:twos}. For a fixed admissible number of triples, partition the bits into pairs, triples and free bits, fix a sign pattern on each part, and multiply the patterns by independent signs. Given the partition, $V$ is a sign sum with the coefficients $Y_J$, the values of the parts of $V$ on the patterns. With $Z=\sum_JY_J^2$ and $\E Z>0$, Szarek's inequality and H\"older's inequality give
+\begin{equation}\label{eq:match}
+ \E_{\rm match}\abs V\ge\E\sqrt{Z/2}\ge\frac{(\E Z)^{3/2}}{(2\,\E Z^2)^{1/2}} .
+\end{equation}
+The mean on the left is for this construction, including the random choice of partition. Lemma~\ref{lem:matching} transfers bounds to the uniform ties.
+
+\begin{lemma}\label{lem:slice}
+Let $n\ge4$ be even, let $y$ be uniform on the points of $\{-1,1\}^n$ with $\sum y_i=0$, and let $x$ be uniform on a cube and independent of~$y$. If $\sum u_i=0$, then
+\[
+ \E\abs{u\cdot y+w\cdot x}\ge m_n(\abs u^2+\abs w^2)^{1/2},\qquad m_n=\Bigl(\frac12\Bigl(1-\frac1{(n-1)^2}\Bigr)\Bigr)^{1/2}\ge\frac23 .
+\]
+If $V$ is a form on a product of two such slices of any positive even lengths and a cube, with coefficient sum zero on each slice and unit coefficient norm, then $\E\abs V\ge\frac12$.
+\end{lemma}
+
+\begin{proof}
+The first part is~\cite[Lemma~4.1]{P2}. For $w=0$ it is a consequence of~\cite[Theorem~3]{IX}. For the second part let $A$ be the energy of the coefficients on the slice where it is smaller, so $A\le\frac12$, and let $X$ be the part of $V$ on this slice. The rest of $V$ is symmetric. So we may give $X$ an independent sign, and the first part, with this sign as one more free bit, bounds the mean given $X$ from below by $\frac23(1-A+X^2)^{1/2}\ge\frac23\bigl(1-A+\sqrt A\abs X\bigr)$. For the last step we used $(1-A)+A=1$. As $\E\abs X\ge\frac23\sqrt A$, the mean is at least $\frac23(1-\frac A3)\ge\frac12$. For a slice of length~$2$ the constant $\frac23$ holds as well, by~\eqref{eq:sz}.
+\end{proof}
+
+\subsection{Flat blocks, radius 0.714}\label{sec:flat}
+
+Let $k=(1^n)$ with $n\ge2$ even, allowing free bits. Suppose that $W(a)\le K$ for the normalized vector $a$ at a contact of this type. Reflect and sort $a$ in nonincreasing order of absolute value, with all entries nonnegative. The sum of its first $n$ entries is at least the old score $a\cdot k$, so the contact condition still holds with the ones in these positions. Use the decomposition~\eqref{eq:near} for this contact. By symmetry $M=np_n$, $p=p_n$, and $C=p_nk$ on the block, so $C\cdot u=0$ for all $u\perp k$. If $U$ is safe at $m^*\ge\rho$ and $\E(fU\mid H=0)\ge m^*$, then Lemma~\ref{lem:test} gives $W\ge p_n^2(n+(m^*)^2)$. This is greater than $K$ for the numbers
+\begin{equation}\label{eq:mun}
+\begin{array}{c|ccccc}
+ n&4&6&8&10&\ge12\\\hline
+ m^*&0.726&0.72041&0.71736&0.71544&\sqrt{0.51}
+\end{array}
+\end{equation}
+by~\eqref{eq:wallis} for $n\ge14$ and by the exact values of $p_n$ for $n\le12$. All of them exceed $0.714$. For $n\ge4$ our assumption therefore rules out every such $U$ obtained from the tests. In particular $m:=\E(\abs V\mid H=0)<m^*$. The free coefficients of $V$ are at most $m$ in absolute value, as we see by averaging over the other bits.
+
+\emph{Two bits.} We use two facts from~\cite{P3}.
+\begin{enumerate}
+\item[(a)] (\cite[Lemma~3.2]{P3}) \emph{If $\abs z\ge1$ and $F(z)<0.74$, then $\abs{z_i}+\abs{z_j}>1.4$ for some $i\ne j$.} Hence a vector $z$ with $F(z)<0.74\abs z$ has two coordinates with $\abs{z_i}+\abs{z_j}>1.4\abs z$.
+\item[(b)] (the test in the proof of \cite[Lemma~3.1]{P3}) \emph{Under our assumption $W(a)\le K$, suppose there are at least four coordinates. Put $P=a_1+a_2$, $Q=a_3+a_4$, $t\ge0$, $t^2=1-(P^2+Q^2)/2$. Then $Q\ge2t$ and $P-Q\ge2t$ cannot both hold.} Here we use the version of the test for $W(a)<0.63662$ and $a_1\le0.8$, which follow from $W(a)\le K$ and~\eqref{eq:first}, since $a_1\le F(a)$.
+\end{enumerate}
+Let $a$ be the unit vector in the direction of $(1,1,0,\dots)+\rho v$, $P=a_1+a_2$ and $l^2=1-\frac{P^2}2$. By~\eqref{eq:rho} $P=2/\sqrt{2+\rho^2}\ge1.24$, so $l\le0.573$. On the ties $x_1=-x_2$, which have probability $\frac12$, $V$ is the sign sum of $z=(v_1-v_2,v_3,v_4,\dots)$, and $\abs z^2=1+\frac12(v_1-v_2)^2\ge1$. If $F(z)\ge0.74$, then Lemma~\ref{lem:test}(i), normalized and with a $t$ such that $2/\sqrt{2+t^2}=1.24$, gives
+\[
+ W(a)^{1/2}\ge0.62+0.37\sqrt{1-1.24^2/2}\ge\sqrt{0.63662}>\kappa .
+\]
+Otherwise $\abs z^2<2\cdot0.74^2$ by~\eqref{eq:sz}, so $\abs{v_1-v_2}<0.44$. All coordinates of $z$ are below $0.74$ in absolute value. So the pair in~(a) does not contain the first coordinate, and $Q=a_3+a_4>1.4\,l$ since these are the two largest remaining coefficients. Now $t^2=l^2-\frac{Q^2}2<0.02\,l^2$, so $2t<0.3\,l<Q$, and $P-Q\ge1.24-0.82>2t$ since $Q\le\sqrt2\,l\le0.82$. This contradicts~(b).
+
+\emph{Four bits.} Let $\varphi$ be the norm of the free coefficients. The six ties of $x_1,\dots,x_4$ are three pairs $\pm\xi_i$, and with $s_i=\abs{v\cdot\xi_i}$ we have $s_1^2+s_2^2+s_3^2=4(1-\varphi^2)$. Let $s_1\ge s_2\ge s_3$ with $\xi_1=(1,1,-1,-1)$, which is possible since the four coefficients are sorted, and let $S_i$ be the mean of $\abs V$ over $\pm\xi_i$ and the free bits, so $S_1+S_2+S_3=3m<2.178$.
+
+If two free coefficients have a sum of absolute values of at least $1.1$, let $E$ be the corresponding normalized pair, so $\alpha\ge1.1/\sqrt2>0.75$. We use the tilted test with $w=0.75$ and $t=m^*$. As $\abs E\le\sqrt2$ and $\abs H\ge2$ off the ties, $0.714\abs E\le0.75\abs H$. On ties $\E\abs E=\frac1{\sqrt2}$, $\E\sgn(E)T=0$, and on $E=0$, of probability $\frac12$, Lemma~\ref{lem:slice} gives $\frac23$. So $\E(fU\mid H=0)\ge\frac{0.75}{\sqrt2}+\frac13\sqrt{1-0.75^2}>m^*$. This is the contradiction. So all such sums are below $1.1$.
+
+Let $\varphi\ge0.8$. If $S_i<0.74\sqrt{\varphi^2+s_i^2}$ for some $i$, then by~(a) two of the numbers $s_i$ and the free coefficients have a sum above $1.4\sqrt{\varphi^2+s_i^2}$. But two free ones have a sum below $1.1<1.4\varphi$, and $s_i+0.726\le(1+(0.726/0.8)^2)^{1/2}(s_i^2+\varphi^2)^{1/2}$. So $S_i\ge0.74\sqrt{\varphi^2+s_i^2}$ for all $i$. As $s_i^2\le4(1-\varphi^2)$, we have $\sqrt{\varphi^2+s_i^2}+\varphi\le2.4$, hence $\sqrt{\varphi^2+s_i^2}\ge\varphi+s_i^2/2.4$, and
+\[
+ 3m\ge0.74\Bigl(3\varphi+\frac{4(1-\varphi^2)}{2.4}\Bigr)\ge0.74\cdot3>2.178 .
+\]
+Let $\varphi<0.8$ and $s_1\le1$. Then $\sqrt{\varphi^2+s_i^2}+\varphi\le1+1.36\varphi$, and by~\eqref{eq:sz}
+\[
+ 3m\ge\frac1{\sqrt2}\Bigl(3\varphi+\frac{4(1-\varphi^2)}{1+1.36\varphi}\Bigr)>2.178 .
+\]
+So $\varphi<0.8$ and $s_1>1$. Put $\eta=(1-\frac{s_1^2}4)^{1/2}<\frac{\sqrt3}2$. By~\eqref{eq:sz} and the triangle inequality $S_2+S_3\ge\frac1{\sqrt2}(4\varphi^2+s_2^2+s_3^2)^{1/2}=\sqrt2\,\eta$. With $S_1\ge s_1$ we get $2\sqrt{1-\eta^2}+\sqrt2\,\eta<2.178$. The left side is concave in $\eta$ and larger than $2.178$ at $0.2$ and at $\frac{\sqrt3}2$, so $\eta<0.2$. Finally let $a$ be the normalized vector, and let $P$ and $Q$ be the sums of its coefficients on the two pairs of bits such that $P\ge Q$ and $\xi_1$ is constant on each pair. By~\eqref{eq:rho} $P+Q=4/\sqrt{4+\rho^2}\ge1.81$, and with $l^2=1-\frac{(P+Q)^2}4$ we have $l\le0.426$, $P-Q=ls_1>l$ and $1-\frac{P^2+Q^2}2=l^2-\frac{(P-Q)^2}4=l^2\eta^2$. So $t<0.2\,l$, $P-Q>2t$, and $Q\ge\frac12(1.81-2l)>2t$. This contradicts~(b).
+
+\emph{Six and more bits.} Here we use the proof of~\cite[Sections~4 to~6]{P2}. There $f$ is the majority off the ties, and the assumption is $\abs{\chi'}\le\mu_n$ for the vector $\chi'$ of the correlations of $f$ on ties, with $\mu_n^2=K/p_n^2-n$. For us $\chi'$ is of no use, since a test on ties has to be safe on the switches. But the assumption is used there in two ways only, and we go through them. First, it gives $m\le\mu_n$. We have $m<m^*$, and $m^*$ is a little larger than $\mu_n$. Second, it excludes pairs. Let $e$ have two entries $\pm1$ and otherwise zeros, and let $\bar e$ be its projection off $k$. For the types of pairs in~\cite[Lemma~4.2]{P2}, if $v\cdot e\ge w_0\abs{\bar e}$, $0\le w_0<1$, the proof there gives a test on ties of size $w_0A+\sqrt{1-w_0^2}B$ with the following constants, where $m_n$ is the number in Lemma~\ref{lem:slice}.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+the two bits of $e$ & $\abs{\bar e}^2$ & $A$ & $B$\\
+\midrule
+both free & $2$ & $1/\sqrt2$ & $\frac12m_n$\\
+both in the block, equal signs & $2-\frac4n$ & $m_n$ & $\frac n{2(n-1)}m_{n-2}$\\
+one in the block, one free & $2-\frac1n$ & $(2-\frac1n)^{-1/2}$ & $\frac12m_n-\frac1{2(n-1)}$\\
+both in the block, opposite signs, $n\ge12$ & $2$ & $\frac n{\sqrt2(n-1)}$ & $0.20$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This contradicts the assumption if it is at least~$m^*$. In our setting we use $E=\bar e\cdot x/\abs{\bar e}$ in the tilted test. Off the ties $\abs{e\cdot x}\le2\le\abs H$, so
+\begin{equation}\label{eq:safepair}
+ \Bigl|\frac EH\Bigr|\le\Bigl(1+\frac2n\Bigr)\Bigl(2-\frac4n\Bigr)^{-1/2}\le\frac{4/3}{1.15},\qquad0.714\cdot\frac{4/3}{1.15}<0.85 .
+\end{equation}
+Here $\alpha=v\cdot e/\abs{\bar e}<1$, since $E$ has zeros on ties and $V$ has none. For $n=6,8,10$ only the first three types are used, with one number $w_0$ for each type and each~$n$ \cite[Section~5]{P2}. In these nine tests we take $w=\min(\alpha,0.85)$. (For $w=\alpha$ we have $U=V$, and no condition is needed.) The number $wA+\sqrt{1-w^2}B$ is a concave function of $w$. It is at least $m^*$ at $w_0$, and at $0.85$ it is at least $m^*$ for the first three types. So the exclusion remains true, because all nine numbers $w_0$ are at most $0.759$. It says that $\abs{v_i}+\abs{v_j}<0.911$ for two free coefficients, $\abs{v_i+v_j}<\gamma_1$ for two coefficients in the block, and $\abs{v_i}+\abs{v_j}<\gamma_2$ for one in the block and a free one, with $(\gamma_1,\gamma_2)=(0.650,1.027)$, $(0.679,0.981)$, $(0.708,0.954)$ for $n=6,8,10$.
+
+For $n=6,8,10$, \cite[Lemma~4.3]{P2} derives from $m\le\mu_n$ the bound $\E\cos(2\pi V/D)\ge1-21.8\,\eta_n$ on the ties, where $D^2=2(1+2\sum_{i=1}^n v_i^2/(n-2))$ and $\eta_n=\frac{n-1}n\mu_n^2-\frac{n-2}{2(n-1)}$. With $m^*$ in place of $\mu_n$ the numbers $\eta_n$ become at most $0.032493$, $0.021709$ and $0.016225$, respectively. As $1-21.8\,\eta_n>\exp(-\frac12(2\pi\ell)^2)$ for $\ell=0.2499$, $0.181$, $0.150$, the free coefficients are within distance $D\ell$ of a vector of multiples of $D/2$. At most one multiple is nonzero, since two would give a sum of absolute values at least $\sqrt2-2\ell>0.911$, excluded by the pair tests. The norm of the remaining free coefficients is at most $D\ell\le\ell\sqrt{2n/(n-2)}$, hence at most $0.433$, $0.300$, $0.245$, respectively. Now a finite certificate applies. \emph{Let $a_1\ge\dots\ge a_n$, $\sum a_i=0$, $a_1+a_n\ge0$ and $b_*,r\ge0$. If the mean of $\max(\abs{a\cdot y+b_*},0.7071\,r)$ over the slice $\sum y_i=0$ is at most $m^*$, if $a_1+a_2$ and $-a_{n-1}-a_n$ are at most $\gamma_1$, $a_1+b_*\le\gamma_2$, $b_*\le0.721$, and $r$ is at most $0.433$, $0.300$, $0.245$, respectively, then $\sum a_i^2+b_*^2+r^2<1$} \cite[Lemma~5.1]{P2}. We use it for the coefficients $a_i$ of $V$ in the block, the free coefficient $b_*$ with the nonzero multiple, or $b_*=0$, and the norm $r$ of the other free coefficients, after a permutation of the block and a change of the sign of $V$. By~\eqref{eq:sz} and symmetry the mean is at most $m<m^*$. So $\abs v<1$, a contradiction. For $n\ge12$ the first three steps in~\cite[Section~6]{P2} use only $m^2\le0.51$ and give a pair with $1-\alpha^2<2.4\cdot0.031$. Choosing its sign we get $\alpha\ge0.962$. Here all four types of pairs are possible. We use the tilted test with $w=0.962$, which is allowed by~\eqref{eq:safepair}, and $wA+\sqrt{1-w^2}B\ge0.962\cdot0.69+0.27\cdot0.20\ge\sqrt{0.51}$ for all of them. This completes the proof for flat blocks.

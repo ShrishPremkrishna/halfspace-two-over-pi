@@ -1,0 +1,73 @@
+\section{The two lemmas}\label{sec:red}
+
+\step{Removing ties and the threshold}
+Replacing $s$ by $s-\epsilon\tau$ with a sufficiently small $\tau>0$ preserves $f$ in~\eqref{eq:f} and removes all ties. Write $s$ for the shifted threshold. With one more bit $x_0$ we have $x_0f(x_0x)=\sgn(a\cdot x-sx_0)$. This function has the first-order coefficients $\E f$ and $\E f(x)x_i$, so $W(-s,a)=W^{\le1}(f)$. The vector $(-s,a)$ is not zero, because its form has no zero. So Theorem~\ref{thm:main} follows from
+\begin{equation}\label{eq:T}
+ W(a)\ge K\quad\text{for all }a\in\R^n\text{ with }\abs a=1\text{ and }a\cdot x\ne0\text{ on the cube.}
+\end{equation}
+Permutations and reflections of the coordinates change neither $W(a)$ nor $F(a)$. When it is convenient, we assume $a_1\ge a_2\ge\dots\ge a_n\ge0$.
+
+\step{Blocks and contacts}
+A \emph{block} is a vector $k\in\Z^n$, $k\ne0$, with even sum $\sum k_i$. We write
+\[
+ d=\abs k^2,\qquad R=\frac{\sum k_i^4}d,\qquad q=\#\{i:k_i\text{ odd}\} .
+\]
+The numbers $d$ and $q$ are even, and $R\ge1$. Since $k_i^4-k_i^2=k_i^2(k_i^2-1)$ is divisible by $12$,
+\begin{equation}\label{eq:twelve}
+ d(R-1)\in12\,\Z .
+\end{equation}
+For $\abs a=1$ and $a\cdot k>0$, put $\mu=(a\cdot k)/d$ and $w=a/\mu-k$. Then $w\perp k$, $a=\mu(k+w)$ and
+\begin{equation}\label{eq:rho}
+ \rho:=\abs w,\qquad\rho^2=d\Bigl(\frac{d}{(a\cdot k)^2}-1\Bigr) .
+\end{equation}
+We call $k$ a \emph{contact} of $a$ at radius $\rho_0$ if $\rho\le\rho_0$. If $\lambda=a\cdot k$ and $r=\abs{k-\lambda a}$ is the distance of $k$ to the line of $a$, then $d=\lambda^2+r^2$ and
+\begin{equation}\label{eq:rrho}
+ \rho=r\sqrt{\frac d{d-r^2}} .
+\end{equation}
+
+\begin{table}[t]
+\centering\small
+\caption{The list. Blocks are given up to signs, permutations and zeros.}
+\label{tab:list}
+\begin{tabular}{@{}lll@{}}
+\toprule
+block & radius & Lemma B\\
+\midrule
+all entries $0,\pm1$ (flat) & $0.714$ & Section~\ref{sec:flat}\\
+$(2,1^4)$, $(2,1^6)$, $(2^2,1^6)$ & $0.60$ & Section~\ref{sec:twos}\\
+$(2,1^8)$ & $0.654$ & Section~\ref{sec:twos}\\
+$(2^2,1^8)$ & $0.675$ & Section~\ref{sec:twos}\\
+$(2^5,1^4)$ & $0.66$ & Section~\ref{sec:twos}\\
+$(2^7,1^4)$ & $0.69$ & Section~\ref{sec:twos}\\
+all other blocks of maximum $2$ & $0.70$ & Section~\ref{sec:twos}\\
+all blocks of maximum at least $3$ with $R\le8$ & $0.70$ & Section~\ref{sec:large}\\
+$(3,3)$, $(3,3,2)$ & $0.60$ & Section~\ref{sec:finite}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemmaS}
+Let $a\in\R^n$ and $\abs a=1$. Then $F(a)\ge\kappa$, or $a$ has, after reflections, a contact in the list of Table~\ref{tab:list} at the radius given there.
+\end{lemmaS}
+
+\begin{lemmaB}
+Let $k$ be a block in the list with radius $\rho_0$, $w\perp k$, $\abs w\le\rho_0$, and suppose that $(k+w)\cdot x\ne0$ on the cube. Then $W(k+w)>K$.
+\end{lemmaB}
+
+The two radii $0.66$ and $0.69$ for $(2^5,1^4)$ and $(2^7,1^4)$ are not forced by Lemma~B. Section~\ref{sec:twos} proves it for these blocks at radius $0.70$ as well. Lemma~S holds with the smaller radii, which is the stronger statement, and we keep them because the Lean proof was carried out with this list.
+
+The number of zero entries of $k$ is arbitrary. The coordinates of $w$ at these entries are called \emph{free}, and so are the corresponding bits.
+
+\begin{proof}[Proof of~\eqref{eq:T} from the two lemmas]
+Let $\chi_i=\E\sgn(a\cdot x)x_i$. Then $F(a)=a\cdot\chi\le\abs\chi=W(a)^{1/2}$. So $W(a)\ge K$ if $F(a)\ge\kappa$. Otherwise $a=\mu(k+w)$ as in Lemma~B, and $W(a)=W(k+w)>K$.
+\end{proof}
+
+A block with $d\le160$ and $R\le8$ has no entry of absolute value $6$ or more, since $6^4-6^2>7\cdot160$. Counting the rows of the finite list with $R\le8$ gives $80$ flat blocks with $d\le160$, $1600$ blocks of maximum~$2$, and $8988$, $11\,969$ and $2933$ blocks of maximum $3$, $4$ and~$5$. These numbers count the multisets of absolute values. The larger blocks, with $d\ge162$, are treated together where possible.
+
+If all entries of $k$ are even and $k/2$ is a block, the identity $k+w=2(k/2+w/2)$ gives
+\begin{equation}\label{eq:half}
+ \begin{aligned}
+ &\text{Lemma B at radius }0.35\text{ for }k/2\ \Longrightarrow\ \text{Lemma B at radius }0.70\text{ for }k,\\
+ &R(k)\le8\ \Longrightarrow\ R(k/2)\le2 .
+ \end{aligned}
+\end{equation}

@@ -1,0 +1,218 @@
+import Half.ListParts
+import Half.ListFurther
+
+/-! Generated from SelContacts by ListLean.md. -/
+namespace Halfspace.Two.Test
+set_option maxRecDepth 10000
+set_option maxHeartbeats 50000000
+
+private def cert3_081_0 : List RowCert := [
+  .direct 1733000000 478710006 66312871 [],
+  .direct 1733000000 176414758 119951996 [],
+  .direct 1733000000 220798374 117293539 [],
+  .direct 1733000000 265290616 113462136 [],
+  .direct 1733000000 309893520 108309327 [],
+  .direct 1733000000 354609227 101607388 [],
+  .direct 1733000000 399439999 92991147 [],
+  .direct 1733000000 444388228 81821262 [(4,4,1219)],
+  .direct 1733000000 489456460 66781293 [],
+  .direct 1733000000 231401755 118994158 [],
+  .direct 1733000000 275917676 114976329 [],
+  .direct 1733000000 320544670 109634780 [],
+  .direct 1733000000 365284900 102736413 [],
+  .direct 1733000000 410140649 93907941 [],
+  .direct 1733000000 455114335 82495145 [(4,4,1532)],
+  .direct 1733000000 500208532 67145579 [(3,4,1430)],
+  .direct 1733000000 242010232 120620481 [],
+  .direct 1733000000 286549911 116417751 [],
+  .direct 1733000000 331201080 110887640 [],
+  .direct 1733000000 375965920 103791381 [],
+  .direct 1733000000 420846739 94746882 [(4,4,1037)],
+  .direct 1733000000 465845978 83083333 [(4,4,2005)]]
+private theorem check3_081_0 : batchCheck ((contacts3_081.drop 0).take 22) cert3_081_0 = true := by decide +kernel
+private def extra3_081_0 : List ExtraCert := [
+  ]
+private theorem part3_081_0 : Routed ((contacts3_081.drop 0).take 22) [] :=
+  routed_complete (es := extra3_081_0) check3_081_0 (by decide +kernel) (by rfl)
+
+private def cert3_081_22 : List RowCert := [
+  .other,
+  .direct 1733000000 297187340 117788881 [],
+  .direct 1733000000 341862767 112070128 [],
+  .direct 1733000000 386652306 104774292 [],
+  .direct 1733000000 431558287 95509747 [(4,4,1270)],
+  .direct 1733000000 476583177 83587310 [(3,4,1057),(4,4,2799)],
+  .other,
+  .direct 1733000000 307829977 119091952 [],
+  .direct 1733000000 352529748 113184238 [],
+  .direct 1733000000 397344076 105686919 [],
+  .direct 1733000000 442275312 96198077 [(4,4,1601)],
+  .direct 1733000000 487325951 84008266 [(3,4,1786),(4,4,4421)],
+  .other,
+  .direct 1733000000 363202042 114231757 [],
+  .direct 1733000000 408041247 106530832 [(4,4,1049)],
+  .direct 1733000000 452997832 96813187 [(4,4,2106)]]
+private theorem check3_081_22 : batchCheck ((contacts3_081.drop 22).take 16) cert3_081_22 = true := by decide +kernel
+private def extra3_081_22 : List ExtraCert := [
+  .light ⟨⟨100000000,99503987,13388887418,6707266,57550446⟩,⟨496013,7203946,46329000,65179700,130705776,25155314⟩,6,6,⟨⟨3794076,2617912,41190,964891,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨shiftRow4,shiftRow4_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99520557,13388131668,6724239,58647062⟩,⟨479443,7216081,46329000,65179700,130705776,25170219⟩,6,6,⟨⟨3794076,2617912,40627,965173,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨shiftRow4,shiftRow4_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99537160,13387375260,6731087,59734492⟩,⟨462840,7228179,46329000,65179700,130705776,25185072⟩,6,6,⟨⟨3794076,2617912,40064,965454,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨shiftRow4,shiftRow4_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩]
+private theorem part3_081_22 : Routed ((contacts3_081.drop 22).take 16) [] :=
+  routed_complete (es := extra3_081_22) check3_081_22 (by decide +kernel) (by rfl)
+
+private def cert3_081_38 : List RowCert := [
+  .other,
+  .other,
+  .direct 1733000000 373879664 115214291 [],
+  .direct 1733000000 418743838 107307413 [(4,4,1283)],
+  .direct 1733000000 463725868 97356193 [(3,4,1113),(4,4,2973)],
+  .other,
+  .other,
+  .direct 1733000000 429451867 108017878 [(4,4,1617)],
+  .direct 1733000000 474459438 97828020 [(3,4,1945),(4,4,4809)],
+  .other,
+  .other,
+  .direct 1733000000 440165353 108663285 [(4,4,2126)]]
+private theorem check3_081_38 : batchCheck ((contacts3_081.drop 38).take 12) cert3_081_38 = true := by decide +kernel
+private def extra3_081_38 : List ExtraCert := [
+  .light ⟨⟨100000000,99481796,13389793113,8391003,57940333⟩,⟨518204,7163550,46329000,78322000,130705776,22465225⟩,9,6,⟨⟨3226043,2225969,64751,922642,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨listShift8,listShift8_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99553796,13386618192,6727789,60812720⟩,⟨446204,7240241,46329000,65179700,130705776,25199978⟩,6,6,⟨⟨3794076,2617912,39501,965736,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨shiftRow4,shiftRow4_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99498311,13389038353,8418007,59045565⟩,⟨501689,7175660,46329000,78322000,130705776,22478693⟩,9,6,⟨⟨3226043,2225969,64232,922902,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨listShift8,listShift8_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99570465,13385860462,6714276,61881679⟩,⟨429535,7252265,46329000,35805800,130705776,25214830⟩,6,6,⟨⟨3794076,2617912,38938,966017,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨shiftRow5,shiftRow5_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99514858,13388282940,8436958,60143678⟩,⟨485142,7187735,46329000,64103000,130705776,22492162⟩,9,6,⟨⟨3226043,2225969,63712,923162,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift2,listShift2_entry⟩ ⟨listShift9,listShift9_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99587168,13385102066,6690432,62941257⟩,⟨412832,7264250,46033000,35805800,133205668,25229736⟩,6,6,⟨⟨3794076,2617912,38375,966299,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨shiftRow2,shiftRow2_entry⟩ ⟨shiftRow5,shiftRow5_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩]
+private theorem part3_081_38 : Routed ((contacts3_081.drop 38).take 12) [] :=
+  routed_complete (es := extra3_081_38) check3_081_38 (by decide +kernel) (by rfl)
+
+private def cert3_081_50 : List RowCert := [
+  .other,
+  .other,
+  .other,
+  .other,
+  .other,
+  .other,
+  .other,
+  .other]
+private theorem check3_081_50 : batchCheck ((contacts3_081.drop 50).take 8) cert3_081_50 = true := by decide +kernel
+private def extra3_081_50 : List ExtraCert := [
+  .light ⟨⟨100000000,99459703,13390697250,9769869,58027574⟩,⟨540297,7123370,46232900,78322000,131315459,14716585⟩,9,6,⟨⟨3226043,2184031,65271,916301,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift8,listShift8_entry⟩ ⟨listShift7,listShift7_entry⟩,
+  .light ⟨⟨100000000,99531439,13387526871,8447869,61234687⟩,⟨468561,7199776,46232900,64103000,131315459,22505579⟩,9,6,⟨⟨3226043,2225969,63193,923421,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift9,listShift9_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99603905,13384343003,6656091,63991292⟩,⟨396095,7276195,46033000,35805800,133205668,25244588⟩,6,6,⟨⟨3794076,2617912,37812,966580,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨shiftRow2,shiftRow2_entry⟩ ⟨shiftRow5,shiftRow5_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99476163,13389943470,9804468,59139002⟩,⟨523837,7135451,46232900,78322000,131315459,14728358⟩,9,6,⟨⟨3226043,2184031,64751,916561,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift8,listShift8_entry⟩ ⟨listShift7,listShift7_entry⟩,
+  .light ⟨⟨100000000,99548052,13386770145,8450730,62318585⟩,⟨451948,7211779,46232900,57296700,131315459,22519048⟩,9,6,⟨⟨3226043,2225969,62674,923681,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift10,listShift10_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99620676,13383583269,6611035,65031570⟩,⟨379324,7288099,45974000,35805800,133026313,25259441⟩,6,6,⟨⟨3794076,2617912,37250,966861,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift1,listShift1_entry⟩ ⟨shiftRow5,shiftRow5_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99492656,13389189042,9832174,60244462⟩,⟨507344,7147500,46232900,64103000,131315459,21491904⟩,9,3,⟨⟨3226043,2419532,64232,942972,1065049⟩,3,[0, 3, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift9,listShift9_entry⟩ ⟨listShift27,listShift27_entry⟩,
+  .light ⟨⟨100000000,99564698,13386012758,8445506,63395343⟩,⟨435302,7223746,46232900,42250700,131315459,22532516⟩,9,6,⟨⟨3226043,2225969,62154,923941,1065049⟩,3,[0, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift11,listShift11_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩]
+private theorem part3_081_50 : Routed ((contacts3_081.drop 50).take 8) [] :=
+  routed_complete (es := extra3_081_50) check3_081_50 (by decide +kernel) (by rfl)
+
+private def cert3_081_58 : List RowCert := [
+  .other,
+  .other,
+  .other,
+  .other,
+  .other,
+  .other]
+private theorem check3_081_58 : batchCheck ((contacts3_081.drop 58).take 6) cert3_081_58 = true := by decide +kernel
+private def extra3_081_58 : List ExtraCert := [
+  .light ⟨⟨100000000,99637482,13382822863,6554985,66061815⟩,⟨362518,7299962,45974000,35805800,133026313,25274347⟩,6,6,⟨⟨3794076,2617912,36687,967143,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift1,listShift1_entry⟩ ⟨shiftRow5,shiftRow5_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99581378,13385254708,8432141,64464906⟩,⟨418622,7235675,46232900,42250700,131315459,22545933⟩,9,3,⟨⟨3226043,2225969,61635,924200,1065049⟩,3,[0, 3, 6, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift11,listShift11_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99654321,13382061781,6487598,67081688⟩,⟨345679,7311779,45974000,26471400,133026313,25289199⟩,6,6,⟨⟨3794076,2617912,36124,967424,1043817⟩,3,[0, 6, 9]⟩⟩ ⟨listShift1,listShift1_entry⟩ ⟨listShift13,listShift13_entry⟩ ⟨shiftRow3,shiftRow3_entry⟩,
+  .light ⟨⟨100000000,99598092,13384495992,8410552,65527197⟩,⟨401908,7247566,46232900,32484200,131315459,24931588⟩,9,3,⟨⟨3226043,2551800,61115,952841,1065049⟩,3,[0, 3, 9]⟩⟩ ⟨listShift17,listShift17_entry⟩ ⟨listShift41,listShift41_entry⟩ ⟨listShift6,listShift6_entry⟩,
+  .light ⟨⟨100000000,99671196,13381300021,6408458,68090776⟩,⟨328804,7323553,45974000,18996800,133026313,27904439⟩,6,3,⟨⟨3794076,3353963,35561,981090,1043817⟩,3,[0, 3, 6, 9]⟩⟩ ⟨listShift1,listShift1_entry⟩ ⟨shiftRow6,shiftRow6_entry⟩ ⟨shiftRow0,shiftRow0_entry⟩,
+  .light ⟨⟨100000000,99688105,13380537580,6317064,69088584⟩,⟨311895,7335280,46033000,14359400,133205668,28092347⟩,6,3,⟨⟨3794076,3414668,34998,981580,1043817⟩,3,[0, 3, 6, 9]⟩⟩ ⟨shiftRow2,shiftRow2_entry⟩ ⟨listShift15,listShift15_entry⟩ ⟨listShift5,listShift5_entry⟩]
+private theorem part3_081_58 : Routed ((contacts3_081.drop 58).take 6) [] :=
+  routed_complete (es := extra3_081_58) check3_081_58 (by decide +kernel) (by rfl)
+
+theorem list3_081 : Routed contacts3_081 left3_081 :=
+  (routed_append part3_081_0 (routed_append part3_081_22 (routed_append part3_081_38 (routed_append part3_081_50 part3_081_58))))
+
+private def cert3_082_0 : List RowCert := [
+  .other,
+  .direct 1800000000 155743859 54307886 [(4,0,2862),(3,4,1952),(4,4,9259)],
+  .direct 1800000000 232891025 64970443 [(2,0,6156),(4,0,2468),(2,3,2897),(2,4,14973),(3,4,1903),(4,4,13491)],
+  .direct 1800000000 267337892 53668656 [(2,0,1729),(2,2,9425),(2,3,1098),(2,4,7108),(4,4,7010)],
+  .direct 1800000000 314033313 40909997 [(2,2,8574),(2,4,7581)],
+  .direct 1733000000 34320959 86498844 [],
+  .direct 1733000000 57467122 74670904 [],
+  .direct 1733000000 106057460 76813584 [],
+  .direct 1733000000 148335155 74351458 [],
+  .direct 1733000000 192343134 70761423 [],
+  .direct 1733000000 236035277 65057862 [],
+  .direct 1733000000 279941838 56677404 [],
+  .direct 1733000000 323927225 44063940 [],
+  .direct 1733000000 (-259259502) 21830702 [(3,3,1133)],
+  .direct 1733000000 (-80265435) 82066833 [],
+  .direct 1733000000 (-62249087) 71886112 [],
+  .direct 1733000000 (-13871552) 77852823 [],
+  .direct 1733000000 28339217 79609277 [],
+  .direct 1733000000 71971670 80385673 [],
+  .direct 1733000000 115414031 79663659 [],
+  .direct 1733000000 159021135 77453252 [],
+  .direct 1733000000 202715625 73580991 []]
+private theorem check3_082_0 : batchCheck ((contacts3_082.drop 0).take 22) cert3_082_0 = true := by decide +kernel
+private def extra3_082_0 : List ExtraCert := [
+  .light ⟨⟨100000000,99705050,13379774456,6212810,70074507⟩,⟨294950,7346961,45831300,10217800,137021896,28928521⟩,3,3,⟨⟨4644122,4105403,19388,990254,1022143⟩,3,[0, 3, 9]⟩⟩ ⟨listShift0,listShift0_entry⟩ ⟨listShift49,listShift49_entry⟩ ⟨shiftRow0,shiftRow0_entry⟩]
+private theorem part3_082_0 : Routed ((contacts3_082.drop 0).take 22) [] :=
+  routed_complete (es := extra3_082_0) check3_082_0 (by decide +kernel) (by rfl)
+
+private def cert3_082_22 : List RowCert := [
+  .direct 1733000000 246517404 67727727 [],
+  .direct 1733000000 290424182 59269543 [],
+  .direct 1733000000 334438971 46759919 [],
+  .direct 1733000000 (-128935229) 67985772 [],
+  .direct 1733000000 (-91573682) 73502588 [],
+  .direct 1733000000 (-47516620) 78404408 [],
+  .direct 1733000000 (-4452868) 81591351 [],
+  .direct 1733000000 38896480 83350767 [],
+  .direct 1733000000 82308439 83738099 [],
+  .direct 1733000000 125826007 82746787 [],
+  .direct 1733000000 169442927 80299798 [],
+  .direct 1733000000 213162528 76227268 [],
+  .direct 1733000000 256986330 70213671 [],
+  .direct 1733000000 300916333 61653998 [],
+  .direct 1733000000 344954560 49185309 [],
+  .direct 1733000000 (-123936816) 72611095 [],
+  .direct 1733000000 (-80428506) 78418795 [],
+  .direct 1733000000 (-37338057) 82666598 [],
+  .direct 1733000000 5915668 85420776 [],
+  .direct 1733000000 49255478 86820234 [],
+  .direct 1733000000 92694551 86904260 [],
+  .direct 1733000000 136232674 85652966 [],
+  .direct 1733000000 179871845 82979669 [],
+  .direct 1733000000 223613781 78710872 []]
+private theorem check3_082_22 : batchCheck ((contacts3_082.drop 22).take 24) cert3_082_22 = true := by decide +kernel
+private def extra3_082_22 : List ExtraCert := [
+  ]
+private theorem part3_082_22 : Routed ((contacts3_082.drop 22).take 24) [] :=
+  routed_complete (es := extra3_082_22) check3_082_22 (by decide +kernel) (by rfl)
+
+private def cert3_082_46 : List RowCert := [
+  .direct 1733000000 267460349 72532835 [],
+  .direct 1733000000 311413498 63855204 [],
+  .direct 1733000000 355475284 51377108 [],
+  .direct 1733000000 (-113198206) 77598152 [],
+  .direct 1733000000 (-70180451) 82929311 [],
+  .direct 1733000000 (-27003296) 86664377 [],
+  .direct 1733000000 16261773 89025604 [],
+  .direct 1733000000 59624130 90095220 [],
+  .direct 1733000000 103084385 89897398 [],
+  .direct 1733000000 146644297 88399781 [],
+  .direct 1733000000 190305556 85508506 [],
+  .direct 1733000000 234069949 81046379 [],
+  .direct 1733000000 277939348 74700521 [],
+  .direct 1733000000 321915724 65891168 [],
+  .direct 1733000000 366001153 53363678 [],
+  .direct 1733000000 (-145768099) 75735643 [],
+  .direct 1733000000 (-102973658) 82406602 [],
+  .direct 1733000000 (-59863391) 87127602 []]
+private theorem check3_082_46 : batchCheck ((contacts3_082.drop 46).take 18) cert3_082_46 = true := by decide +kernel
+private def extra3_082_46 : List ExtraCert := [
+  ]
+private theorem part3_082_46 : Routed ((contacts3_082.drop 46).take 18) [] :=
+  routed_complete (es := extra3_082_46) check3_082_46 (by decide +kernel) (by rfl)
+
+theorem list3_082 : Routed contacts3_082 left3_082 :=
+  (routed_append part3_082_0 (routed_append part3_082_22 part3_082_46))
+
+end Halfspace.Two.Test

@@ -1,0 +1,114 @@
+\section{Introduction}\label{sec:intro}
+
+Let $x$ be uniform on $\{-1,1\}^n$. A \emph{halfspace}, or linear threshold function, is the sign of an affine form on the cube. The points where the form is zero are called \emph{ties}, and we fix one sign $\epsilon\in\{-1,1\}$ for all of them. For $a\in\R^n$ and $s\in\R$ let
+\begin{equation}\label{eq:f}
+ f(x)=\sgn(a\cdot x-s)\ \text{ if }a\cdot x\ne s,\qquad f(x)=\epsilon\ \text{ if }a\cdot x=s .
+\end{equation}
+Its Fourier weight on degrees $0$ and $1$ is
+\[
+ W^{\le1}(f)=(\E f)^2+\sum_{i=1}^n(\E f(x)x_i)^2 .
+\]
+
+\begin{theorem}\label{thm:main}
+Let $n\ge0$, $a\in\R^n$, $s\in\R$ and $\epsilon\in\{-1,1\}$. The function $f$ in~\eqref{eq:f} satisfies
+\[
+ W^{\le1}(f)>\frac2\pi .
+\]
+\end{theorem}
+
+The inequality $W^{\le1}(f)\ge\frac2\pi$ is Conjecture~5.3 in the book of O'Donnell~\cite{OD}. The notes to Chapter~5 there say that it should be considered folklore. De, Diakonikolas and Servedio~\cite{DDS} and Fang and Wang~\cite{FW} attribute it to Benjamini, Kalai and Schramm~\cite[Remark~3.7]{BKS}. That remark does not mention the number~$\frac2\pi$. It conjectures that among the weighted majority functions of $n$ bits with threshold zero the sum of the squared influences is least if all weights are equal. The conjecture in the remark is false as it stands: the halfspace with the weights $2,2,1,1,1$ has the first-order weight $\frac{44}{64}$, and the majority of five bits has $\frac{45}{64}$~\cite{Go,Jain}.
+
+The familiar majority example shows why the conjecture has this constant~\cite[Chapters~2 and~5]{OD}. For $n=2j+1$ the majority has weight $np_{2j}^2$ with $p_{2j}=2^{-2j}\binom{2j}j$, tending to $2/\pi$.
+
+That the inequality is strict costs nothing. All coefficients $\E f(x)x_i$ and $\E f$ are integers divided by~$2^n$, so $W^{\le1}(f)$ is a rational number, and $2/\pi$ is irrational. In the rest of the paper we prove $W^{\le1}(f)\ge\frac2\pi$.
+
+\step{The idea}
+One more bit removes the threshold (Section~\ref{sec:red}). So let $f=\sgn(a\cdot x)$ with $\abs a=1$ and no ties, and let $\chi$ be the vector of the coefficients $\E f(x)x_i$. Then $a\cdot\chi=\E\abs{a\cdot x}$, and so
+\begin{equation}\label{eq:first}
+ W^{\le1}(f)=\abs\chi^2\ge F(a)^2,\qquad F(a)=\E\abs{a\cdot x} .
+\end{equation}
+Write $\kappa=\sqrt{2/\pi}$. If $F(a)\ge\kappa$, there is nothing left to prove. We ask which vectors can have $F(a)<\kappa$ and where the missing weight comes from for these vectors.
+
+\emph{Which vectors have a small first moment?} The answer is: only vectors that are close to a multiple of an integer vector $k$ of a special kind. The sum of its entries is even and, with two exceptions,
+\[
+ R=\frac{\sum k_i^4}{\sum k_i^2}\le8 .
+\]
+We call nonzero integer vectors of even sum \emph{blocks}. ``Close'' means that
+\begin{equation}\label{eq:near}
+ a=\mu(k+w),\qquad\mu>0,\quad w\perp k,\quad\rho=\abs w\le\rho_0(k) .
+\end{equation}
+This is Lemma~S in Section~\ref{sec:red}. The radius $\rho_0(k)$ is $0.70$ except for flat blocks ($0.714$) and the shorter radii in Table~\ref{tab:list}. The bound for $\rho$ does not depend on the length of $k$ or on the dimension.
+
+The key to the first question is to bound the absolute value from below by an integral of cosines. We compare
+\[
+ \Pi(z)=\E\cos(\pi z\,a\cdot x)=\prod_i\cos(\pi za_i)\qquad(z>0)
+\]
+with $e^{-cz^2}$, where $c=\pi^2/2$. Near the origin we gain from the fourth powers of the coefficients. Farther out only positive values of $\Pi(z)$ can hurt. Since $\abs{\cos\pi t}\le e^{-c\dist(t,\Z)^2}$, a large positive product requires $za$ to be close to an integer vector. Rounding each coordinate gives a vector of even sum when the product is positive. Sections~\ref{sec:select} to~\ref{sec:B} compare the cost of these regions with the gain at the origin. The role of the ratio $R$ in the small-coefficient limit is suggested by the formulas of Ky and Dang~\cite{KD} and Eriksson~\cite{Er2}.
+
+\emph{Where does the missing weight come from?} Take a contact as in~\eqref{eq:near} with $w=\rho v$, $\rho>0$, $\abs v=1$ and no ties for $a$. Write $H=k\cdot x$, $V=v\cdot x$ and $d=\abs k^2$. On $H=0$ we have $f=\sgn V$. Testing against $H+tV$ gives
+\begin{equation}\label{eq:idea}
+ \sqrt{W(a)(d+t^2)}\ge\E\abs H+t\bigl(\E(V\sgn H)+\E\abs V\one_{H=0}\bigr)\qquad(t\ge\rho).
+\end{equation}
+The reason for the restriction on $t$ is simple. Wherever $V$ changes the sign of $H$ at $\rho$, it still does so at $t$. For the flat block $k=(1^n)$ with $n$ even, $\E\abs H=np_n$, $\Pr(H=0)=p_n$ and $\E(V\sgn H)=0$. Thus we need a lower bound on the mean of $\abs V$ on the ties. If this bound falls short, a pair of bits can sometimes be singled out and the test direction tilted towards the remaining coefficients. The part of the ties where the pair vanishes then contributes to the estimate (Section~\ref{sec:flat}). With entries of different sizes we must also account for the signed term $\E(V\sgn H)$. Lemma~B gives $W(a)>2/\pi$ for every listed contact of a form without ties, including $\rho=0$.
+
+\emph{How the two parts meet.} A counterexample would have $F(a)<\kappa$. By Lemma~S it would lie in one of the neighbourhoods~\eqref{eq:near}, and by Lemma~B it does not. The two lemmas are independent of each other, and all that they have in common is the list of blocks and radii in Table~\ref{tab:list}.
+
+\emph{Why this is a finite problem.} There are infinitely many blocks, and the dimension is not bounded. For large $d$ the quantities in~\eqref{eq:idea} are integrals of products of cosines, and we estimate them for all blocks at once (Section~\ref{sec:large}). About half a million blocks remain. For each of them a finite number of integer comparisons treats all $v$ in all dimensions. For Lemma~S let $h$ be the largest coefficient and $b=(\sum a_i^4)^{1/2}$. For small $h$ one calculation covers all vectors (Section~\ref{sec:A}). For moderate $h$ and small~$b$ the integer vectors that the ray through $a$ comes close to form a chain, and a function on a finite set of states bounds the total harm of all possible chains (Section~\ref{sec:B}). For larger $b$ the vector has a few large coefficients, and a tree of cases replaces the integral by finite sums of cosines (Section~\ref{sec:C}).
+
+\step{What was known}
+For all halfspaces, Gotsman and Linial~\cite{GL} observed that $W^{\le1}(f)\ge\frac12$, De, Diakonikolas and Servedio~\cite{DDS} proved $\frac12+c$ with an absolute constant $c>0$, Fang and Wang~\cite{FW} obtained $0.55100929$, and Eriksson~\cite{Er} obtained $\frac{625}{1024}=0.6103\ldots$. In~\cite{P3} we proved $\frac{63}{100}$. The bound $\frac2\pi$ itself was known with an error term for small coefficients (\cite[Theorem~5.16]{OD}, \cite{MORS}). Without an error term we proved it for small coefficients in~\cite{P1}, with an explicit cutoff $\frac1{3000}$ in~\cite{P2}, and for halfspaces that agree with the majority of some of the bits whenever these bits have a strict majority~\cite{P2}.
+
+\step{What the proof takes from others}
+\emph{Near a block.} The test with two orthogonal forms, one of which decides the ties of the other, is Lemma~4 of Eriksson~\cite{Er}. Random matchings on the ties and projections for flat vectors and for one or two twos are in Lemmas~5 to~7 there. The sharp inequality for the first moment on the balanced slice is due to Ivanisvili and Xie~\cite[Theorem~3]{IX}. A version with further independent signs, by matchings, is in the work of Nichols~\cite[Lemmas~5 and~6]{Ni}. For flat blocks our proof is a variant of the proof in~\cite{P2}, where the sign off the ties was prescribed.
+
+\emph{Away from the blocks.} The function in Lemma~\ref{lem:kernel} is an extremal function of Beurling's type. The right side of~\eqref{eq:kernel} is twice the function of Littmann and Carneiro~\cite[Theorem~1 and Lemma~3]{Ca}, and approximation problems of this kind go back to Ganelius~\cite{Ga}. The periodic correction to the first moment that lies behind Lemma~S was found by Ky and Dang~\cite[Supplement, Theorem~III.4.1]{KD} and by Eriksson~\cite[Theorem~3 and its proof]{Er2}, see also~\cite[Lemma~3.1]{Er3} and, for equal weights, \cite[Theorem~1.3]{Er0}. The bound of a product of cosines by the distance to $\Z^n$ is standard. The parity of the nearest integer vector is used by Nichols~\cite[Sections~4 and~5]{Ni} and by Eriksson~\cite{Er}. The nearest precedent of Lemma~S is due to Eriksson~\cite[Theorem~2 and Proposition~8]{Er}. In every dimension, a unit vector with $F(a)\le\frac{25}{32}$ is at a distance of less than $0.32$, $0.17$, $0.12$, $0.06$ or $0.025$ from a vector with $2$, $4$, $6$, $8$ or $10$ entries of equal absolute value and otherwise zeros, respectively. This is a statement like Lemma~S for the level $\frac{25}{32}=0.78125$ in place of $\kappa=0.7978\ldots$, where flat vectors suffice, and it is proved by a finite tree for all dimensions. A weaker explicit form of Lemma~S for small coefficients is in~\cite[Section~7]{P2}. For the points far from~$\Z^n$ we use the inequality of the weighted means with the weights $a_i^2$, as Haagerup~\cite{Haa} does for all products of cosines.
+
+\emph{Trees.} A covering of the sorted vectors in all dimensions, which branches on the leading coefficients with a common bound for the tail, is due to Eriksson~\cite[Section~6 and Appendix~A]{Er}. Finite cosine minorants, checked on a grid, together with trees of boxes that do not depend on the number of coefficients are the method of Nichols~\cite[Appendix~A]{Ni} for the first moment. We use the tree of~\cite{P3}, with more frequencies and other leaves.
+
+\emph{What we add.} Our results concern both parts of the argument. For Lemma~B, we treat all blocks of twos and ones (Section~\ref{sec:twos}). For larger entries we have explicit estimates that are uniform in $d$ and $R$ and leave a list of blocks that is short enough for a computation, and tests that settle each block of the list in all dimensions (Section~\ref{sec:large}). For Lemma~S, we reach the level~$\kappa$ itself, with the blocks and radii of Lemma~B. The tools are the gap estimate of Lemma~\ref{lem:gap} and the chain of cells with its potentials (Section~\ref{sec:B}). The numbers $8$ and $0.70$ have no deeper meaning. They were chosen such that both lemmas can be proved.
+
+\step{How the proof was found and checked}
+AI systems found the proof, wrote the paper and formalized the argument. In a clean build the Lean~4 kernel checked every part of Theorem~\ref{thm:main}, including the numerical comparisons. Section~\ref{sec:lean} describes the checks. No person has checked the argument. A reader can compare the definitions and statement in \texttt{Challenge.lean} with Theorem~\ref{thm:main} and follow the argument up to the numerical comparisons.
+
+\step{Notation}
+We write $\abs v$ for the Euclidean norm, $K=\frac2\pi$, $\kappa=\sqrt K$, $F(v)=\E\abs{v\cdot x}$ and $W(a)=\sum_i(\E\sgn(a\cdot x)x_i)^2$, where $x$ is uniform on the cube of the dimension of the vector. A \emph{sign sum} is a form $v\cdot x$. For even $n\ge0$ let $p_n=2^{-n}\binom n{n/2}$. For even $n\ge2$ we use the Wallis bound
+\begin{equation}\label{eq:wallis}
+ K\le\Bigl(n+\frac12+\frac1{8n+4}\Bigr)p_n^2 .
+\end{equation}
+Szarek's inequality~\cite{Sz} is
+\begin{equation}\label{eq:sz}
+ F(v)\ge\frac{\abs v}{\sqrt2} .
+\end{equation}
+It holds as well for $\E\abs{c+v\cdot x}$ with $(c^2+\abs v^2)^{1/2}$ on the right, because the constant can be given an independent sign. We put $\sgn0=0$ in formulas with $\sgn H$, and $u_+=\max(u,0)$. Exponents in vectors denote repetition, so $(2^3,1^4)$ has three twos and four ones, and zeros are omitted. All decimal fractions are exact rational numbers.
+
+Some letters have a meaning that depends on the section. They are listed in the table on page~\pageref{tab:notation}. A number in parentheses is the section, if a meaning is not used in all sections of the column. The letters $d$, $R$ and $q$ always belong to a block, as in Section~\ref{sec:red}.
+\begin{table}[t]
+\centering\small
+Letters whose meaning depends on the section\\[4pt]
+\begin{tabular}{@{}lp{.45\textwidth}p{.41\textwidth}@{}}
+\toprule
+& Sections~\ref{sec:tests} to~\ref{sec:large}: near a block & Sections~\ref{sec:select} to~\ref{sec:C}: small first moment\\
+\midrule
+$a$, $a_i$ & coefficients in the group of ones (\ref{sec:twos}); $a^2+c^2=1$ (\ref{sec:uniform}) & the sorted unit vector\\
+$b$ & derivative of $g$ (\ref{sec:twos}); norm of a part of $\rho v$ (\ref{sec:finite}) & $(\sum a_i^4)^{1/2}$\\
+$c$ & $\frac{1+y}2$ (\ref{sec:twos}); $a^2+c^2=1$ (\ref{sec:uniform}); coefficient of $u$ (\ref{sec:finite}) & $\pi^2/2$\\
+$D$ & least $d$ in a row of Table~\ref{tab:uniform}; with an index, the drift $D_v$ & distance of $za$ to $\Z^n$\\
+$h$ & only $h_j$: bounds in Lemma~\ref{lem:shift} & largest coefficient $a_1$\\
+$H$ & the form $k\cdot x$ & upper bound for $h$\\
+$\ell$ & number of twos (\ref{sec:twos}); $\abs u^2$ (\ref{sec:finite}) & lower bound for $\lambda$, label (\ref{sec:B})\\
+$L$, $\mathcal L$ & $\mathcal L=d(R-1)$ (\ref{sec:uniform}) & radius for near or active points\\
+$m$ & $\E(\abs V\mid H=0)$ (\ref{sec:tests}); number of ones (\ref{sec:twos}) & squared norm of a difference of blocks\\
+$M$ & $\E\abs H$ & largest $m$ (\ref{sec:A}); $1/M$ is a mesh (\ref{sec:C})\\
+$P$ & $a_1+a_2$ (\ref{sec:tests}); $p_\ell$ or $p_{\ell+1}$ (\ref{sec:twos}); $\kappa/\sqrt d$ (\ref{sec:large}) & --\\
+$r$ & norm of free coefficients & distance of $k$ to the line of $a$\\
+$T$ & a form, orthogonal to $E$ & -- (the cutoff is $\Omega$)\\
+$u$ & unit vector, or $k/\sqrt d$ & scaled center $b\lambda$\\
+$V$ & the form $v\cdot x$ & potential (\ref{sec:B})\\
+$w$ & cosine of a tilt; energies of $V$ (\ref{sec:twos}); defect (\ref{sec:uniform}) & --\\
+$y$ & $\frac12(z+z^{-1})$ (\ref{sec:twos}); frequency (\ref{sec:large}) & $z$ less the center (\ref{sec:A}, \ref{sec:B})\\
+$z$ & variable of a polynomial (\ref{sec:twos}); shift in $\Phi_z$ (\ref{sec:large}) & frequency\\
+$\vartheta$ & factor in~\eqref{eq:uniform} & bound for the tail (\ref{sec:C})\\
+\bottomrule
+\end{tabular}
+\label{tab:notation}
+\end{table}

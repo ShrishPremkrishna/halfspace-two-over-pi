@@ -1,0 +1,184 @@
+import Half.ListParts
+
+/-! Generated from SelContacts by ListLean.md. -/
+namespace Halfspace.Two.Test
+set_option maxRecDepth 10000
+set_option maxHeartbeats 50000000
+
+private def cert4_171_0 : List RowCert := [
+  .direct 1733000000 45219970 156657461 [],
+  .direct 1733000000 163564643 126844683 [],
+  .direct 1733000000 (-35403888) 178480126 [],
+  .direct 1733000000 82366569 157189859 [],
+  .direct 1733000000 200933016 125465480 [],
+  .direct 1733000000 119573178 157273823 [],
+  .direct 1733000000 238364294 123472517 [],
+  .direct 1733000000 275859235 120827072 [],
+  .direct 1733000000 (-124331421) 119834225 [],
+  .direct 1733000000 (-87428469) 122886007 [],
+  .direct 1733000000 (-50467890) 125329743 [],
+  .direct 1733000000 (-130771563) 149220173 [],
+  .direct 1733000000 (-13449063) 127194038 [],
+  .direct 1733000000 (-93902820) 151928168 [],
+  .direct 1733000000 23628647 128497569 [],
+  .direct 1733000000 (-56977075) 154158938 [],
+  .direct 1733000000 60765890 129250624 [],
+  .direct 1733000000 (-137184920) 173557674 [],
+  .direct 1733000000 (-19993733) 155927870 [],
+  .direct 1733000000 97963334 129455965 [],
+  .direct 1733000000 (-100349639) 176099608 [],
+  .direct 1733000000 17047819 157245373 [],
+  .direct 1733000000 135221666 129109160 [],
+  .direct 1733000000 (-63457968) 178237443 []]
+private theorem check4_171_0 : batchCheck ((contacts4_171.drop 0).take 24) cert4_171_0 = true := by decide +kernel
+private def extra4_171_0 : List ExtraCert := [
+  ]
+private theorem part4_171_0 : Routed ((contacts4_171.drop 0).take 24) [] :=
+  routed_complete (es := extra4_171_0) check4_171_0 (by decide +kernel) (by rfl)
+
+private def cert4_171_24 : List RowCert := [
+  .direct 1733000000 54148209 158117447 [],
+  .direct 1733000000 172541591 128198434 [],
+  .direct 1733000000 (-26509356) 179981366 [],
+  .direct 1733000000 91308082 158546032 [],
+  .direct 1733000000 209923831 126704048 [],
+  .direct 1733000000 128528105 158529157 [],
+  .direct 1733000000 247369132 124597077 [],
+  .direct 1733000000 284878256 121837414 [],
+  .direct 1733000000 (-152316509) 118763921 [],
+  .direct 1733000000 (-115457401) 122263203 [],
+  .direct 1733000000 (-78541680) 125136069 [],
+  .direct 1733000000 (-158729764) 148168127 [],
+  .direct 1733000000 (-41568193) 127417718 [],
+  .direct 1733000000 (-121904910) 151231925 [],
+  .direct 1733000000 (-4536328) 129133122 [],
+  .direct 1733000000 (-85023514) 153808057 [],
+  .direct 1733000000 32554555 130298157 [],
+  .direct 1733000000 (-165117338) 172491323 [],
+  .direct 1733000000 (-48084993) 155915701 [],
+  .direct 1733000000 69705109 130920889 [],
+  .direct 1733000000 (-128325476) 175336197 [],
+  .direct 1733000000 (-11088748) 157568592 [],
+  .direct 1733000000 106916006 131002251 [],
+  .direct 1733000000 (-91477663) 177770057 []]
+private theorem check4_171_24 : batchCheck ((contacts4_171.drop 24).take 24) cert4_171_24 = true := by decide +kernel
+private def extra4_171_24 : List ExtraCert := [
+  ]
+private theorem part4_171_24 : Routed ((contacts4_171.drop 24).take 24) [] :=
+  routed_complete (es := extra4_171_24) check4_171_24 (by decide +kernel) (by rfl)
+
+private def cert4_171_48 : List RowCert := [
+  .direct 1733000000 25965837 158775776 [],
+  .direct 1733000000 (-171479240) 193660272 [],
+  .direct 1733000000 144187935 130536247 [],
+  .direct 1733000000 (-54573343) 179805413 [],
+  .direct 1733000000 63079393 159542106 [],
+  .direct 1733000000 181521606 129509709 [],
+  .direct 1733000000 (-17611962) 181451480 [],
+  .direct 1733000000 100252570 159868526 [],
+  .direct 1733000000 218917746 127901591 [],
+  .direct 1733000000 137486036 159752177 [],
+  .direct 1733000000 256377102 125681668 [],
+  .direct 1733000000 293900443 122808454 [],
+  .direct 1733000000 (-106580550) 124617925 [],
+  .direct 1733000000 (-69652021) 127319723 [],
+  .direct 1733000000 (-149872851) 150269765 [],
+  .direct 1733000000 (-32665600) 129445513 []]
+private theorem check4_171_48 : batchCheck ((contacts4_171.drop 48).take 16) cert4_171_48 = true := by decide +kernel
+private def extra4_171_48 : List ExtraCert := [
+  ]
+private theorem part4_171_48 : Routed ((contacts4_171.drop 48).take 16) [] :=
+  routed_complete (es := extra4_171_48) check4_171_48 (by decide +kernel) (by rfl)
+
+theorem list4_171 : Routed contacts4_171 left4_171 :=
+  (routed_append part4_171_0 (routed_append part4_171_24 part4_171_48))
+
+private def cert4_172_0 : List RowCert := [
+  .direct 1733000000 (-113035440) 153195555 [],
+  .direct 1733000000 4379332 131017027 [],
+  .direct 1733000000 (-76141366) 155643645 [],
+  .direct 1733000000 41483416 132047619 [],
+  .direct 1733000000 (-156267541) 174345416 [],
+  .direct 1733000000 (-39190043) 157631331 [],
+  .direct 1733000000 78647310 132543324 [],
+  .direct 1733000000 (-119463239) 177078248 [],
+  .direct 1733000000 (-2180867) 159170818 [],
+  .direct 1733000000 115871689 132503387 [],
+  .direct 1733000000 (-82602871) 179406390 [],
+  .direct 1733000000 34886779 160269889 [],
+  .direct 1733000000 (-162636386) 195353309 [],
+  .direct 1733000000 153157247 131920347 [],
+  .direct 1733000000 (-45685876) 181341263 [],
+  .direct 1733000000 72013529 160932321 [],
+  .direct 1733000000 190504695 130779714 [],
+  .direct 1733000000 (-8711701) 182891174 [],
+  .direct 1733000000 109200037 161158116 [],
+  .direct 1733000000 227914766 129059176 [],
+  .direct 1733000000 146446978 160943567 [],
+  .direct 1733000000 265388211 126727236 [],
+  .direct 1733000000 302925803 123741035 [],
+  .direct 1733000000 (-97700818) 126902399 []]
+private theorem check4_172_0 : batchCheck ((contacts4_172.drop 0).take 24) cert4_172_0 = true := by decide +kernel
+private def extra4_172_0 : List ExtraCert := [
+  ]
+private theorem part4_172_0 : Routed ((contacts4_172.drop 0).take 24) [] :=
+  routed_complete (es := extra4_172_0) check4_172_0 (by decide +kernel) (by rfl)
+
+private def cert4_172_24 : List RowCert := [
+  .direct 1733000000 (-60759489) 129440268 [],
+  .direct 1733000000 (-141013140) 152320758 [],
+  .direct 1733000000 (-23760106) 131415850 [],
+  .direct 1733000000 (-104163149) 155112841 [],
+  .direct 1733000000 13297920 132848037 [],
+  .direct 1733000000 (-67256371) 157436434 [],
+  .direct 1733000000 50415235 133747894 [],
+  .direct 1733000000 (-147414970) 176161442 [],
+  .direct 1733000000 (-30292218) 159307105 [],
+  .direct 1733000000 87592499 134119599 [],
+  .direct 1733000000 (-110598205) 178784851 [],
+  .direct 1733000000 6729915 160735648 [],
+  .direct 1733000000 124830390 133960823 [],
+  .direct 1733000000 (-73725257) 181009490 [],
+  .direct 1733000000 43810649 161728668 [],
+  .direct 1733000000 (-153790779) 197015342 [],
+  .direct 1733000000 162129607 133262731 [],
+  .direct 1733000000 (-36795562) 182845763 [],
+  .direct 1733000000 80950623 162288926 [],
+  .direct 1733000000 199490864 132009566 [],
+  .direct 1733000000 191435 184301120 [],
+  .direct 1733000000 118150492 162415534 [],
+  .direct 1733000000 236914899 130177794 [],
+  .direct 1733000000 155410936 162103968 []]
+private theorem check4_172_24 : batchCheck ((contacts4_172.drop 24).take 24) cert4_172_24 = true := by decide +kernel
+private def extra4_172_24 : List ExtraCert := [
+  ]
+private theorem part4_172_24 : Routed ((contacts4_172.drop 24).take 24) [] :=
+  routed_complete (es := extra4_172_24) check4_172_24 (by decide +kernel) (by rfl)
+
+private def cert4_172_48 : List RowCert := [
+  .direct 1733000000 274402466 127734662 [],
+  .direct 1733000000 311954343 124635937 [],
+  .direct 1733000000 (-51864078) 131500697 [],
+  .direct 1733000000 (-132150628) 154323076 [],
+  .direct 1733000000 (-14851704) 133331216 [],
+  .direct 1733000000 (-95288031) 156985432 [],
+  .direct 1733000000 22219445 134628248 [],
+  .direct 1733000000 (-58368522) 159187819 [],
+  .direct 1733000000 59350018 135400774 [],
+  .direct 1733000000 (-138559623) 177940524 [],
+  .direct 1733000000 (-21391514) 160944218 [],
+  .direct 1733000000 96540681 135651257 [],
+  .direct 1733000000 (-101730370) 180456971 [],
+  .direct 1733000000 15643604 162264115 [],
+  .direct 1733000000 133792115 135375905 [],
+  .direct 1733000000 (-64844815) 182580191 []]
+private theorem check4_172_48 : batchCheck ((contacts4_172.drop 48).take 16) cert4_172_48 = true := by decide +kernel
+private def extra4_172_48 : List ExtraCert := [
+  ]
+private theorem part4_172_48 : Routed ((contacts4_172.drop 48).take 16) [] :=
+  routed_complete (es := extra4_172_48) check4_172_48 (by decide +kernel) (by rfl)
+
+theorem list4_172 : Routed contacts4_172 left4_172 :=
+  (routed_append part4_172_0 (routed_append part4_172_24 part4_172_48))
+
+end Halfspace.Two.Test
