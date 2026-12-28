@@ -1,6 +1,6 @@
 # From the paper to the Lean statements
 
-The Lean kernel has checked every part of Theorem 1.1, including all the finite calculations, in a clean build. On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. The control with 0.637 is running. `nanoda` has given no verdict. Section 10.2 describes the independent checks. The [replay log](lean/REPLAY.md) gives the commands and measurements. No numerical hypotheses remain. The statement in `lean/Challenge.lean` uses only mathlib. In `lean/replay/Compare.lean`, the theorem in `lean/Half/Final.lean` proves it directly. The axiom reports are in `lean/audit.txt`.
+The Lean kernel has checked every part of Theorem 1.1, including all the finite calculations, in a clean build. On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. On December 28 it rejected the altered target with 0.637 in trusted mode. `nanoda` has given no verdict. Section 10.2 describes the independent checks. The [replay log](lean/REPLAY.md) gives the commands and measurements. No numerical hypotheses remain. The statement in `lean/Challenge.lean` uses only mathlib. In `lean/replay/Compare.lean`, the theorem in `lean/Half/Final.lean` proves it directly. The axiom reports are in `lean/audit.txt`.
 
 The tables use names relative to `Halfspace`. Each file name refers to a module in `lean/Half`.
 

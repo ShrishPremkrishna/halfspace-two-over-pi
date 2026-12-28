@@ -22,7 +22,7 @@ The inequality with ≥ is Conjecture 5.3 in O'Donnell's book *Analysis of Boole
 
 Lean accepted the strict theorem directly as a proof of the separate statement in `lean/Challenge.lean`. The axiom reports in `lean/audit.txt` list only `propext`, `Classical.choice` and `Quot.sound` for all three theorems. In the [clean build](lean/README.md#check-the-proof) the compiler times summed to 22.9 core-hours. The largest single compilation used 5.2 GB of physical memory.
 
-**Independent checks.** On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. The control with 0.637 is running. `nanoda` has given no verdict. See Section 10.2 and the [replay log](lean/REPLAY.md).
+**Independent checks.** On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. On December 28 it rejected the altered target with 0.637 in trusted mode. `nanoda` has given no verdict. See Section 10.2 and the [replay log](lean/REPLAY.md).
 
 **Provenance.** Anthropic Claude and OpenAI Codex also wrote the programs and searched the literature. The search was not exhaustive.
 

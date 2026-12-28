@@ -219,6 +219,7 @@ physical footprint across the job's processes, in GiB.
 | nanoda, second attempt | proof | 1 | 20.62 | 2.64 | Stopped to change resource settings, exit 143, no verdict |
 | nanoda, third attempt | proof | 1 | 7,207.63 | 11.81 | Memory limit, exit 137, no verdict |
 | con-leche (mode `verified`), fifth attempt | proof and base | 4 | 20,245.50 | 14.50 | Accepted all 501,066 solution declarations and matched the separate statement |
+| con-leche (mode `trusted`), negative control | proof and altered target | 1 | 63,237.65 | 4.56 | Rejected 637/1000 at Halfspace.halfspace with a type mismatch (checker exit 1) |
 
 The six-worker comparison reached the 12 GiB memory limit. The last
 one-second sample was 12,891,942,480 bytes. The peak in the table
@@ -240,6 +241,13 @@ the separate target. It accepted 501,066 solution declarations and 15,938
 target declarations and justified the one target axiom, Halfspace.halfspace,
 by the solution. The verified receipt matches the SHA-256 values of
 base.ndjson and proof.ndjson above. Both roots were checked. Only the
-strict theorem had a separate comparison target. The control with 0.637
-is running. Nanoda has given no verdict. See Section 10.2 of the
+strict theorem had a separate comparison target.
+
+On December 28, 2026, the negative control finished in trusted mode,
+using the same proof file after validating the verified receipt.
+The only change to the target was the replacement of 2/π by 637/1000.
+After 63,235.6 seconds the checker rejected the target at fold position
+7,388. It reported that the solution's Halfspace.halfspace has another
+type. The checker exited with code 1 and the wrapper confirmed the
+expected mismatch. Nanoda has given no verdict. See Section 10.2 of the
 [paper](../paper/weight.pdf) for the status of the independent checks.
