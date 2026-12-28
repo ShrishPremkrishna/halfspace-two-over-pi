@@ -51,7 +51,9 @@ For a short test, run `./check.sh scan` and
 `python3 build.py Half/Defs Challenge`. That test does not prove the theorem.
 
 [REPLAY.md](REPLAY.md) gives the measurements, regeneration commands,
-controls and the unfinished outside checks with con-leche and nanoda. The earlier
+and controls. On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. The control with 0.637 is running. `nanoda` has given no verdict.
+
+The earlier
 [small-coefficient](https://github.com/ShrishPremkrishna/halfspace-fourier-weight)
 and [ties](https://github.com/ShrishPremkrishna/halfspace-ties) developments
 supply parts of the cube, projection and slice arguments. Their adapted

@@ -8,7 +8,7 @@ A halfspace is a function f(x) = sgn(a·x − s) on the cube {−1, 1}ⁿ, with 
 
 **Theorem.** For every n, all real coefficients a, every threshold s and either sign on ties, the weight is greater than 2/π.
 
-AI systems found the proof, formalized it and wrote the paper. No person has checked it. A check by independent programs is in progress and has given no verdict.
+AI systems found the proof, formalized it and wrote the paper. No person has checked it. The independent checker con-leche accepted the full proof export and matched the separate statement.
 
 The inequality with ≥ is Conjecture 5.3 in O'Donnell's book *Analysis of Boolean Functions*, where it is called folklore. It is often attributed to Benjamini, Kalai and Schramm (1999), who conjectured in Remark 3.7 that among the weighted majorities with threshold zero the one with equal weights has the least sum of squared influences. The standard majority example in O’Donnell’s book (Chapters 2 and 5) gives weights tending to 2/π, so the constant is sharp.
 
@@ -22,7 +22,7 @@ The inequality with ≥ is Conjecture 5.3 in O'Donnell's book *Analysis of Boole
 
 Lean accepted the strict theorem directly as a proof of the separate statement in `lean/Challenge.lean`. The axiom reports in `lean/audit.txt` list only `propext`, `Classical.choice` and `Quot.sound` for all three theorems. In the [clean build](lean/README.md#check-the-proof) the compiler times summed to 22.9 core-hours. The largest single compilation used 5.2 GB of physical memory.
 
-**Independent checks.** An outside check is in progress. Four con-leche attempts and three nanoda attempts ended without a verdict on the full export. A fifth con-leche run is checking the proof against the separate statement. The control replacing 2/π by 0.637 has not yet run. See Section 10.2 and the [replay log](lean/REPLAY.md).
+**Independent checks.** On December 27, 2026, `con-leche` (bundled with Lean 4.37.0-rc2) accepted all 501,066 declarations in the proof export in verified mode and matched the separate statement. The control with 0.637 is running. `nanoda` has given no verdict. See Section 10.2 and the [replay log](lean/REPLAY.md).
 
 **Provenance.** Anthropic Claude and OpenAI Codex also wrote the programs and searched the literature. The search was not exhaustive.
 

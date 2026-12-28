@@ -159,9 +159,8 @@ export JOBS=1 LEAN_THREADS=1
 ```
 
 The stages share files in `.out/second-closed`. The proof export includes
-both roots and their dependencies. con-leche is asked to check this export and
-to compare the independent target with the solution. No run on the
-full export has finished with a verdict. Only the negative
+both roots and their dependencies. In verified mode con-leche accepted
+the full export and matched the separate statement. Only the negative
 control uses trusted mode, after checking a receipt for the verified
 proof. It requires a type mismatch for the named target when 637/1000
 replaces 2/π. A crash or unrelated failure does not count as rejection.
@@ -219,6 +218,7 @@ physical footprint across the job's processes, in GiB.
 | con-leche (mode `verified`), fourth attempt | proof and base | 1 | 32.76 | 1.02 | Stopped to change resource settings, exit 143, no verdict |
 | nanoda, second attempt | proof | 1 | 20.62 | 2.64 | Stopped to change resource settings, exit 143, no verdict |
 | nanoda, third attempt | proof | 1 | 7,207.63 | 11.81 | Memory limit, exit 137, no verdict |
+| con-leche (mode `verified`), fifth attempt | proof and base | 4 | 20,245.50 | 14.50 | Accepted all 501,066 solution declarations and matched the separate statement |
 
 The six-worker comparison reached the 12 GiB memory limit. The last
 one-second sample was 12,891,942,480 bytes. The peak in the table
@@ -226,11 +226,20 @@ comes from less frequent samples. The last progress report showed
 65,043 of 501,066 records. On the next attempt con-leche reported
 494,042 of 501,066 records after 31,076.1 seconds. At 02:08 PST on
 December 27 the free-space guard stopped both this comparison and
-the first nanoda run. Neither checker returned a verdict. The exit
+the first nanoda run. Neither of those attempts returned a verdict. The exit
 codes in these two rows are those of the guard.
 
 We stopped two short retries to replace the free-space guard with a
 pause on low disk. The third nanoda run reached its 12 GiB memory
 limit (12,909,668,864 bytes at the last one-second sample). It
-reported no declaration count or verdict. See Section 10.2 of the
+reported no declaration count or verdict.
+
+On December 27, 2026, the fifth comparison finished in verified mode.
+The checker reported 20,239.0 s through the proof and 20,240.4 s through
+the separate target. It accepted 501,066 solution declarations and 15,938
+target declarations and justified the one target axiom, Halfspace.halfspace,
+by the solution. The verified receipt matches the SHA-256 values of
+base.ndjson and proof.ndjson above. Both roots were checked. Only the
+strict theorem had a separate comparison target. The control with 0.637
+is running. Nanoda has given no verdict. See Section 10.2 of the
 [paper](../paper/weight.pdf) for the status of the independent checks.
